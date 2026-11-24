@@ -1,0 +1,67 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: souvenir_app
+    restart: unless-stopped
+    ports:
+      - "${APP_PORT:-8089}:80"
+    depends_on:
+      db:
+        condition: service_started
+    environment:
+      SERVER_NAME: ":80"
+      APP_NAME: "${APP_NAME:-Toko Souvenir Jibranime}"
+      APP_ENV: "${APP_ENV:-production}"
+      APP_DEBUG: "${APP_DEBUG:-false}"
+      APP_URL: "${APP_URL:-http://localhost:8089}"
+      DB_CONNECTION: "${DB_CONNECTION:-mysql}"
+      DB_HOST: "${DB_HOST:-db}"
+      DB_PORT: "${DB_PORT:-3306}"
+      DB_DATABASE: "${DB_DATABASE:-souvenir_monitoring}"
+      DB_USERNAME: "${DB_USERNAME:-souvenir_user}"
+      DB_PASSWORD: "${DB_PASSWORD:-souvenir_secret}"
+      AUTORUN_MIGRATIONS: "true"
+      SESSION_DRIVER: "${SESSION_DRIVER:-database}"
+      CACHE_STORE: "${CACHE_STORE:-database}"
+      QUEUE_CONNECTION: "${QUEUE_CONNECTION:-database}"
+    volumes:
+      # Mount file .env agar sinkron dan php artisan key:generate bisa menulis ke sini
+      - ./.env:/app/.env
+      - ./app:/app/app
+      - ./bootstrap:/app/bootstrap
+      - ./resources:/app/resources
+      - ./routes:/app/routes
+      # Persistent storage untuk file upload
+      - app_storage:/app/storage
+    networks:
+      - souvenir_net
+      - proxy-network
+
+  db:
+    image: mysql:8.0
+    container_name: souvenir_mysql
+    restart: unless-stopped
+    command: --default-authentication-plugin=mysql_native_password
+    environment:
+      MYSQL_DATABASE: "${DB_DATABASE:-souvenir_monitoring}"
+      MYSQL_USER: "${DB_USERNAME:-souvenir_user}"
+      MYSQL_PASSWORD: "${DB_PASSWORD:-souvenir_secret}"
+      MYSQL_ROOT_PASSWORD: "${DB_ROOT_PASSWORD:-root_souvenir_secret}"
+    volumes:
+      # Data MySQL tersimpan permanen di volume ini
+      - mysql_data:/var/lib/mysql
+    networks:
+      - souvenir_net
+
+volumes:
+  app_storage:
+  mysql_data:
+
+networks:
+  souvenir_net:
+    name: souvenir_net
+    driver: bridge
+  proxy-network:
+    external: true
