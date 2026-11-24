@@ -112,11 +112,11 @@ class TransaksiPenjualanRedesignTest extends TestCase
             'nama_pelanggan' => 'Pembeli TikTok',
             'total_harga' => 30000,
             'grand_total' => 30000,
-            'status_pesanan' => 'siap_packing',
+            'status_pesanan' => 'perlu_dikirim',
             'user_id' => $this->admin->id,
         ]);
 
-        // Standard PATCH form submit
+        // Standard PATCH form submit (perlu_dikirim -> dikirim)
         $response = $this->actingAs($this->admin)->patch(route('transaksi-penjualan.update-status', $trx), [
             'status_pesanan' => 'dikirim',
             'kurir' => 'J&T Express',
@@ -128,7 +128,7 @@ class TransaksiPenjualanRedesignTest extends TestCase
         $this->assertEquals('JT1234567890', $trx->fresh()->no_resi);
         $this->assertEquals('J&T Express', $trx->fresh()->kurir);
 
-        // AJAX JSON PATCH submit
+        // AJAX JSON PATCH submit (dikirim -> selesai)
         $responseAjax = $this->actingAs($this->admin)->patchJson(route('transaksi-penjualan.update-status', $trx), [
             'status_pesanan' => 'selesai',
         ]);
@@ -140,6 +140,34 @@ class TransaksiPenjualanRedesignTest extends TestCase
             'status_label' => 'Selesai',
         ]);
         $this->assertEquals('selesai', $trx->fresh()->status_pesanan);
+    }
+
+    public function test_cannot_skip_status_steps(): void
+    {
+        $trx = Transaksi::create([
+            'channel' => 'shopee',
+            'kode_transaksi' => 'TRX-STEP-01',
+            'no_pesanan_marketplace' => 'SPX-STEP-01',
+            'tanggal' => now()->toDateString(),
+            'nama_pelanggan' => 'Pembeli Validasi',
+            'total_harga' => 50000,
+            'grand_total' => 50000,
+            'biaya_admin_marketplace' => 5000,
+            'penghasilan_bersih' => 45000,
+            'status_pesanan' => 'siap_packing',
+            'user_id' => $this->admin->id,
+        ]);
+
+        // Melompat dari siap_packing langsung ke selesai harus ditolak
+        $response = $this->actingAs($this->admin)->patchJson(route('transaksi-penjualan.update-status', $trx), [
+            'status_pesanan' => 'selesai',
+        ]);
+
+        $response->assertStatus(422);
+        $response->assertJson([
+            'success' => false,
+        ]);
+        $this->assertEquals('siap_packing', $trx->fresh()->status_pesanan);
     }
 
     public function test_show_page_renders_redesigned_layout_without_spk(): void

@@ -455,6 +455,67 @@
             transform: translateY(0);
         }
 
+        .captcha-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .captcha-img-box {
+            position: relative;
+            border-radius: 9px;
+            overflow: hidden;
+            border: 1px solid var(--blue-200);
+            background: #ffffff;
+            flex-shrink: 0;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 42px;
+            box-shadow: 0 1px 3px rgba(38, 71, 111, 0.08);
+            transition: all 0.2s ease;
+        }
+
+        .captcha-img-box:hover {
+            border-color: var(--blue-500);
+            box-shadow: 0 2px 8px rgba(38, 71, 111, 0.15);
+        }
+
+        .captcha-img-box img {
+            display: block;
+            height: 40px;
+            width: 130px;
+            object-fit: cover;
+        }
+
+        .btn-reload-captcha {
+            background: none;
+            border: none;
+            color: var(--blue-500);
+            font-size: 11.5px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            cursor: pointer;
+            padding: 0;
+            transition: color 0.15s ease;
+        }
+
+        .btn-reload-captcha:hover {
+            color: var(--blue-700);
+            text-decoration: underline;
+        }
+
+        .btn-reload-captcha svg {
+            transition: transform 0.3s ease;
+        }
+
+        .btn-reload-captcha:hover svg {
+            transform: rotate(90deg);
+        }
+
         .mb-3 { margin-bottom: 15px; }
         .mb-4 { margin-bottom: 22px; }
 
@@ -693,6 +754,38 @@
                         @enderror
                     </div>
 
+                    <div class="mb-3">
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                            <label class="form-label mb-0" for="captchaInput">Kode Keamanan (Captcha)</label>
+                            <button type="button" class="btn-reload-captcha" id="btnReloadCaptcha" title="Ganti kode captcha baru">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+                                    <path d="M3 3v5h5"/>
+                                    <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/>
+                                    <path d="M16 21h5v-5"/>
+                                </svg>
+                                <span>Ganti Kode</span>
+                            </button>
+                        </div>
+                        <div class="captcha-wrapper">
+                            <div class="captcha-img-box" id="captchaBox" title="Klik untuk refresh kode">
+                                <img src="{{ route('captcha') }}" id="captchaImg" alt="Kode Captcha" />
+                            </div>
+                            <input class="form-control @error('captcha') is-invalid @enderror"
+                                   type="text"
+                                   name="captcha"
+                                   id="captchaInput"
+                                   placeholder="Ketik 5 kode di samping"
+                                   maxlength="6"
+                                   style="text-transform: uppercase; font-weight: 700; letter-spacing: 2px;"
+                                   autocomplete="off"
+                                   required />
+                        </div>
+                        @error('captcha')
+                            <div class="invalid-feedback d-block">{{ $message }}</div>
+                        @enderror
+                    </div>
+
                     <div class="mb-4"></div>
 
                     <button type="submit" class="btn-login" id="btnLogin">
@@ -803,6 +896,20 @@
                 Memproses...
             `;
         });
+
+        function refreshCaptcha() {
+            const img = document.getElementById('captchaImg');
+            if (img) {
+                img.src = '{{ route('captcha') }}?' + new Date().getTime();
+            }
+            const input = document.getElementById('captchaInput');
+            if (input) {
+                input.value = '';
+                input.focus();
+            }
+        }
+        document.getElementById('btnReloadCaptcha')?.addEventListener('click', refreshCaptcha);
+        document.getElementById('captchaBox')?.addEventListener('click', refreshCaptcha);
     </script>
 
     <style>

@@ -393,36 +393,51 @@
                     <i class="fas fa-sync-alt text-primary me-1"></i> Update Status Pesanan &amp; Resi
                 </h6>
 
-                <form action="{{ route('transaksi-penjualan.update-status', $transaksi) }}" method="POST">
-                    @csrf
-                    @method('PATCH')
-
-                    <div class="mb-3">
-                        <label for="status_pesanan" class="form-label text-muted small fw-bold mb-1">Status Alur Pesanan <span class="text-danger">*</span></label>
-                        <select name="status_pesanan" id="status_pesanan" class="form-select" required>
-                            @foreach(App\Models\Transaksi::STATUS_PESANAN as $statusKey => $statusLabel)
-                                <option value="{{ $statusKey }}" {{ $transaksi->status_pesanan === $statusKey ? 'selected' : '' }}>
-                                    {{ $statusLabel }}
-                                </option>
-                            @endforeach
-                        </select>
+                @if($transaksi->isStatusFinal())
+                    <div class="p-3 rounded-3" style="background: #f8fafc; border: 1px solid #e2e8f0;">
+                        <div class="d-flex align-items-center gap-2 mb-2 text-secondary">
+                            <i class="fas fa-lock fa-lg"></i>
+                            <span class="fw-bold fs-6">Status Terkunci (Final)</span>
+                        </div>
+                        <p class="small text-muted mb-0">
+                            Pesanan ini telah berstatus <strong>{{ $transaksi->status_pesanan_label }}</strong>. Alur status pesanan telah selesai dan tidak dapat diubah lagi.
+                        </p>
                     </div>
+                @else
+                    <form action="{{ route('transaksi-penjualan.update-status', $transaksi) }}" method="POST">
+                        @csrf
+                        @method('PATCH')
 
-                    <div class="mb-3">
-                        <label for="kurir" class="form-label text-muted small fw-bold mb-1">Ekspedisi / Kurir</label>
-                        <input type="text" name="kurir" id="kurir" class="form-control" placeholder="Contoh: SPX Standard, J&T, JNE" value="{{ old('kurir', $transaksi->kurir) }}">
-                    </div>
+                        <div class="mb-3">
+                            <label for="status_pesanan" class="form-label text-muted small fw-bold mb-1">Status Alur Pesanan <span class="text-danger">*</span></label>
+                            <select name="status_pesanan" id="status_pesanan" class="form-select" required>
+                                @foreach($allowedStatuses ?? App\Models\Transaksi::getAllowedNextStatuses($transaksi->status_pesanan) as $statusKey => $statusLabel)
+                                    <option value="{{ $statusKey }}" {{ $transaksi->status_pesanan === $statusKey ? 'selected' : '' }}>
+                                        {{ $statusLabel }}
+                                    </option>
+                                @endforeach
+                            </select>
+                            <div class="form-text text-muted" style="font-size: 0.72rem;">
+                                Hanya memunculkan opsi status langkah berikutnya yang logis. Opsi lainnya di-hide otomatis.
+                            </div>
+                        </div>
 
-                    <div class="mb-3">
-                        <label for="no_resi" class="form-label text-muted small fw-bold mb-1">Nomor Resi Ekspedisi</label>
-                        <input type="text" name="no_resi" id="no_resi" class="form-control font-monospace" placeholder="Nomor Resi / AWB" value="{{ old('no_resi', $transaksi->no_resi) }}">
-                    </div>
+                        <div class="mb-3">
+                            <label for="kurir" class="form-label text-muted small fw-bold mb-1">Ekspedisi / Kurir</label>
+                            <input type="text" name="kurir" id="kurir" class="form-control" placeholder="Contoh: SPX Standard, J&T, JNE" value="{{ old('kurir', $transaksi->kurir) }}">
+                        </div>
 
-                    <button type="submit" class="btn btn-primary-custom w-100 justify-content-center">
-                        <i class="fas fa-save me-1"></i>
-                        <span>Simpan Perubahan Status</span>
-                    </button>
-                </form>
+                        <div class="mb-3">
+                            <label for="no_resi" class="form-label text-muted small fw-bold mb-1">Nomor Resi Ekspedisi</label>
+                            <input type="text" name="no_resi" id="no_resi" class="form-control font-monospace" placeholder="Nomor Resi / AWB" value="{{ old('no_resi', $transaksi->no_resi) }}">
+                        </div>
+
+                        <button type="submit" class="btn btn-primary-custom w-100 justify-content-center">
+                            <i class="fas fa-save me-1"></i>
+                            <span>Simpan Perubahan Status</span>
+                        </button>
+                    </form>
+                @endif
             </div>
 
             {{-- BUKTI TRANSAKSI JIKA ADA --}}

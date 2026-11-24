@@ -673,36 +673,49 @@
                             <td class="text-center">
                                 @php
                                     $statusBadge = $trx->status_pesanan_badge_config;
+                                    $isFinal = in_array($trx->status_pesanan, ['batal', 'retur'], true);
                                 @endphp
-                                <span class="badge-status-pill btn-trigger-status"
-                                      data-id="{{ $trx->id }}"
-                                      data-kode="{{ $trx->kode_transaksi }}"
-                                      data-status="{{ $trx->status_pesanan }}"
-                                      data-kurir="{{ $trx->kurir }}"
-                                      data-resi="{{ $trx->no_resi }}"
-                                      data-url="{{ route('transaksi-penjualan.update-status', $trx) }}"
-                                      title="Klik untuk ubah status pesanan"
-                                      style="background: {{ $statusBadge['bg'] }}; color: {{ $statusBadge['color'] }}; border: 1px solid {{ $statusBadge['border'] }};">
-                                    <span class="badge-status-dot" style="background: {{ $statusBadge['dot'] }};"></span>
-                                    <span>{{ $statusBadge['label'] }}</span>
-                                    <i class="fas fa-pencil ms-1" style="font-size: 0.65rem; opacity: 0.6;"></i>
-                                </span>
+                                @if($isFinal)
+                                    <span class="badge-status-pill"
+                                          title="Status pesanan sudah final &amp; terkunci"
+                                          style="background: {{ $statusBadge['bg'] }}; color: {{ $statusBadge['color'] }}; border: 1px solid {{ $statusBadge['border'] }}; cursor: default;">
+                                        <span class="badge-status-dot" style="background: {{ $statusBadge['dot'] }};"></span>
+                                        <span>{{ $statusBadge['label'] }}</span>
+                                        <i class="fas fa-lock ms-1" style="font-size: 0.65rem; opacity: 0.6;"></i>
+                                    </span>
+                                @else
+                                    <span class="badge-status-pill btn-trigger-status"
+                                          data-id="{{ $trx->id }}"
+                                          data-kode="{{ $trx->kode_transaksi }}"
+                                          data-status="{{ $trx->status_pesanan }}"
+                                          data-kurir="{{ $trx->kurir }}"
+                                          data-resi="{{ $trx->no_resi }}"
+                                          data-url="{{ route('transaksi-penjualan.update-status', $trx) }}"
+                                          title="Klik untuk ubah status pesanan"
+                                          style="background: {{ $statusBadge['bg'] }}; color: {{ $statusBadge['color'] }}; border: 1px solid {{ $statusBadge['border'] }}; cursor: pointer;">
+                                        <span class="badge-status-dot" style="background: {{ $statusBadge['dot'] }};"></span>
+                                        <span>{{ $statusBadge['label'] }}</span>
+                                        <i class="fas fa-pencil ms-1" style="font-size: 0.65rem; opacity: 0.6;"></i>
+                                    </span>
+                                @endif
                             </td>
                             <td class="text-center col-freeze-aksi pe-4">
                                 <div class="d-inline-flex align-items-center gap-1">
                                     <a href="{{ route('transaksi-penjualan.show', $trx) }}" class="btn-action-icon btn-action-view" title="Lihat Detail Pesanan">
                                         <i class="fas fa-eye"></i>
                                     </a>
-                                    <button type="button" class="btn-action-icon btn-action-status btn-trigger-status"
-                                            data-id="{{ $trx->id }}"
-                                            data-kode="{{ $trx->kode_transaksi }}"
-                                            data-status="{{ $trx->status_pesanan }}"
-                                            data-kurir="{{ $trx->kurir }}"
-                                            data-resi="{{ $trx->no_resi }}"
-                                            data-url="{{ route('transaksi-penjualan.update-status', $trx) }}"
-                                            title="Update Status Pesanan">
-                                        <i class="fas fa-sync-alt"></i>
-                                    </button>
+                                    @if(! $isFinal)
+                                        <button type="button" class="btn-action-icon btn-action-status btn-trigger-status"
+                                                data-id="{{ $trx->id }}"
+                                                data-kode="{{ $trx->kode_transaksi }}"
+                                                data-status="{{ $trx->status_pesanan }}"
+                                                data-kurir="{{ $trx->kurir }}"
+                                                data-resi="{{ $trx->no_resi }}"
+                                                data-url="{{ route('transaksi-penjualan.update-status', $trx) }}"
+                                                title="Update Status Pesanan">
+                                            <i class="fas fa-sync-alt"></i>
+                                        </button>
+                                    @endif
                                     <a href="{{ route('transaksi-penjualan.cetak-struk', $trx) }}" target="_blank" class="btn-action-icon btn-action-print" title="Cetak Packing Slip & Surat Jalan">
                                         <i class="fas fa-clipboard-check"></i>
                                     </a>
@@ -987,6 +1000,7 @@ document.addEventListener('DOMContentLoaded', function () {
     const modalStatusPesanan = document.getElementById('modal_status_pesanan');
     const modalKurir = document.getElementById('modal_kurir');
     const modalNoResi = document.getElementById('modal_no_resi');
+    const allowedTransitions = @json(App\Models\Transaksi::ALLOWED_STATUS_TRANSITIONS);
 
     document.querySelectorAll('.btn-trigger-status').forEach(btn => {
         btn.addEventListener('click', function () {
@@ -1003,14 +1017,26 @@ document.addEventListener('DOMContentLoaded', function () {
             if (modalUpdateKode) {
                 modalUpdateKode.textContent = kode;
             }
-            if (modalStatusPesanan) {
-                modalStatusPesanan.value = status;
-            }
             if (modalKurir) {
                 modalKurir.value = kurir;
             }
             if (modalNoResi) {
                 modalNoResi.value = resi;
+            }
+
+            // Hanya tampilkan opsi yang diizinkan untuk status saat ini (opsi lainnya di-hide total)
+            if (modalStatusPesanan) {
+                modalStatusPesanan.innerHTML = '';
+                const options = allowedTransitions[status] || { [status]: status };
+                Object.keys(options).forEach(key => {
+                    const opt = document.createElement('option');
+                    opt.value = key;
+                    opt.textContent = options[key];
+                    if (key === status) {
+                        opt.selected = true;
+                    }
+                    modalStatusPesanan.appendChild(opt);
+                });
             }
 
             const modal = new bootstrap.Modal(modalUpdateStatusEl);

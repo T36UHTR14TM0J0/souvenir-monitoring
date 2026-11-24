@@ -377,7 +377,7 @@
         subtitle="Pencatatan pencairan saldo marketplace, setoran modal harian (Debit), dan pemasukan kas toko lainnya."
     />
 
-    {{-- KPI STATS SUMMARY (4 CARDS) --}}
+    {{-- KPI STATS SUMMARY (4 CARDS: KAS MASUK, KAS KELUAR, SISA UANG PERIODE, TOTAL SALDO SEKARANG) --}}
     <div class="row g-3 mb-3">
         {{-- 1. Kas Masuk Periode Aktif --}}
         <div class="col-12 col-sm-6 col-xl-3">
@@ -392,62 +392,70 @@
                             Rp {{ number_format($totalBulanIni ?? 0, 0, ',', '.') }}
                         </div>
                         <div class="kpi-subtext">
-                            {{ number_format($totalTransaksiBulanIni ?? 0) }} transaksi @if(($totalHariIni ?? 0) > 0)| Hari ini: Rp {{ number_format($totalHariIni, 0, ',', '.') }}@endif
+                            Modal: Rp {{ number_format($totalModalDisetorBulanIni ?? 0, 0, ',', '.') }} &bull; {{ number_format($totalTransaksiBulanIni ?? 0) }} trx
                         </div>
                     </div>
                 </div>
             </div>
         </div>
 
-        {{-- 2. Modal Disetor Periode --}}
+        {{-- 2. Kas Keluar Periode Aktif --}}
+        <div class="col-12 col-sm-6 col-xl-3">
+            <div class="kpi-card-modern kpi-accent-danger">
+                <div class="d-flex align-items-center gap-3">
+                    <div class="kpi-icon-wrap" style="background: #fee2e2; color: #ef4444;">
+                        <i class="fas fa-arrow-up-right-from-square"></i>
+                    </div>
+                    <div>
+                        <div class="kpi-label" style="color: #ef4444;">Kas Keluar ({{ $periodeLabel }})</div>
+                        <div class="kpi-value text-danger">
+                            Rp {{ number_format($totalKasKeluarBulanIni ?? 0, 0, ',', '.') }}
+                        </div>
+                        <div class="kpi-subtext">Belanja bahan &amp; operasional</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        {{-- 3. Sisa Uang Periode Aktif --}}
+        <div class="col-12 col-sm-6 col-xl-3">
+            <div class="kpi-card-modern {{ ($sisaUangBulanIni ?? 0) >= 0 ? 'kpi-accent-success' : 'kpi-accent-danger' }}">
+                <div class="d-flex align-items-center gap-3">
+                    <div class="kpi-icon-wrap" style="background: {{ ($sisaUangBulanIni ?? 0) >= 0 ? '#ecfdf5' : '#fff1f2' }}; color: {{ ($sisaUangBulanIni ?? 0) >= 0 ? '#059669' : '#e11d48' }};">
+                        <i class="fas fa-scale-balanced"></i>
+                    </div>
+                    <div>
+                        <div class="kpi-label" style="color: {{ ($sisaUangBulanIni ?? 0) >= 0 ? '#059669' : '#e11d48' }};">Sisa Uang ({{ $periodeLabel }})</div>
+                        <div class="kpi-value {{ ($sisaUangBulanIni ?? 0) >= 0 ? 'text-success' : 'text-danger' }}">
+                            Rp {{ number_format($sisaUangBulanIni ?? 0, 0, ',', '.') }}
+                        </div>
+                        <div class="kpi-subtext">
+                            @if(($sisaUangBulanIni ?? 0) >= 0)
+                                <span class="text-success fw-bold"><i class="fas fa-arrow-trend-up me-1"></i>Surplus Kas Periode</span>
+                            @else
+                                <span class="text-danger fw-bold"><i class="fas fa-arrow-trend-down me-1"></i>Defisit Kas Periode</span>
+                            @endif
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        {{-- 4. Total Saldo Sekarang (Kas Riil Toko All-Time di luar Pengeluaran) --}}
         <div class="col-12 col-sm-6 col-xl-3">
             <div class="kpi-card-modern kpi-accent-indigo">
                 <div class="d-flex align-items-center gap-3">
                     <div class="kpi-icon-wrap" style="background: #eef2ff; color: #4f46e5;">
-                        <i class="fas fa-hand-holding-dollar"></i>
-                    </div>
-                    <div>
-                        <div class="kpi-label">Modal Disetor ({{ $periodeLabel }})</div>
-                        <div class="kpi-value text-dark">
-                            Rp {{ number_format($totalModalDisetorBulanIni ?? 0, 0, ',', '.') }}
-                        </div>
-                        <div class="kpi-subtext">Suntikan modal pemilik (Debit)</div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        {{-- 3. Pendapatan Lain Periode --}}
-        <div class="col-12 col-sm-6 col-xl-3">
-            <div class="kpi-card-modern kpi-accent-warning">
-                <div class="d-flex align-items-center gap-3">
-                    <div class="kpi-icon-wrap" style="background: #fffbeb; color: #d97706;">
-                        <i class="fas fa-sack-dollar"></i>
-                    </div>
-                    <div>
-                        <div class="kpi-label" style="color: #d97706;">Pendapatan Lain ({{ $periodeLabel }})</div>
-                        <div class="kpi-value" style="color: #d97706;">
-                            Rp {{ number_format($totalPendapatanLainBulanIni ?? 0, 0, ',', '.') }}
-                        </div>
-                        <div class="kpi-subtext">Pemasukan kas non-modal</div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        {{-- 4. Total Akumulasi Kas Masuk --}}
-        <div class="col-12 col-sm-6 col-xl-3">
-            <div class="kpi-card-modern kpi-accent-success">
-                <div class="d-flex align-items-center gap-3">
-                    <div class="kpi-icon-wrap" style="background: #ecfdf5; color: #059669;">
                         <i class="fas fa-vault"></i>
                     </div>
                     <div>
-                        <div class="kpi-label" style="color: #059669;">Akumulasi Kas Masuk</div>
-                        <div class="kpi-value text-success">
-                            Rp {{ number_format($totalAkumulasi ?? 0, 0, ',', '.') }}
+                        <div class="kpi-label" style="color: #4f46e5;">Total Saldo Sekarang</div>
+                        <div class="kpi-value {{ ($sisaUangAkumulasi ?? 0) >= 0 ? 'text-dark' : 'text-danger' }}">
+                            Rp {{ number_format($sisaUangAkumulasi ?? 0, 0, ',', '.') }}
                         </div>
-                        <div class="kpi-subtext">{{ number_format($totalTransaksiSemua ?? $kasMasuks->total()) }} transaksi tercatat (All-time)</div>
+                        <div class="kpi-subtext">
+                            Sisa kas riil toko (All-Time)
+                        </div>
                     </div>
                 </div>
             </div>

@@ -17,6 +17,7 @@ use Illuminate\Support\Facades\Route;
 // Auth
 Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
 Route::post('/login', [AuthController::class, 'login']);
+Route::get('/captcha', [AuthController::class, 'generateCaptcha'])->name('captcha');
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
 Route::middleware(['auth', 'user.active'])->group(function () {

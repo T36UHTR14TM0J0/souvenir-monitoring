@@ -18,28 +18,72 @@ class DashboardController extends Controller
     {
         $periode = (string) $request->get('periode', 'bulan');
         $forecastHorizon = max(1, min(6, (int) $request->get('horizon', 3)));
-
-        // Tentukan anchor bulan & tahun secara cerdas:
-        // Jika user memilih bulan/tahun di filter, gunakan pilihan tersebut.
-        // Jika belum memilih dan bulan kalender saat ini belum memiliki transaksi (misal seeder s.d. Okt 2026),
-        // otomatis gunakan bulan transaksi terakhir agar dashboard langsung menampilkan data aktual yang kaya.
-        $latestTrxDate = Transaksi::max('tanggal');
-        $defaultAnchor = $latestTrxDate ? Carbon::parse($latestTrxDate) : now();
-
-        if (! $request->filled('bulan') && ! $request->filled('tahun')) {
-            $hasCurrentMonthData = Transaksi::whereYear('tanggal', now()->year)
-                ->whereMonth('tanggal', now()->month)
-                ->exists();
-            $anchorDate = $hasCurrentMonthData ? now() : $defaultAnchor;
-        } else {
-            $reqTahun = (int) $request->get('tahun', $defaultAnchor->year);
-            $reqBulan = (int) $request->get('bulan', $defaultAnchor->month);
-            $anchorDate = Carbon::createFromDate($reqTahun, max(1, min(12, $reqBulan)), 1);
+        $activeTab = (string) $request->get('tab', 'pane-forecast');
+        $validTabs = ['pane-forecast', 'pane-marketplace', 'pane-operasional', 'pane-peramalan-stok', 'pane-aktivitas'];
+        if (! in_array($activeTab, $validTabs, true)) {
+            $activeTab = 'pane-forecast';
         }
+
+        // Tentukan periode anchor (sampai bulan & tahun) dan rentang historis (dari bulan & tahun)
+        // Mendukung input format datepicker (YYYY-MM) maupun input terpisah (bulan & tahun)
+        $rawSampai = (string) $request->get('sampai_bulan', '');
+        $rawDari = (string) $request->get('dari_bulan', '');
+
+        if ($request->filled('sampai_bulan') && str_contains($rawSampai, '-')) {
+            $parts = explode('-', $rawSampai);
+            $reqTahun = (int) ($parts[0] ?? now()->year);
+            $reqBulan = (int) ($parts[1] ?? now()->month);
+        } else {
+            $reqTahun = $request->filled('sampai_tahun')
+                ? (int) $request->get('sampai_tahun')
+                : ($request->filled('tahun') ? (int) $request->get('tahun') : (int) now()->year);
+            $reqBulan = $request->filled('sampai_bulan')
+                ? (int) $request->get('sampai_bulan')
+                : ($request->filled('bulan') ? (int) $request->get('bulan') : (int) now()->month);
+        }
+
+        if ($reqTahun <= 0) {
+            $reqTahun = (int) now()->year;
+        }
+        if ($reqBulan < 1 || $reqBulan > 12) {
+            $reqBulan = (int) now()->month;
+        }
+        $anchorDate = Carbon::createFromDate($reqTahun, $reqBulan, 1);
 
         $bulanIni = (int) $anchorDate->month;
         $tahunIni = (int) $anchorDate->year;
         $namaBulanIni = $anchorDate->translatedFormat('F Y');
+
+        $sampaiBulan = $bulanIni;
+        $sampaiTahun = $tahunIni;
+
+        $defaultDariDate = $anchorDate->copy()->subMonths(11);
+
+        if ($request->filled('dari_bulan') && str_contains($rawDari, '-')) {
+            $dParts = explode('-', $rawDari);
+            $dariTahun = (int) ($dParts[0] ?? $defaultDariDate->year);
+            $dariBulan = (int) ($dParts[1] ?? $defaultDariDate->month);
+        } else {
+            $dariTahun = $request->filled('dari_tahun') ? (int) $request->get('dari_tahun') : (int) $defaultDariDate->year;
+            $dariBulan = $request->filled('dari_bulan') ? (int) $request->get('dari_bulan') : (int) $defaultDariDate->month;
+        }
+
+        if ($dariTahun <= 0) {
+            $dariTahun = (int) $defaultDariDate->year;
+        }
+        if ($dariBulan < 1 || $dariBulan > 12) {
+            $dariBulan = (int) $defaultDariDate->month;
+        }
+
+        $dariDate = Carbon::createFromDate($dariTahun, $dariBulan, 1);
+        if ($dariDate->greaterThan($anchorDate)) {
+            $dariDate = $anchorDate->copy()->subMonths(11);
+            $dariBulan = (int) $dariDate->month;
+            $dariTahun = (int) $dariDate->year;
+        }
+
+        $dariMonthValue = sprintf('%04d-%02d', $dariTahun, $dariBulan);
+        $sampaiMonthValue = sprintf('%04d-%02d', $sampaiTahun, $sampaiBulan);
 
         // ============================================
         // 1. KPI PERIODE BULAN AKTIF (MENCAKUP SEMUA MODUL)
@@ -125,6 +169,7 @@ class DashboardController extends Controller
             $chCount = (int) (clone $chQuery)->count();
 
             $channelStats[$chKey] = [
+                'channel_key' => $chKey,
                 'label' => $chLabel,
                 'omzet' => $chOmzet,
                 'biaya_admin' => $chAdmin,
@@ -200,9 +245,22 @@ class DashboardController extends Controller
             : 0.0;
 
         // ============================================
-        // 3. DATA HISTORIS 12 BULAN + ENGINE FORECASTING
+        // 3. DATA HISTORIS & ENGINE FORECASTING
         // ============================================
-        $historyMonths = 12;
+        $cursor = $dariDate->copy()->startOfMonth();
+        $endCursor = $anchorDate->copy()->startOfMonth();
+        $historyDates = [];
+        while ($cursor->lessThanOrEqualTo($endCursor)) {
+            $historyDates[] = $cursor->copy();
+            $cursor->addMonth();
+            if (count($historyDates) > 60) {
+                break;
+            }
+        }
+        if (count($historyDates) < 2) {
+            $historyDates = [$anchorDate->copy()->subMonth(), $anchorDate->copy()];
+        }
+
         $monthlyHistory = [];
         $labels = [];
         $dataPenjualan = [];
@@ -214,8 +272,7 @@ class DashboardController extends Controller
         $dataTiktok = [];
         $dataLazada = [];
 
-        for ($i = $historyMonths - 1; $i >= 0; $i--) {
-            $mDate = $anchorDate->copy()->subMonths($i);
+        foreach ($historyDates as $mDate) {
             $m = (int) $mDate->month;
             $y = (int) $mDate->year;
             $lbl = $mDate->translatedFormat('M Y');
@@ -276,7 +333,7 @@ class DashboardController extends Controller
         $forecastLabels = [];
         for ($h = 1; $h <= $forecastHorizon; $h++) {
             $fDate = $anchorDate->copy()->addMonths($h);
-            $forecastLabels[] = $fDate->translatedFormat('M Y').' (Prediksi)';
+            $forecastLabels[] = $fDate->translatedFormat('M Y');
         }
 
         $fcPenjualan = $this->runHoltForecast($dataPenjualan, $forecastHorizon, 0.45, 0.25);
@@ -365,23 +422,23 @@ class DashboardController extends Controller
         // 5. DEMAND FORECASTING PRODUK & BAHAN BAKU (PREDIKSI KEBUTUHAN STOK)
         // ============================================
         $threeMonthsAgo = $anchorDate->copy()->subMonths(2)->startOfMonth();
-        $endOfAnchor = $anchorDate->copy()->endOfMonth();
+        $endOfAnchor = $anchorDate->isCurrentMonth() ? now() : $anchorDate->copy()->endOfMonth();
 
-        // Top 5 Produk Terlaris Bulan Ini + Prediksi Permintaan Bulan Depan
+        // Top 10 Produk Terlaris Bulan Ini + Prediksi Permintaan Bulan Depan
         $topProduk = TransaksiDetail::select(
-            'produk_id',
-            'nama_produk',
-            DB::raw('SUM(qty) as total_qty'),
-            DB::raw('SUM(subtotal) as total_omzet')
+            'transaksi_details.produk_id',
+            'transaksi_details.nama_produk',
+            DB::raw('SUM(transaksi_details.qty) as total_qty'),
+            DB::raw('SUM(transaksi_details.subtotal) as total_omzet'),
+            DB::raw('GROUP_CONCAT(DISTINCT transaksis.channel) as channels')
         )
-            ->whereHas('transaksi', function ($q) use ($bulanIni, $tahunIni) {
-                $q->whereMonth('tanggal', $bulanIni)
-                    ->whereYear('tanggal', $tahunIni)
-                    ->whereNotIn('status_pesanan', ['batal', 'retur']);
-            })
-            ->groupBy('produk_id', 'nama_produk')
+            ->join('transaksis', 'transaksis.id', '=', 'transaksi_details.transaksi_id')
+            ->whereMonth('transaksis.tanggal', $bulanIni)
+            ->whereYear('transaksis.tanggal', $tahunIni)
+            ->whereNotIn('transaksis.status_pesanan', ['batal', 'retur'])
+            ->groupBy('transaksi_details.produk_id', 'transaksi_details.nama_produk')
             ->orderByDesc('total_qty')
-            ->limit(5)
+            ->limit(10)
             ->get()
             ->map(function ($item) use ($threeMonthsAgo, $endOfAnchor) {
                 $avg3M = (float) TransaksiDetail::where('produk_id', $item->produk_id)
@@ -441,24 +498,125 @@ class DashboardController extends Controller
             ->limit(8)
             ->get();
 
+        // Total Saldo Sekarang (di luar biaya pengeluaran / sisa kas riil toko all-time)
+        $totalKasMasukAllTime = (float) KasMasuk::sum('jumlah');
+        $totalKasKeluarAllTime = (float) Pengeluaran::sum('jumlah');
+        $totalSaldoSekarang = $totalKasMasukAllTime - $totalKasKeluarAllTime;
+
+        // Peramalan Stok & Runway Kebutuhan Produk Souvenir
+        $sales30Days = TransaksiDetail::select('produk_id', DB::raw('SUM(qty) as total_qty'))
+            ->whereHas('transaksi', function ($q) use ($endOfAnchor) {
+                $q->whereBetween('tanggal', [$endOfAnchor->copy()->subDays(30)->toDateString(), $endOfAnchor->toDateString()])
+                    ->whereNotIn('status_pesanan', ['batal', 'retur']);
+            })
+            ->groupBy('produk_id')
+            ->pluck('total_qty', 'produk_id');
+
+        $stokForecasting = Produk::with(['kategori', 'satuan'])
+            ->souvenirJadi()
+            ->get()
+            ->map(function ($p) use ($sales30Days) {
+                $qty30 = (float) ($sales30Days[$p->id] ?? 0);
+                $lajuHarian = round($qty30 / 30, 2);
+                $prediksiKebutuhan = (int) ceil(max($qty30, $lajuHarian * 30) * 1.05);
+
+                if ($p->stok <= 0) {
+                    $runwayDays = 0;
+                    $statusKey = 'kritis';
+                    $statusLabel = 'Habis / Kritis';
+                    $statusBadge = 'danger';
+                } elseif ($lajuHarian <= 0) {
+                    $runwayDays = 999;
+                    $statusKey = 'aman';
+                    $statusLabel = 'Stok Aman';
+                    $statusBadge = 'success';
+                } else {
+                    $runwayDays = (int) floor($p->stok / $lajuHarian);
+                    if ($runwayDays <= 7) {
+                        $statusKey = 'kritis';
+                        $statusLabel = 'Kritis (< 7 Hari)';
+                        $statusBadge = 'danger';
+                    } elseif ($runwayDays <= 14 || $p->stok <= $p->stok_minimal) {
+                        $statusKey = 'restock';
+                        $statusLabel = 'Perlu Restock';
+                        $statusBadge = 'warning';
+                    } elseif ($runwayDays <= 45) {
+                        $statusKey = 'aman';
+                        $statusLabel = 'Stok Aman';
+                        $statusBadge = 'success';
+                    } else {
+                        $statusKey = 'surplus';
+                        $statusLabel = 'Surplus / Cukup';
+                        $statusBadge = 'info';
+                    }
+                }
+
+                $targetStock = max((int) $p->stok_minimal, $prediksiKebutuhan);
+                $rekomendasiRestock = max(0, $targetStock - (int) $p->stok);
+
+                return (object) [
+                    'id' => $p->id,
+                    'kode_produk' => $p->kode_produk,
+                    'nama_produk' => $p->nama_produk,
+                    'kategori' => $p->kategori->nama_kategori ?? '-',
+                    'satuan' => $p->satuan->singkatan ?? 'pcs',
+                    'stok' => (int) $p->stok,
+                    'stok_minimal' => (int) $p->stok_minimal,
+                    'qty_terjual_30d' => (int) $qty30,
+                    'laju_harian' => $lajuHarian,
+                    'prediksi_kebutuhan' => $prediksiKebutuhan,
+                    'runway_days' => $runwayDays,
+                    'status_key' => $statusKey,
+                    'status_label' => $statusLabel,
+                    'status_badge' => $statusBadge,
+                    'rekomendasi_restock' => $rekomendasiRestock,
+                ];
+            })
+            ->sortBy(function ($item) {
+                $priority = match ($item->status_key) {
+                    'kritis' => 1,
+                    'restock' => 2,
+                    'surplus' => 3,
+                    default => 4,
+                };
+
+                return [$priority, $item->runway_days, $item->stok];
+            })
+            ->values();
+
+        $stokForecastingSummary = [
+            'total_sku' => $stokForecasting->count(),
+            'kritis_count' => $stokForecasting->where('status_key', 'kritis')->count(),
+            'restock_count' => $stokForecasting->where('status_key', 'restock')->count(),
+            'aman_count' => $stokForecasting->where('status_key', 'aman')->count(),
+            'surplus_count' => $stokForecasting->where('status_key', 'surplus')->count(),
+            'total_rekomendasi_unit' => (int) $stokForecasting->sum('rekomendasi_restock'),
+        ];
+
         // ============================================
-        // 7. AKTIVITAS TERBARU LINTAS MODUL
+        // 7. AKTIVITAS TERBARU PADA BULAN TERPILIH
         // ============================================
         $transaksiTerbaru = Transaksi::with('details')
+            ->whereMonth('tanggal', $bulanIni)
+            ->whereYear('tanggal', $tahunIni)
             ->latest('tanggal')
             ->latest('id')
-            ->limit(5)
+            ->limit(15)
             ->get();
 
         $pembelianTerbaru = Pengeluaran::modalBahan()
+            ->whereMonth('tanggal', $bulanIni)
+            ->whereYear('tanggal', $tahunIni)
             ->latest('tanggal')
             ->latest('id')
-            ->limit(5)
+            ->limit(15)
             ->get();
 
-        $pengeluaranTerbaru = Pengeluaran::latest('tanggal')
+        $pengeluaranTerbaru = Pengeluaran::whereMonth('tanggal', $bulanIni)
+            ->whereYear('tanggal', $tahunIni)
+            ->latest('tanggal')
             ->latest('id')
-            ->limit(5)
+            ->limit(15)
             ->get();
 
         // Statistik Master Katalog
@@ -467,8 +625,8 @@ class DashboardController extends Controller
         $totalBahanBaku = 0;
         $totalKategori = Kategori::count();
 
-        // Pilihan Filter Tahun & Bulan untuk Modal Filter Dashboard
-        $tahunList = collect([now()->year, now()->year - 1, 2026, 2025])->unique()->sortDesc()->values();
+        // Pilihan Filter Tahun & Bulan untuk Filter Dashboard
+        $tahunList = collect([now()->year + 1, now()->year, now()->year - 1, 2026, 2025, 2024])->unique()->sortDesc()->values();
         $bulanList = [
             1 => 'Januari', 2 => 'Februari', 3 => 'Maret', 4 => 'April',
             5 => 'Mei', 6 => 'Juni', 7 => 'Juli', 8 => 'Agustus',
@@ -477,10 +635,17 @@ class DashboardController extends Controller
 
         return view('dashboard.index', compact(
             'periode',
+            'activeTab',
             'forecastHorizon',
             'bulanIni',
             'tahunIni',
             'namaBulanIni',
+            'dariBulan',
+            'dariTahun',
+            'sampaiBulan',
+            'sampaiTahun',
+            'dariMonthValue',
+            'sampaiMonthValue',
             'tahunList',
             'bulanList',
             // KPI Utama & Semua Modul
@@ -505,7 +670,8 @@ class DashboardController extends Controller
             'topProduk', 'produkStokMenipis',
             'transaksiTerbaru', 'pembelianTerbaru', 'pengeluaranTerbaru',
             'pengeluaranPerKategori',
-            'totalProduk', 'totalSouvenirJadi', 'totalBahanBaku', 'totalKategori'
+            'totalProduk', 'totalSouvenirJadi', 'totalBahanBaku', 'totalKategori',
+            'totalSaldoSekarang', 'stokForecasting', 'stokForecastingSummary'
         ));
     }
 

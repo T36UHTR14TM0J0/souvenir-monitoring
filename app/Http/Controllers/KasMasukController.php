@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\KasMasuk;
+use App\Models\Pengeluaran;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
@@ -105,6 +106,25 @@ class KasMasukController extends Controller
                 ->whereYear('tanggal', $anchorDate->year);
         }
 
+        $statsPengeluaranQuery = Pengeluaran::query();
+        if ($hasDateFilter) {
+            if ($request->filled('dari_tanggal')) {
+                $statsPengeluaranQuery->whereDate('tanggal', '>=', $request->dari_tanggal);
+            }
+            if ($request->filled('sampai_tanggal')) {
+                $statsPengeluaranQuery->whereDate('tanggal', '<=', $request->sampai_tanggal);
+            }
+            if ($request->filled('bulan')) {
+                $statsPengeluaranQuery->whereMonth('tanggal', $request->bulan);
+            }
+            if ($request->filled('tahun')) {
+                $statsPengeluaranQuery->whereYear('tanggal', $request->tahun);
+            }
+        } else {
+            $statsPengeluaranQuery->whereMonth('tanggal', $anchorDate->month)
+                ->whereYear('tanggal', $anchorDate->year);
+        }
+
         $totalBulanIni = (float) (clone $statsQuery)->sum('jumlah');
         $totalModalDisetorBulanIni = (float) (clone $statsQuery)->where('tipe', 'modal_pemilik')->sum('jumlah');
         $totalPendapatanLainBulanIni = (float) (clone $statsQuery)->where('tipe', 'pendapatan_lain')->sum('jumlah');
@@ -113,6 +133,12 @@ class KasMasukController extends Controller
         $totalHariIni = (float) KasMasuk::whereDate('tanggal', today())->sum('jumlah');
         $totalAkumulasi = (float) KasMasuk::sum('jumlah');
         $totalTransaksiSemua = (int) KasMasuk::count();
+
+        // Kas Keluar & Sisa Uang
+        $totalKasKeluarBulanIni = (float) (clone $statsPengeluaranQuery)->sum('jumlah');
+        $totalKasKeluarAkumulasi = (float) Pengeluaran::sum('jumlah');
+        $sisaUangBulanIni = $totalBulanIni - $totalKasKeluarBulanIni;
+        $sisaUangAkumulasi = $totalAkumulasi - $totalKasKeluarAkumulasi;
 
         $tipes = KasMasuk::TIPE;
         $sumbers = KasMasuk::SUMBER;
@@ -127,6 +153,10 @@ class KasMasukController extends Controller
             'totalHariIni',
             'totalAkumulasi',
             'totalTransaksiSemua',
+            'totalKasKeluarBulanIni',
+            'totalKasKeluarAkumulasi',
+            'sisaUangBulanIni',
+            'sisaUangAkumulasi',
             'tipes',
             'sumbers'
         ));

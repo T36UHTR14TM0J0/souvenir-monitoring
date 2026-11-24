@@ -117,28 +117,28 @@
     .kpi-pill-purple  { background: #f3e8ff; color: #7c3aed; border: 1px solid #ddd6fe; }
 
     /* =========================================================================
-       2. UNIFIED TABS & ACTION BUTTONS (UKURAN & JARAK 100% SERAGAM 38PX)
+       2. UNIFIED TABS & ACTION BUTTONS (UKURAN PRESISI SERAGAM 32PX & COMPACT)
        ========================================================================= */
     .dash-toolbar-row {
         display: flex;
         flex-wrap: wrap;
         align-items: center;
         justify-content: space-between;
-        gap: 12px;
+        gap: 8px;
     }
 
     .dash-tabs-group {
         display: flex;
         flex-wrap: wrap;
         align-items: center;
-        gap: 8px;
+        gap: 6px;
     }
 
     .dash-actions-group {
         display: flex;
         flex-wrap: wrap;
         align-items: center;
-        gap: 8px;
+        gap: 6px;
     }
 
     .dash-tab-btn,
@@ -146,16 +146,16 @@
     .btn-secondary-custom,
     .btn-filter-custom,
     .btn-reset-custom {
-        height: 38px !important;
-        min-height: 38px !important;
-        padding: 0 16px !important;
-        font-size: 0.8125rem !important;
+        height: 32px !important;
+        min-height: 32px !important;
+        padding: 0 12px !important;
+        font-size: 0.75rem !important;
         font-weight: 600 !important;
-        border-radius: 0.5rem !important;
+        border-radius: 0.375rem !important;
         display: inline-flex !important;
         align-items: center !important;
         justify-content: center !important;
-        gap: 8px !important;
+        gap: 6px !important;
         white-space: nowrap !important;
         text-decoration: none !important;
         line-height: 1 !important;
@@ -180,14 +180,14 @@
         background: linear-gradient(135deg, #26476f 0%, #1a304d 100%) !important;
         color: #ffffff !important;
         border-color: #1a304d !important;
-        box-shadow: 0 2px 6px rgba(38, 71, 111, 0.28) !important;
+        box-shadow: 0 2px 4px rgba(38, 71, 111, 0.22) !important;
     }
 
     .btn-primary-custom {
         background: linear-gradient(135deg, #26476f 0%, #1a304d 100%) !important;
         border: 1px solid #1a304d !important;
         color: #ffffff !important;
-        box-shadow: 0 2px 4px rgba(38, 71, 111, 0.25) !important;
+        box-shadow: 0 1px 3px rgba(38, 71, 111, 0.2) !important;
     }
     .btn-primary-custom:hover {
         background: linear-gradient(135deg, #1f3a5c 0%, #14243b 100%) !important;
@@ -210,7 +210,7 @@
         background: linear-gradient(135deg, #4f46e5 0%, #3730a3 100%) !important;
         border: 1px solid #3730a3 !important;
         color: #ffffff !important;
-        box-shadow: 0 2px 4px rgba(79, 70, 229, 0.25) !important;
+        box-shadow: 0 1px 3px rgba(79, 70, 229, 0.2) !important;
     }
     .btn-filter-custom:hover {
         background: linear-gradient(135deg, #4338ca 0%, #312e81 100%) !important;
@@ -222,7 +222,7 @@
         background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%) !important;
         border: 1px solid #dc2626 !important;
         color: #ffffff !important;
-        box-shadow: 0 2px 4px rgba(239, 68, 68, 0.25) !important;
+        box-shadow: 0 1px 3px rgba(239, 68, 68, 0.2) !important;
     }
     .btn-reset-custom:hover {
         background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%) !important;
@@ -235,25 +235,25 @@
         display: inline-flex;
         flex-wrap: wrap;
         align-items: center;
-        gap: 6px;
+        gap: 3px;
         background: #f1f5f9;
-        padding: 4px;
-        border-radius: 0.55rem;
+        padding: 2px;
+        border-radius: 0.45rem;
         border: 1px solid #e2e8f0;
     }
     .chart-mode-btn {
-        height: 32px !important;
-        padding: 0 12px !important;
-        font-size: 0.76rem !important;
+        height: 26px !important;
+        padding: 0 9px !important;
+        font-size: 0.72rem !important;
         font-weight: 600 !important;
-        border-radius: 0.4rem !important;
+        border-radius: 0.35rem !important;
         border: 1px solid transparent !important;
         background: transparent !important;
         color: #475569 !important;
         display: inline-flex !important;
         align-items: center !important;
         justify-content: center !important;
-        gap: 6px !important;
+        gap: 5px !important;
         cursor: pointer !important;
         transition: all 0.15s ease !important;
         white-space: nowrap !important;
@@ -266,59 +266,253 @@
         background: #ffffff !important;
         color: #26476f !important;
         border-color: #cbd5e1 !important;
-        box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08) !important;
+        box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06) !important;
     }
 
     /* =========================================================================
        3. CARD HEADER, METRIC STRIP & FILTER CHIPS
        ========================================================================= */
-    .dash-chips-row {
+    .dash-main-filter-bar {
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-radius: 0.45rem;
+        padding: 8px 12px;
+        margin-top: 10px;
         display: flex;
         flex-wrap: wrap;
         align-items: center;
+        justify-content: space-between;
         gap: 8px;
-        margin-top: 14px;
-        padding-top: 14px;
-        border-top: 1px solid #e2e8f0;
+    }
+    .dash-filter-controls {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px;
+    }
+    .dash-filter-label {
+        font-size: 0.74rem;
+        font-weight: 700;
+        color: #334155;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+    }
+    .dash-filter-select {
+        height: 30px !important;
+        min-height: 30px !important;
+        font-size: 0.75rem !important;
+        border-color: #cbd5e1 !important;
+        border-radius: 0.35rem !important;
+        background-color: #ffffff !important;
+        color: #1e293b !important;
+        padding: 0 1.6rem 0 0.6rem !important;
+        width: auto !important;
+        display: inline-block !important;
+        flex: 0 0 auto !important;
+    }
+    .dash-filter-input {
+        height: 30px !important;
+        min-height: 30px !important;
+        font-size: 0.75rem !important;
+        border-color: #cbd5e1 !important;
+        border-radius: 0.35rem !important;
+        background-color: #ffffff !important;
+        color: #1e293b !important;
+        padding: 0 0.5rem !important;
+        width: auto !important;
+        display: inline-block !important;
+        flex: 0 0 auto !important;
+    }
+    .custom-month-picker {
+        position: relative;
+        display: inline-block;
+    }
+    .month-picker-trigger {
+        height: 32px;
+        min-width: 155px;
+        padding: 0 10px;
+        font-size: 0.76rem;
+        font-weight: 600;
+        background: #ffffff;
+        border: 1px solid #cbd5e1;
+        border-radius: 0.35rem;
+        color: #1e293b;
+        display: inline-flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 6px;
+        cursor: pointer;
+        transition: all 0.15s ease;
+    }
+    .month-picker-trigger:hover,
+    .month-picker-trigger.active {
+        background: #f8fafc;
+        border-color: #3b82f6;
+        box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.15);
+    }
+    .month-picker-dropdown {
+        position: absolute;
+        top: calc(100% + 4px);
+        left: 0;
+        z-index: 1050;
+        width: 220px;
+        background: #ffffff;
+        border: 1px solid #cbd5e1;
+        border-radius: 0.5rem;
+        box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.12), 0 8px 10px -6px rgba(0, 0, 0, 0.08);
+        padding: 8px;
+    }
+    .month-picker-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 6px;
+        padding-bottom: 5px;
+        border-bottom: 1px solid #f1f5f9;
+    }
+    .btn-picker-nav {
+        background: transparent;
+        border: none;
+        color: #64748b;
+        width: 24px;
+        height: 24px;
+        border-radius: 4px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        font-size: 0.7rem;
+    }
+    .btn-picker-nav:hover {
+        background: #f1f5f9;
+        color: #0f172a;
+    }
+    .month-picker-year {
+        font-size: 0.82rem;
+        font-weight: 700;
+        color: #0f172a;
+    }
+    .month-picker-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 4px;
+    }
+    .btn-month-cell {
+        background: #f8fafc;
+        border: 1px solid transparent;
+        border-radius: 4px;
+        padding: 5px 0;
+        font-size: 0.72rem;
+        font-weight: 600;
+        color: #334155;
+        text-align: center;
+        cursor: pointer;
+        transition: all 0.12s ease;
+    }
+    .btn-month-cell:hover {
+        background: #e2e8f0;
+        color: #0f172a;
+    }
+    .btn-month-cell.active {
+        background: #2563eb !important;
+        color: #ffffff !important;
+        font-weight: 700;
+    }
+    .btn-preset-pill {
+        height: 26px;
+        padding: 0 9px;
+        font-size: 0.69rem;
+        font-weight: 600;
+        border-radius: 13px;
+        border: 1px solid #cbd5e1;
+        background: #ffffff;
+        color: #475569;
+        cursor: pointer;
+        transition: all 0.15s ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        line-height: 1;
+        text-decoration: none;
+    }
+    .btn-preset-pill:hover {
+        background: #f1f5f9;
+        color: #0f172a;
+        border-color: #94a3b8;
+    }
+    .btn-preset-pill.active {
+        background: #eff6ff;
+        color: #1d4ed8;
+        border-color: #93c5fd;
+        font-weight: 700;
+        box-shadow: 0 1px 2px rgba(29, 78, 216, 0.1);
+    }
+    .filter-pill-btn {
+        height: 26px;
+        padding: 0 9px;
+        font-size: 0.69rem;
+        font-weight: 600;
+        border-radius: 13px;
+        border: 1px solid #cbd5e1;
+        background: #ffffff;
+        color: #64748b;
+        cursor: pointer;
+        transition: all 0.15s ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        line-height: 1;
+    }
+    .filter-pill-btn:hover {
+        background: #f8fafc;
+        color: #1e293b;
+        border-color: #94a3b8;
+    }
+    .filter-pill-btn.active {
+        background: linear-gradient(135deg, #26476f 0%, #1a304d 100%);
+        color: #ffffff !important;
+        border-color: #1a304d;
+        box-shadow: 0 1px 3px rgba(38, 71, 111, 0.2);
     }
 
     .filter-chip {
         display: inline-flex;
         align-items: center;
-        gap: 6px;
+        gap: 5px;
         background: #eff6ff;
         color: #1e40af;
         border: 1px solid #bfdbfe;
-        padding: 5px 12px;
-        border-radius: 2rem;
-        font-size: 0.73rem;
+        padding: 3px 8px;
+        border-radius: 12px;
+        font-size: 0.69rem;
         font-weight: 600;
         line-height: 1.2;
     }
 
     .card-header-clean {
         background: #ffffff;
-        padding: 16px 20px;
+        padding: 11px 16px;
         border-bottom: 1px solid #e2e8f0;
         display: flex;
         flex-wrap: wrap;
         align-items: center;
         justify-content: space-between;
-        gap: 12px;
+        gap: 8px;
     }
     .card-header-title-wrap {
         display: flex;
         align-items: center;
-        gap: 12px;
+        gap: 10px;
     }
     .header-icon-badge {
-        width: 38px;
-        height: 38px;
-        border-radius: 0.5rem;
+        width: 32px;
+        height: 32px;
+        border-radius: 0.4rem;
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        font-size: 0.95rem;
+        font-size: 0.85rem;
         flex-shrink: 0;
     }
 
@@ -330,30 +524,30 @@
         border-bottom: 1px solid #e2e8f0;
     }
     .chart-summary-item {
-        padding: 12px 20px;
+        padding: 8px 16px;
         border-right: 1px solid #e2e8f0;
     }
     .chart-summary-item:last-child {
         border-right: none;
     }
     .chart-summary-label {
-        font-size: 0.68rem;
+        font-size: 0.65rem;
         font-weight: 700;
         text-transform: uppercase;
         letter-spacing: 0.04em;
         color: #64748b;
-        margin-bottom: 3px;
+        margin-bottom: 2px;
     }
     .chart-summary-value {
-        font-size: 0.95rem;
+        font-size: 0.88rem;
         font-weight: 800;
         color: #0f172a;
         font-variant-numeric: tabular-nums;
     }
     .chart-summary-sub {
-        font-size: 0.68rem;
+        font-size: 0.65rem;
         color: #64748b;
-        margin-top: 2px;
+        margin-top: 1px;
     }
     @media (max-width: 991.98px) {
         .chart-summary-strip {
@@ -413,6 +607,14 @@
     /* =========================================================================
        4. TABLE NAVY GRADIENT & FREEZE AKSI (PERSIS KATALOG SOUVENIR)
        ========================================================================= */
+    .feature-filter-card {
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 0.45rem;
+        padding: 7px 12px;
+        margin-bottom: 12px;
+    }
+
     .table-produk {
         width: 100%;
         margin-bottom: 0;
@@ -424,19 +626,19 @@
     .table-produk thead th {
         background-color: transparent !important;
         color: #ffffff !important;
-        font-size: 0.72rem;
+        font-size: 0.69rem;
         font-weight: 700;
         text-transform: uppercase;
         letter-spacing: 0.05em;
         border-bottom: none !important;
-        padding: 12px 16px;
+        padding: 9px 12px;
         white-space: nowrap;
     }
     .table-produk tbody td {
-        padding: 12px 16px;
+        padding: 9px 12px;
         vertical-align: middle;
         border-bottom: 1px solid #f1f5f9;
-        font-size: 0.8125rem;
+        font-size: 0.78rem;
         background-color: #ffffff;
         color: #334155;
     }
@@ -463,17 +665,17 @@
     }
 
     .btn-action-icon {
-        width: 32px;
-        height: 32px;
+        width: 28px;
+        height: 28px;
         padding: 0;
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        border-radius: 0.45rem;
+        border-radius: 0.35rem;
         background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
         color: #ffffff !important;
         border: 1px solid #0284c7;
-        font-size: 0.8rem;
+        font-size: 0.75rem;
         text-decoration: none;
         transition: all 0.15s ease;
     }
@@ -520,7 +722,59 @@
         subtitle="Ringkasan eksekutif performa 3 Marketplace (Shopee, TikTok Shop, Lazada), Arus Kas & Pengeluaran Toko, serta Proyeksi Bisnis Berbasis Time-Series."
     />
 
-    {{-- 2. EMPAT KPI UTAMA (DESAIN EKSEKUTIF, RAPIH, TIDAK TERPOTONG) --}}
+    {{-- 2. FILTER UTAMA DASHBOARD (INPUTAN BERSAMPINGAN: BULAN KIRI, TAHUN KANAN, DEFAULT BULAN BERJALAN) --}}
+    @php
+        $activeFilterCount = 0;
+        if (request()->filled('bulan') && (int) request('bulan') !== now()->month) $activeFilterCount++;
+        if (request()->filled('tahun') && (int) request('tahun') !== now()->year) $activeFilterCount++;
+        if (request()->filled('horizon') && (int) request('horizon') !== 3) $activeFilterCount++;
+    @endphp
+
+    <div class="card card-modern bg-white mb-3">
+        <div class="card-body" style="padding: 10px 14px;">
+            <form method="GET" action="{{ route('dashboard') }}" id="formMainDashboardFilter" class="m-0">
+                <input type="hidden" name="tab" id="activeTabInput" value="{{ $activeTab }}">
+                <input type="hidden" name="horizon" id="activeHorizonInput" value="{{ $forecastHorizon }}">
+
+                <div class="dash-filter-controls d-flex align-items-center flex-wrap gap-2">
+                    <span class="dash-filter-label" style="font-size: 0.78rem; font-weight: 700; color: #1e293b;">
+                        <i class="fas fa-calendar-alt text-primary me-1"></i> Filter Periode:
+                    </span>
+
+                    {{-- Dropdown Bulan di kiri, Tahun di kanan bersampingan langsung --}}
+                    <select name="bulan" id="dash_select_bulan" class="form-select form-select-sm" style="width: 140px; height: 32px; font-size: 0.75rem; border-color: #cbd5e1; border-radius: 0.35rem; display: inline-block;">
+                        @foreach($bulanList as $bNum => $bNama)
+                            <option value="{{ $bNum }}" {{ (int) $bulanIni === (int) $bNum ? 'selected' : '' }}>
+                                {{ $bNama }}
+                            </option>
+                        @endforeach
+                    </select>
+
+                    <select name="tahun" id="dash_select_tahun" class="form-select form-select-sm" style="width: 110px; height: 32px; font-size: 0.75rem; border-color: #cbd5e1; border-radius: 0.35rem; display: inline-block;">
+                        @foreach($tahunList as $th)
+                            <option value="{{ $th }}" {{ (int) $tahunIni === (int) $th ? 'selected' : '' }}>
+                                Tahun {{ $th }}
+                            </option>
+                        @endforeach
+                    </select>
+
+                    <button type="submit" class="btn btn-sm btn-primary d-inline-flex align-items-center gap-1" style="height: 32px; padding: 0 14px; font-size: 0.75rem; font-weight: 600;">
+                        <i class="fas fa-filter"></i>
+                        <span>Terapkan</span>
+                    </button>
+
+                    @if($activeFilterCount > 0)
+                        <a href="{{ route('dashboard', ['tab' => $activeTab]) }}" class="btn btn-sm btn-outline-secondary d-inline-flex align-items-center gap-1" style="height: 32px; padding: 0 12px; font-size: 0.75rem;" title="Kembali ke bulan berjalan">
+                            <i class="fas fa-redo"></i>
+                            <span>Reset</span>
+                        </a>
+                    @endif
+                </div>
+            </form>
+        </div>
+    </div>
+
+    {{-- 3. EMPAT KPI UTAMA (DESAIN EKSEKUTIF, RAPIH, MENGIKUTI PERIODE FILTER DI ATAS) --}}
     <div class="row g-3 mb-3">
         {{-- KPI 1: Penghasilan Bersih Penjualan MP --}}
         <div class="col-12 col-sm-6 col-xl-3">
@@ -604,86 +858,36 @@
         </div>
     </div>
 
-    {{-- 3. UNIFIED TOOLBAR & TABS (SEMUA BUTTON DAN TAB TINGGI 38PX & JARAK 8PX PRESISI) --}}
-    @php
-        $activeFilterCount = 0;
-        if (request()->filled('bulan')) $activeFilterCount++;
-        if (request()->filled('tahun')) $activeFilterCount++;
-        if (request()->filled('horizon') && (int) request('horizon') !== 3) $activeFilterCount++;
-    @endphp
-
-    <div class="card card-modern bg-white mb-3">
-        <div class="card-body" style="padding: 16px 20px;">
+    {{-- 4. UNIFIED TABS & ACTION BUTTONS (NAVIGASI FITUR DASHBOARD) --}}
+    <div class="card card-modern bg-white mb-2.5">
+        <div class="card-body" style="padding: 10px 14px;">
             <div class="dash-toolbar-row">
-                {{-- Kiri: 4 Tab Button Seragam 38px dengan Jarak 8px --}}
+                {{-- Kiri: 5 Tab Button Navigasi Utama --}}
                 <div class="dash-tabs-group" role="tablist">
-                    <button type="button" class="dash-tab-btn active" data-dash-target="pane-forecast">
+                    <button type="button" class="dash-tab-btn {{ $activeTab === 'pane-forecast' ? 'active' : '' }}" data-dash-target="pane-forecast">
                         <i class="fas fa-wand-magic-sparkles"></i>
                         <span>Tren &amp; Forecasting</span>
                     </button>
-                    <button type="button" class="dash-tab-btn" data-dash-target="pane-marketplace">
+                    <button type="button" class="dash-tab-btn {{ $activeTab === 'pane-marketplace' ? 'active' : '' }}" data-dash-target="pane-marketplace">
                         <i class="fas fa-store"></i>
                         <span>3 Marketplace &amp; Produk</span>
                     </button>
-                    <button type="button" class="dash-tab-btn" data-dash-target="pane-operasional">
+                    <button type="button" class="dash-tab-btn {{ $activeTab === 'pane-operasional' ? 'active' : '' }}" data-dash-target="pane-operasional">
                         <i class="fas fa-cash-register"></i>
                         <span>Biaya, Kas &amp; Stok</span>
                     </button>
-                    <button type="button" class="dash-tab-btn" data-dash-target="pane-aktivitas">
+                    <button type="button" class="dash-tab-btn {{ $activeTab === 'pane-peramalan-stok' ? 'active' : '' }}" data-dash-target="pane-peramalan-stok">
+                        <i class="fas fa-boxes-stacked"></i>
+                        <span>Peramalan Stok</span>
+                        @if(($stokForecastingSummary['kritis_count'] ?? 0) > 0)
+                            <span class="badge bg-danger text-white rounded-pill ms-1" style="font-size: 0.6rem; padding: 0.15rem 0.35rem;">{{ $stokForecastingSummary['kritis_count'] }}</span>
+                        @endif
+                    </button>
+                    <button type="button" class="dash-tab-btn {{ $activeTab === 'pane-aktivitas' ? 'active' : '' }}" data-dash-target="pane-aktivitas">
                         <i class="fas fa-clock-rotate-left"></i>
                         <span>Transaksi Terbaru</span>
                     </button>
                 </div>
-
-                {{-- Kanan: Action Buttons Seragam 38px dengan Jarak 8px --}}
-                <div class="dash-actions-group">
-                    <button type="button" id="btnBukaFilterDashboard" class="btn-filter-custom" data-bs-toggle="modal" data-bs-target="#modalFilterDashboard">
-                        <i class="fas fa-filter"></i>
-                        <span>Filter Data</span>
-                        @if($activeFilterCount > 0)
-                            <span class="badge bg-white text-dark rounded-pill" style="font-size: 0.68rem; font-weight: 700; padding: 0.2rem 0.45rem;">{{ $activeFilterCount }}</span>
-                        @endif
-                    </button>
-
-                    @if($activeFilterCount > 0)
-                        <a href="{{ route('dashboard') }}" class="btn-reset-custom" title="Hapus Semua Filter">
-                            <i class="fas fa-redo"></i>
-                            <span>Reset</span>
-                        </a>
-                    @endif
-
-                    @canany(['laporan-view', 'laporan-laba-rugi', 'laporan-penjualan'])
-                        <a href="{{ route('laporan.keuangan') }}" class="btn-primary-custom">
-                            <i class="fas fa-file-chart-column"></i>
-                            <span>Laporan Lengkap</span>
-                        </a>
-                    @endcanany
-                </div>
-            </div>
-
-            {{-- Baris Info & Filter Aktif dengan Jarak Atas 14px dan Gap 8px --}}
-            <div class="dash-chips-row">
-                <span class="small text-muted fw-bold" style="font-size: 0.73rem; margin-right: 4px;">Periode &amp; Parameter Aktif:</span>
-
-                <span class="filter-chip" style="background: #f8fafc; color: #334155; border-color: #cbd5e1;">
-                    <i class="fas fa-calendar-check text-primary"></i>
-                    <span>Bulan Evaluasi: <strong>{{ $namaBulanIni }}</strong></span>
-                </span>
-
-                <span class="filter-chip">
-                    <i class="fas fa-wand-magic-sparkles"></i>
-                    <span>Horizon Forecasting: <strong>+{{ $forecastHorizon }} Bulan ke Depan</strong></span>
-                </span>
-
-                <span class="filter-chip" style="background: #ecfdf5; color: #047857; border-color: #a7f3d0;">
-                    <i class="fas fa-bullseye"></i>
-                    <span>Akurasi Model: <strong>{{ number_format($forecastSummary['accuracy'], 1) }}%</strong> (MAPE {{ number_format($forecastSummary['mape'], 1) }}%)</span>
-                </span>
-
-                <span class="filter-chip" style="background: #f8fafc; color: #334155; border-color: #cbd5e1;">
-                    <i class="fas fa-wallet text-primary"></i>
-                    <span>Modal Disetor: <strong>Rp {{ number_format($totalModalDisetor, 0, ',', '.') }}</strong></span>
-                </span>
             </div>
         </div>
     </div>
@@ -691,7 +895,90 @@
     {{-- =====================================================================
          TAB PANE 1: TREN KEUANGAN 12 BULAN & TEKNOLOGI FORECASTING (DEFAULT)
          ===================================================================== --}}
-    <div id="pane-forecast" class="dash-tab-pane">
+    <div id="pane-forecast" class="dash-tab-pane {{ $activeTab === 'pane-forecast' ? '' : 'd-none' }}">
+        {{-- FEATURE FILTER TAB 1: RENTANG BULAN & HORIZON PERAMALAN (CUSTOM MONTH PICKER INTERAKTIF) --}}
+        <div class="feature-filter-card">
+            <form method="GET" action="{{ route('dashboard') }}" id="formForecastFilter" class="m-0">
+                <input type="hidden" name="tab" value="pane-forecast">
+                <input type="hidden" name="dari_bulan" id="val_dari_bulan" value="{{ $dariMonthValue }}">
+                <input type="hidden" name="sampai_bulan" id="val_sampai_bulan" value="{{ $sampaiMonthValue }}">
+
+                <div class="d-flex flex-wrap align-items-center gap-2">
+                    {{-- Dari Bulan Picker --}}
+                    <div class="d-inline-flex align-items-center gap-1.5 position-relative">
+                        <span class="dash-filter-label" style="font-size: 0.76rem; font-weight: 700; color: #1e293b;">
+                            <i class="fas fa-calendar-alt text-primary"></i>
+                            <span>Dari:</span>
+                        </span>
+                        <div class="custom-month-picker" id="picker_dari_container">
+                            <button type="button" class="month-picker-trigger" id="btn_dari_trigger" title="Pilih Bulan & Tahun Awal">
+                                <span><i class="fas fa-calendar-day text-secondary me-1.5"></i><span id="label_dari_display">{{ \Carbon\Carbon::createFromDate($dariTahun, $dariBulan, 1)->translatedFormat('F Y') }}</span></span>
+                                <i class="fas fa-chevron-down text-muted" style="font-size: 0.65rem;"></i>
+                            </button>
+                            <div class="month-picker-dropdown d-none" id="dropdown_dari_months">
+                                <div class="month-picker-header">
+                                    <button type="button" class="btn-picker-nav" id="btn_dari_prev_year" title="Tahun Sebelumnya"><i class="fas fa-chevron-left"></i></button>
+                                    <span class="month-picker-year" id="lbl_dari_year">{{ $dariTahun }}</span>
+                                    <button type="button" class="btn-picker-nav" id="btn_dari_next_year" title="Tahun Berikutnya"><i class="fas fa-chevron-right"></i></button>
+                                </div>
+                                <div class="month-picker-grid" id="grid_dari_months"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <span class="text-muted fw-bold small px-0.5">s/d</span>
+
+                    {{-- Sampai Bulan Picker --}}
+                    <div class="d-inline-flex align-items-center gap-1.5 position-relative">
+                        <span class="dash-filter-label" style="font-size: 0.76rem; font-weight: 700; color: #1e293b;">
+                            <i class="fas fa-calendar-check text-success"></i>
+                            <span>Sampai:</span>
+                        </span>
+                        <div class="custom-month-picker" id="picker_sampai_container">
+                            <button type="button" class="month-picker-trigger" id="btn_sampai_trigger" title="Pilih Bulan & Tahun Akhir">
+                                <span><i class="fas fa-calendar-day text-secondary me-1.5"></i><span id="label_sampai_display">{{ \Carbon\Carbon::createFromDate($sampaiTahun, $sampaiBulan, 1)->translatedFormat('F Y') }}</span></span>
+                                <i class="fas fa-chevron-down text-muted" style="font-size: 0.65rem;"></i>
+                            </button>
+                            <div class="month-picker-dropdown d-none" id="dropdown_sampai_months">
+                                <div class="month-picker-header">
+                                    <button type="button" class="btn-picker-nav" id="btn_sampai_prev_year" title="Tahun Sebelumnya"><i class="fas fa-chevron-left"></i></button>
+                                    <span class="month-picker-year" id="lbl_sampai_year">{{ $sampaiTahun }}</span>
+                                    <button type="button" class="btn-picker-nav" id="btn_sampai_next_year" title="Tahun Berikutnya"><i class="fas fa-chevron-right"></i></button>
+                                </div>
+                                <div class="month-picker-grid" id="grid_sampai_months"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    {{-- Horizon Select --}}
+                    <div class="d-inline-flex align-items-center gap-1.5">
+                        <span class="dash-filter-label" style="font-size: 0.76rem; font-weight: 700; color: #1e293b;">
+                            <i class="fas fa-wand-magic-sparkles text-purple" style="color: #7c3aed;"></i>
+                            <span>Horizon:</span>
+                        </span>
+                        <select name="horizon" class="form-select form-select-sm" style="height: 32px; width: 140px; font-size: 0.75rem; border-color: #cbd5e1; border-radius: 0.35rem; font-weight: 600; color: #1e293b;">
+                            <option value="1" {{ (int) $forecastHorizon === 1 ? 'selected' : '' }}>+1 Bulan (Singkat)</option>
+                            <option value="3" {{ (int) $forecastHorizon === 3 ? 'selected' : '' }}>+3 Bulan (Kuartal)</option>
+                            <option value="6" {{ (int) $forecastHorizon === 6 ? 'selected' : '' }}>+6 Bulan (Semester)</option>
+                        </select>
+                    </div>
+
+                    {{-- Tombol Aksi --}}
+                    <div class="d-inline-flex align-items-center gap-1">
+                        <button type="submit" class="btn btn-sm btn-primary d-inline-flex align-items-center gap-1" style="height: 32px; padding: 0 14px; font-size: 0.75rem; font-weight: 600;">
+                            <i class="fas fa-filter"></i>
+                            <span>Terapkan</span>
+                        </button>
+                        @if(request()->filled('dari_bulan') || request()->filled('sampai_bulan') || request()->filled('horizon'))
+                            <a href="{{ route('dashboard', ['tab' => 'pane-forecast']) }}" class="btn btn-sm btn-outline-secondary d-inline-flex align-items-center gap-1" style="height: 32px; padding: 0 12px; font-size: 0.75rem;" title="Reset filter peramalan">
+                                <i class="fas fa-redo"></i>
+                                <span>Reset</span>
+                            </a>
+                        @endif
+                    </div>
+                </div>
+            </form>
+        </div>
         {{-- Card Grafik Utama dengan Summary Strip --}}
         <div class="card card-modern bg-white mb-3">
             <div class="card-header-clean">
@@ -701,7 +988,7 @@
                     </span>
                     <div>
                         <h6 class="mb-0 fw-bold text-dark" style="font-size: 0.92rem;">
-                            Grafik Tren Historis (12 Bulan) &amp; Proyeksi Time-Series Forecasting (+{{ $forecastHorizon }} Bulan)
+                            Grafik Tren Historis ({{ count($labels) }} Bulan) &amp; Proyeksi Time-Series Forecasting (+{{ $forecastHorizon }} Bulan)
                         </h6>
                         <div class="text-muted" style="font-size: 0.74rem; margin-top: 2px;">
                             Garis utuh = Aktual Historis &bull; Area berarsir kanan = Zona Proyeksi Holt’s Smoothing &amp; Confidence Interval 90%
@@ -835,7 +1122,39 @@
     {{-- =====================================================================
          TAB PANE 2: ANALITIK 3 MARKETPLACE & DEMAND FORECASTING PRODUK
          ===================================================================== --}}
-    <div id="pane-marketplace" class="dash-tab-pane d-none">
+    <div id="pane-marketplace" class="dash-tab-pane {{ $activeTab === 'pane-marketplace' ? '' : 'd-none' }}">
+        {{-- FEATURE FILTER TAB 2: FILTER CHANNEL & CARI PRODUK TERLARIS --}}
+        <div class="feature-filter-card">
+            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+                <div class="d-flex align-items-center gap-2 flex-wrap">
+                    <span class="dash-filter-label">
+                        <i class="fas fa-store text-primary"></i>
+                        <span>Filter Channel:</span>
+                    </span>
+                    <div class="d-flex align-items-center gap-1" id="filterMarketplaceChannelGroup">
+                        <button type="button" class="filter-pill-btn active" data-mp-channel="all">
+                            <i class="fas fa-border-all"></i> Semua Channel
+                        </button>
+                        <button type="button" class="filter-pill-btn" data-mp-channel="shopee">
+                            <i class="fas fa-bag-shopping text-warning"></i> Shopee
+                        </button>
+                        <button type="button" class="filter-pill-btn" data-mp-channel="tiktok">
+                            <i class="fab fa-tiktok text-dark"></i> TikTok Shop
+                        </button>
+                        <button type="button" class="filter-pill-btn" data-mp-channel="lazada">
+                            <i class="fas fa-store text-primary"></i> Lazada
+                        </button>
+                    </div>
+                </div>
+                <div class="d-flex align-items-center gap-2">
+                    <div class="input-group input-group-sm" style="width: 210px; height: 28px;">
+                        <span class="input-group-text bg-light border-end-0 text-muted py-0 px-2" style="font-size: 0.72rem;"><i class="fas fa-search"></i></span>
+                        <input type="text" id="searchTopProduk" class="form-control border-start-0 py-0" placeholder="Cari souvenir terlaris..." style="font-size: 0.74rem; height: 28px;">
+                    </div>
+                </div>
+            </div>
+        </div>
+
         {{-- Baris Ringkasan 3 Channel Marketplace (Grid 3 Kolom Proporsional) --}}
         <div class="row g-3 mb-3">
             @foreach($channelStats as $chKey => $ch)
@@ -845,7 +1164,7 @@
                     $iconColor   = $chKey === 'shopee' ? '#ea580c' : ($chKey === 'tiktok' ? '#0f172a' : '#2563eb');
                     $barColor    = $chKey === 'shopee' ? '#f97316' : ($chKey === 'tiktok' ? '#334155' : '#2563eb');
                 @endphp
-                <div class="col-12 col-md-4">
+                <div class="col-12 col-md-4 channel-card-col" data-channel-card="{{ $chKey }}">
                     <div class="kpi-card-modern {{ $accentClass }}">
                         <div class="d-flex align-items-center justify-content-between">
                             <div class="d-flex align-items-center" style="gap: 12px;">
@@ -944,9 +1263,24 @@
                                 </thead>
                                 <tbody>
                                     @forelse($topProduk as $idx => $tp)
-                                        <tr>
+                                        <tr class="top-produk-row" data-top-produk-name="{{ strtolower($tp->nama_produk) }}" data-channels="{{ strtolower($tp->channels ?? '') }}">
                                             <td class="ps-3 fw-bold text-muted">{{ $idx + 1 }}</td>
-                                            <td class="fw-semibold text-dark">{{ $tp->nama_produk }}</td>
+                                            <td>
+                                                <div class="fw-semibold text-dark">{{ $tp->nama_produk }}</div>
+                                                @if(!empty($tp->channels))
+                                                    <div class="d-flex align-items-center gap-1 mt-1">
+                                                        @foreach(explode(',', $tp->channels) as $ch)
+                                                            @if($ch === 'shopee')
+                                                                <span class="badge bg-warning-subtle text-warning-emphasis border border-warning-subtle py-0.5 px-1.5" style="font-size: 0.65rem;"><i class="fas fa-bag-shopping me-1"></i>Shopee</span>
+                                                            @elseif($ch === 'tiktok')
+                                                                <span class="badge bg-dark-subtle text-dark border border-dark-subtle py-0.5 px-1.5" style="font-size: 0.65rem;"><i class="fab fa-tiktok me-1"></i>TikTok</span>
+                                                            @elseif($ch === 'lazada')
+                                                                <span class="badge bg-primary-subtle text-primary border border-primary-subtle py-0.5 px-1.5" style="font-size: 0.65rem;"><i class="fas fa-store me-1"></i>Lazada</span>
+                                                            @endif
+                                                        @endforeach
+                                                    </div>
+                                                @endif
+                                            </td>
                                             <td class="text-center font-monospace fw-bold">
                                                 {{ number_format($tp->total_qty, 0, ',', '.') }} {{ $tp->satuan }}
                                             </td>
@@ -978,6 +1312,11 @@
                                             <td colspan="7" class="text-center py-4 text-muted">Belum ada data penjualan pada periode ini.</td>
                                         </tr>
                                     @endforelse
+                                    <tr id="emptyTopProdukRow" style="display: none;">
+                                        <td colspan="7" class="text-center py-4 text-muted">
+                                            <i class="fas fa-info-circle me-1"></i> Tidak ada produk souvenir yang cocok dengan filter channel / pencarian.
+                                        </td>
+                                    </tr>
                                 </tbody>
                             </table>
                         </div>
@@ -990,10 +1329,39 @@
     {{-- =====================================================================
          TAB PANE 3: BIAYA OPERASIONAL, MODAL TOKO & ARUS KAS
          ===================================================================== --}}
-    <div id="pane-operasional" class="dash-tab-pane d-none">
+    <div id="pane-operasional" class="dash-tab-pane {{ $activeTab === 'pane-operasional' ? '' : 'd-none' }}">
+        {{-- FEATURE FILTER TAB 3: FILTER KATEGORI PENGELUARAN --}}
+        <div class="feature-filter-card">
+            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+                <div class="d-flex align-items-center gap-2 flex-wrap">
+                    <span class="dash-filter-label">
+                        <i class="fas fa-cash-register text-primary"></i>
+                        <span>Filter Alokasi Kas:</span>
+                    </span>
+                    <div class="d-flex align-items-center gap-1" id="filterOperasionalGroup">
+                        <button type="button" class="filter-pill-btn active" data-filter-operasional="all">
+                            <i class="fas fa-border-all"></i> Semua Alokasi
+                        </button>
+                        <button type="button" class="filter-pill-btn" data-filter-operasional="bahan">
+                            <i class="fas fa-boxes-packing text-info"></i> Belanja Bahan (HPP)
+                        </button>
+                        <button type="button" class="filter-pill-btn" data-filter-operasional="biaya">
+                            <i class="fas fa-bullhorn text-warning"></i> Operasional &amp; Ads
+                        </button>
+                        <button type="button" class="filter-pill-btn" data-filter-operasional="prive">
+                            <i class="fas fa-hand-holding-dollar text-danger"></i> Prive &amp; Kasbon
+                        </button>
+                    </div>
+                </div>
+                <div class="d-flex align-items-center gap-2 flex-wrap text-muted small" style="font-size: 0.75rem;">
+                    <span id="lblKasKeluarWrap">Total Kas Keluar ({{ $namaBulanIni }}): <strong class="text-danger" id="summaryKasKeluar">Rp {{ number_format($totalPembelian + $totalPengeluaran, 0, ',', '.') }}</strong></span>
+                </div>
+            </div>
+        </div>
+
         {{-- Baris 1: Grafik Pengeluaran 12 Bulan (7 Kolom) & Struktur Arus Kas/Modal (5 Kolom) --}}
         <div class="row g-3 mb-3">
-            <div class="col-12 col-xl-7">
+            <div class="col-12 col-xl-7 alokasi-col" data-alokasi="bahan biaya">
                 <div class="card card-modern bg-white h-100">
                     <div class="card-header-clean">
                         <div class="card-header-title-wrap">
@@ -1014,7 +1382,7 @@
                 </div>
             </div>
 
-            <div class="col-12 col-xl-5">
+            <div class="col-12 col-xl-5 alokasi-col" data-alokasi="prive">
                 <div class="card card-modern bg-white h-100">
                     <div class="card-header-clean">
                         <div class="card-header-title-wrap">
@@ -1038,7 +1406,7 @@
 
         {{-- Baris 2: Distribusi Biaya Bisnis (6 Kolom) & Distribusi Kategori Katalog (6 Kolom) --}}
         <div class="row g-3 mb-3">
-            <div class="col-12 col-xl-6">
+            <div class="col-12 col-xl-6 alokasi-col" data-alokasi="biaya">
                 <div class="card card-modern bg-white h-100">
                     <div class="card-header-clean">
                         <div class="card-header-title-wrap">
@@ -1059,7 +1427,7 @@
                 </div>
             </div>
 
-            <div class="col-12 col-xl-6">
+            <div class="col-12 col-xl-6 alokasi-col" data-alokasi="bahan">
                 <div class="card card-modern bg-white h-100">
                     <div class="card-header-clean">
                         <div class="card-header-title-wrap">
@@ -1082,7 +1450,7 @@
         </div>
 
         {{-- Baris 3: Tabel Peringatan Stok Menipis Full Width --}}
-        <div class="card card-modern bg-white">
+        <div class="card card-modern bg-white alokasi-col mb-3" data-alokasi="bahan">
             <div class="card-header-clean">
                 <div class="card-header-title-wrap">
                     <span class="header-icon-badge" style="background: #fef2f2; color: #dc2626;">
@@ -1146,9 +1514,242 @@
     </div>
 
     {{-- =====================================================================
+         TAB PANE: PERAMALAN & PROYEKSI STOK SOUVENIR (STOCK FORECASTING)
+         ===================================================================== --}}
+    <div id="pane-peramalan-stok" class="dash-tab-pane {{ $activeTab === 'pane-peramalan-stok' ? '' : 'd-none' }}">
+        {{-- FEATURE FILTER TAB 4: FILTER STATUS RISIKO & PENCARIAN SKU --}}
+        <div class="feature-filter-card">
+            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+                <div class="d-flex align-items-center gap-2 flex-wrap">
+                    <span class="dash-filter-label">
+                        <i class="fas fa-filter text-primary"></i>
+                        <span>Filter Status Stok:</span>
+                    </span>
+                    <div class="d-flex align-items-center gap-1" id="filterStokStatusGroup">
+                        <button type="button" class="filter-pill-btn active" data-filter-status="all">
+                            <i class="fas fa-boxes-stacked"></i> Semua ({{ count($stokForecasting) }})
+                        </button>
+                        <button type="button" class="filter-pill-btn" data-filter-status="kritis" style="border-color: #fca5a5; color: #dc2626;">
+                            <span class="badge bg-danger rounded-circle p-1 me-1"></span> Kritis ({{ $stokForecastingSummary['kritis_count'] }})
+                        </button>
+                        <button type="button" class="filter-pill-btn" data-filter-status="restock" style="border-color: #fde047; color: #b45309;">
+                            <span class="badge bg-warning rounded-circle p-1 me-1"></span> Perlu Restock ({{ $stokForecastingSummary['restock_count'] }})
+                        </button>
+                        <button type="button" class="filter-pill-btn" data-filter-status="aman" style="border-color: #86efac; color: #16a34a;">
+                            <span class="badge bg-success rounded-circle p-1 me-1"></span> Aman ({{ $stokForecastingSummary['aman_count'] + $stokForecastingSummary['surplus_count'] }})
+                        </button>
+                    </div>
+                </div>
+                <div class="d-flex align-items-center gap-2">
+                    <div class="input-group input-group-sm" style="width: 220px; height: 28px;">
+                        <span class="input-group-text bg-light border-end-0 text-muted py-0 px-2" style="font-size: 0.72rem;"><i class="fas fa-search"></i></span>
+                        <input type="text" id="searchStokForecasting" class="form-control border-start-0 py-0" placeholder="Cari nama / kode produk..." style="font-size: 0.74rem; height: 28px;">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        {{-- Row 1: KPI Summary Cards Peramalan Stok --}}
+        <div class="row g-3 mb-3">
+            <div class="col-12 col-sm-6 col-xl-3">
+                <div class="card card-modern p-3 border-start border-4 border-danger h-100 stok-summary-card" data-stok-trigger="kritis" style="cursor: pointer;" title="Klik untuk filter hanya produk kritis">
+                    <div class="d-flex align-items-center justify-content-between">
+                        <div>
+                            <div class="text-muted small fw-bold text-uppercase">Kritis / Habis Segera</div>
+                            <div class="fs-4 fw-bold text-danger">{{ $stokForecastingSummary['kritis_count'] }} <span class="fs-6 fw-normal text-muted">SKU</span></div>
+                            <div class="small text-muted mt-1">Stok &le; 0 atau habis dlm &le; 7 hari</div>
+                        </div>
+                        <div class="p-2.5 rounded-3 bg-danger-subtle text-danger fs-4">
+                            <i class="fas fa-triangle-exclamation"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-sm-6 col-xl-3">
+                <div class="card card-modern p-3 border-start border-4 border-warning h-100 stok-summary-card" data-stok-trigger="restock" style="cursor: pointer;" title="Klik untuk filter hanya produk perlu restock">
+                    <div class="d-flex align-items-center justify-content-between">
+                        <div>
+                            <div class="text-muted small fw-bold text-uppercase">Perlu Restock Segera</div>
+                            <div class="fs-4 fw-bold text-warning-emphasis">{{ $stokForecastingSummary['restock_count'] }} <span class="fs-6 fw-normal text-muted">SKU</span></div>
+                            <div class="small text-muted mt-1">Sisa 8 - 14 hari / batas minimal</div>
+                        </div>
+                        <div class="p-2.5 rounded-3 bg-warning-subtle text-warning fs-4">
+                            <i class="fas fa-boxes-packing"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-sm-6 col-xl-3">
+                <div class="card card-modern p-3 border-start border-4 border-success h-100 stok-summary-card" data-stok-trigger="aman" style="cursor: pointer;" title="Klik untuk filter hanya produk aman">
+                    <div class="d-flex align-items-center justify-content-between">
+                        <div>
+                            <div class="text-muted small fw-bold text-uppercase">Stok Aman &amp; Cukup</div>
+                            <div class="fs-4 fw-bold text-success">{{ $stokForecastingSummary['aman_count'] + $stokForecastingSummary['surplus_count'] }} <span class="fs-6 fw-normal text-muted">SKU</span></div>
+                            <div class="small text-muted mt-1">Runway stok &gt; 14 hari</div>
+                        </div>
+                        <div class="p-2.5 rounded-3 bg-success-subtle text-success fs-4">
+                            <i class="fas fa-circle-check"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-sm-6 col-xl-3">
+                <div class="card card-modern p-3 border-start border-4 border-primary h-100 stok-summary-card" data-stok-trigger="all" style="cursor: pointer;" title="Klik untuk menampilkan semua produk">
+                    <div class="d-flex align-items-center justify-content-between">
+                        <div>
+                            <div class="text-muted small fw-bold text-uppercase">Total Rekomendasi Restock</div>
+                            <div class="fs-4 fw-bold text-primary">{{ number_format($stokForecastingSummary['total_rekomendasi_unit']) }} <span class="fs-6 fw-normal text-muted">Unit</span></div>
+                            <div class="small text-muted mt-1">Estimasi kebutuhan restock bulan depan</div>
+                        </div>
+                        <div class="p-2.5 rounded-3 bg-primary-subtle text-primary fs-4">
+                            <i class="fas fa-dolly"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        {{-- Row 2: Tabel Matriks Proyeksi Peramalan Stok Lengkap --}}
+        <div class="card card-modern mb-3">
+            <div class="card-header border-bottom py-2.5 px-3 d-flex flex-wrap justify-content-between align-items-center gap-2">
+                <div>
+                    <h6 class="mb-0 fw-bold text-dark" style="font-size: 0.88rem;"><i class="fas fa-chart-pie me-2 text-primary"></i>Matriks Peramalan &amp; Proyeksi Kebutuhan Stok Souvenir</h6>
+                    <div class="text-muted" style="font-size: 0.71rem; margin-top: 1px;">Estimasi hari habis (Runway Days) &amp; rekomendasi restock dihitung dari laju penjualan 30 hari terakhir.</div>
+                </div>
+                <div class="d-flex align-items-center gap-2">
+                    <a href="{{ route('produk.index') }}" class="btn-primary-custom">
+                        <i class="fas fa-gift"></i>
+                        <span>Katalog Souvenir</span>
+                    </a>
+                </div>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover table-produk align-middle mb-0">
+                        <thead>
+                            <tr>
+                                <th class="ps-3 py-2">Produk Souvenir</th>
+                                <th class="text-center py-2">Sisa Stok</th>
+                                <th class="text-center py-2">Stok Min</th>
+                                <th class="text-center py-2">Terjual (30H)</th>
+                                <th class="text-center py-2">Laju/Hari</th>
+                                <th class="text-center py-2">Kebutuhan 30H</th>
+                                <th class="text-center py-2">Estimasi Habis</th>
+                                <th class="text-center py-2">Status Prediktif</th>
+                                <th class="text-end py-2">Rekomendasi Restock</th>
+                                <th class="text-center pe-3 py-2">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @forelse($stokForecasting as $sf)
+                                <tr class="stok-forecast-row" data-stok-status="{{ $sf->status_key }}" data-nama-produk="{{ strtolower($sf->nama_produk) }}" data-kode-produk="{{ strtolower($sf->kode_produk) }}">
+                                    <td class="ps-4">
+                                        <div class="fw-bold text-dark">{{ $sf->nama_produk }}</div>
+                                        <div class="text-muted" style="font-size: 0.72rem;">
+                                            <span class="badge-kode me-1">{{ $sf->kode_produk }}</span> &bull; {{ $sf->kategori }}
+                                        </div>
+                                    </td>
+                                    <td class="text-center">
+                                        <span class="fw-bold fs-6 font-monospace {{ $sf->stok <= $sf->stok_minimal ? 'text-danger' : 'text-dark' }}">
+                                            {{ number_format($sf->stok) }}
+                                        </span>
+                                        <span class="text-muted" style="font-size: 0.72rem;">{{ $sf->satuan }}</span>
+                                    </td>
+                                    <td class="text-center font-monospace text-muted">
+                                        {{ number_format($sf->stok_minimal) }} {{ $sf->satuan }}
+                                    </td>
+                                    <td class="text-center fw-semibold font-monospace text-primary">
+                                        {{ number_format($sf->qty_terjual_30d) }} {{ $sf->satuan }}
+                                    </td>
+                                    <td class="text-center font-monospace">
+                                        {{ number_format($sf->laju_harian, 1) }} /hari
+                                    </td>
+                                    <td class="text-center font-monospace fw-semibold" style="color: #6d28d9;">
+                                        {{ number_format($sf->prediksi_kebutuhan) }} {{ $sf->satuan }}
+                                    </td>
+                                    <td class="text-center">
+                                        @if($sf->stok <= 0)
+                                            <span class="badge bg-danger text-white rounded-pill px-2.5 py-1">Habis</span>
+                                        @elseif($sf->runway_days >= 999)
+                                            <span class="badge bg-secondary-subtle text-secondary rounded-pill px-2.5 py-1">&infin; Aman</span>
+                                        @else
+                                            <span class="badge bg-{{ $sf->status_badge }} text-white rounded-pill px-2.5 py-1 font-monospace">
+                                                ~{{ $sf->runway_days }} Hari
+                                            </span>
+                                        @endif
+                                    </td>
+                                    <td class="text-center">
+                                        <span class="badge bg-{{ $sf->status_badge }}-subtle text-{{ $sf->status_badge }} border border-{{ $sf->status_badge }}-subtle px-2.5 py-1 fw-bold rounded-pill">
+                                            {{ $sf->status_label }}
+                                        </span>
+                                    </td>
+                                    <td class="text-end font-monospace">
+                                        @if($sf->rekomendasi_restock > 0)
+                                            <span class="fw-bold text-danger fs-6">+{{ number_format($sf->rekomendasi_restock) }}</span>
+                                            <span class="text-muted" style="font-size: 0.72rem;">{{ $sf->satuan }}</span>
+                                        @else
+                                            <span class="text-success fw-semibold"><i class="fas fa-check me-1"></i>Tercukupi</span>
+                                        @endif
+                                    </td>
+                                    <td class="text-center pe-4">
+                                        <a href="{{ route('produk.show', $sf->id) }}" class="btn-action-icon btn-action-view" title="Lihat Detail Produk">
+                                            <i class="fas fa-eye"></i>
+                                        </a>
+                                    </td>
+                                </tr>
+                            @empty
+                                <tr>
+                                    <td colspan="10" class="text-center py-4 text-muted">Belum ada data produk souvenir.</td>
+                                </tr>
+                            @endforelse
+                            <tr id="emptyStokRow" style="display: none;">
+                                <td colspan="10" class="text-center py-4 text-muted">
+                                    <i class="fas fa-info-circle me-1"></i> Tidak ada data produk yang cocok dengan filter status / pencarian.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {{-- =====================================================================
          TAB PANE 4: AKTIVITAS TRANSAKSI TERBARU (TABEL LEBAR & RAPIH)
          ===================================================================== --}}
-    <div id="pane-aktivitas" class="dash-tab-pane d-none">
+    <div id="pane-aktivitas" class="dash-tab-pane {{ $activeTab === 'pane-aktivitas' ? '' : 'd-none' }}">
+        {{-- FEATURE FILTER TAB 5: FILTER PESANAN MARKETPLACE --}}
+        <div class="feature-filter-card">
+            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+                <div class="d-flex align-items-center gap-2 flex-wrap">
+                    <span class="dash-filter-label">
+                        <i class="fas fa-filter text-primary"></i>
+                        <span>Filter Pesanan:</span>
+                    </span>
+                    <div class="d-flex align-items-center gap-1" id="filterAktivitasChannelGroup">
+                        <button type="button" class="filter-pill-btn active" data-filter-trx-channel="all">
+                            <i class="fas fa-border-all"></i> Semua Channel
+                        </button>
+                        <button type="button" class="filter-pill-btn" data-filter-trx-channel="shopee">
+                            <i class="fas fa-bag-shopping text-warning"></i> Shopee
+                        </button>
+                        <button type="button" class="filter-pill-btn" data-filter-trx-channel="tiktok">
+                            <i class="fab fa-tiktok text-dark"></i> TikTok Shop
+                        </button>
+                        <button type="button" class="filter-pill-btn" data-filter-trx-channel="lazada">
+                            <i class="fas fa-store text-primary"></i> Lazada
+                        </button>
+                    </div>
+                </div>
+                <div class="text-muted small">
+                    <i class="fas fa-clock-rotate-left me-1"></i>5 Pesanan &amp; 5 Belanja Bahan Terkini
+                </div>
+            </div>
+        </div>
+
         <div class="row g-3">
             {{-- Pesanan Marketplace Terbaru --}}
             <div class="col-12 col-xl-6">
@@ -1159,7 +1760,7 @@
                                 <i class="fas fa-boxes-packing"></i>
                             </span>
                             <div>
-                                <h6 class="mb-0 fw-bold text-dark" style="font-size: 0.9rem;">5 Pesanan Marketplace Terbaru</h6>
+                                <h6 class="mb-0 fw-bold text-dark" style="font-size: 0.9rem;">Pesanan Marketplace ({{ $namaBulanIni }})</h6>
                                 <div class="text-muted" style="font-size: 0.73rem; margin-top: 2px;">Transaksi penjualan Shopee, TikTok Shop &amp; Lazada</div>
                             </div>
                         </div>
@@ -1183,7 +1784,7 @@
                                 </thead>
                                 <tbody>
                                     @forelse($transaksiTerbaru as $trx)
-                                        <tr>
+                                        <tr class="trx-penjualan-row" data-trx-channel="{{ strtolower($trx->channel ?? 'mp') }}">
                                             <td class="ps-3">
                                                 <span class="badge-kode">{{ $trx->kode_transaksi }}</span>
                                                 <div class="text-muted mt-1" style="font-size: 0.7rem;">{{ $trx->tanggal->translatedFormat('d M Y') }}</div>
@@ -1204,8 +1805,13 @@
                                             </td>
                                         </tr>
                                     @empty
-                                        <tr><td colspan="4" class="text-center py-4 text-muted">Belum ada transaksi penjualan.</td></tr>
+                                        <tr><td colspan="4" class="text-center py-4 text-muted">Belum ada transaksi penjualan pada bulan {{ $namaBulanIni }}.</td></tr>
                                     @endforelse
+                                    <tr id="emptyTrxRow" style="display: none;">
+                                        <td colspan="4" class="text-center py-4 text-muted">
+                                            <i class="fas fa-info-circle me-1"></i> Tidak ada pesanan untuk channel yang dipilih pada bulan ini.
+                                        </td>
+                                    </tr>
                                 </tbody>
                             </table>
                         </div>
@@ -1222,7 +1828,7 @@
                                 <i class="fas fa-boxes-packing"></i>
                             </span>
                             <div>
-                                <h6 class="mb-0 fw-bold text-dark" style="font-size: 0.9rem;">5 Belanja Modal Bahan Terbaru</h6>
+                                <h6 class="mb-0 fw-bold text-dark" style="font-size: 0.9rem;">Belanja Modal Bahan ({{ $namaBulanIni }})</h6>
                                 <div class="text-muted" style="font-size: 0.73rem; margin-top: 2px;">Catatan pengeluaran modal bahan baku &amp; jasa produksi toko</div>
                             </div>
                         </div>
@@ -1267,7 +1873,7 @@
                                             </td>
                                         </tr>
                                     @empty
-                                        <tr><td colspan="4" class="text-center py-4 text-muted">Belum ada transaksi belanja bahan.</td></tr>
+                                        <tr><td colspan="4" class="text-center py-4 text-muted">Belum ada transaksi belanja bahan pada bulan {{ $namaBulanIni }}.</td></tr>
                                     @endforelse
                                 </tbody>
                             </table>
@@ -1279,92 +1885,279 @@
     </div>
 
 </div>
-
-{{-- MODAL FILTER PERIODE & FORECASTING DASHBOARD --}}
-<div class="modal fade" id="modalFilterDashboard" tabindex="-1" aria-labelledby="modalFilterDashboardLabel" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered">
-        <div class="modal-content border-0 shadow" style="border-radius: 0.875rem;">
-            <div class="modal-header border-bottom py-3 px-4" style="background: linear-gradient(135deg, #26476f 0%, #1f3a5c 100%); color: #ffffff;">
-                <div class="d-flex align-items-center" style="gap: 10px;">
-                    <i class="fas fa-filter fa-lg"></i>
-                    <h5 class="modal-title fw-bold fs-6 mb-0 text-white" id="modalFilterDashboardLabel">Filter Periode &amp; Horizon Forecasting</h5>
-                </div>
-                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
-            </div>
-            <form method="GET" action="{{ route('dashboard') }}">
-                <div class="modal-body p-4">
-                    <div class="row g-3">
-                        <div class="col-12 col-md-6">
-                            <label class="form-label" for="modal_bulan">Bulan Evaluasi KPI</label>
-                            <select name="bulan" id="modal_bulan" class="form-select">
-                                @foreach($bulanList as $bNum => $bNama)
-                                    <option value="{{ $bNum }}" {{ (int) $bulanIni === (int) $bNum ? 'selected' : '' }}>
-                                        {{ $bNama }}
-                                    </option>
-                                @endforeach
-                            </select>
-                        </div>
-
-                        <div class="col-12 col-md-6">
-                            <label class="form-label" for="modal_tahun">Tahun Evaluasi</label>
-                            <select name="tahun" id="modal_tahun" class="form-select">
-                                @foreach($tahunList as $th)
-                                    <option value="{{ $th }}" {{ (int) $tahunIni === (int) $th ? 'selected' : '' }}>
-                                        Tahun {{ $th }}
-                                    </option>
-                                @endforeach
-                            </select>
-                        </div>
-
-                        <div class="col-12">
-                            <label class="form-label" for="modal_horizon">Horizon Proyeksi Time-Series Forecasting</label>
-                            <select name="horizon" id="modal_horizon" class="form-select">
-                                <option value="3" {{ (int) $forecastHorizon === 3 ? 'selected' : '' }}>Proyeksi 3 Bulan ke Depan (Short-Term)</option>
-                                <option value="6" {{ (int) $forecastHorizon === 6 ? 'selected' : '' }}>Proyeksi 6 Bulan ke Depan (Mid-Term)</option>
-                            </select>
-                        </div>
-                    </div>
-                </div>
-                <div class="modal-footer bg-light border-top py-3 px-4 d-flex justify-content-between align-items-center">
-                    <a href="{{ route('dashboard') }}" class="btn-reset-custom">
-                        <i class="fas fa-redo"></i>
-                        <span>Reset Filter</span>
-                    </a>
-                    <div class="d-flex" style="gap: 8px;">
-                        <button type="button" class="btn-secondary-custom" data-bs-dismiss="modal">Batal</button>
-                        <button type="submit" class="btn-primary-custom">
-                            <i class="fas fa-check"></i>
-                            <span>Terapkan Filter</span>
-                        </button>
-                    </div>
-                </div>
-            </form>
-        </div>
-    </div>
-</div>
 @endsection
 
 @push('scripts')
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
-    // Pastikan modal berada langsung di bawah body agar z-index backdrop presisi
-    const modalEl = document.getElementById('modalFilterDashboard');
-    if (modalEl && modalEl.parentElement !== document.body) {
-        document.body.appendChild(modalEl);
-    }
+    // =========================================================================
+    // 1. FILTER FITUR PER TAB
+    // =========================================================================
+    // Custom Interactive Month-Year Picker (Sleek, User-Friendly & Localized)
+    const monthNamesShort = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+    const monthNamesFull = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
 
-    const btnBukaFilter = document.getElementById('btnBukaFilterDashboard');
-    if (btnBukaFilter && modalEl) {
-        btnBukaFilter.addEventListener('click', function (e) {
-            e.preventDefault();
-            if (window.bootstrap && window.bootstrap.Modal) {
-                bootstrap.Modal.getOrCreateInstance(modalEl).show();
-            } else if (window.jQuery && typeof jQuery(modalEl).modal === 'function') {
-                jQuery(modalEl).modal('show');
+    function initMonthPicker(prefix, initialYear, initialMonth) {
+        let currentYear = parseInt(initialYear, 10);
+        let selectedYear = parseInt(initialYear, 10);
+        let selectedMonth = parseInt(initialMonth, 10);
+
+        const container = document.getElementById(`picker_${prefix}_container`);
+        const trigger = document.getElementById(`btn_${prefix}_trigger`);
+        const dropdown = document.getElementById(`dropdown_${prefix}_months`);
+        const yearLabel = document.getElementById(`lbl_${prefix}_year`);
+        const displayLabel = document.getElementById(`label_${prefix}_display`);
+        const hiddenInput = document.getElementById(`val_${prefix}_bulan`);
+        const grid = document.getElementById(`grid_${prefix}_months`);
+
+        if (!container || !trigger || !dropdown || !grid) return;
+
+        function renderGrid() {
+            if (yearLabel) yearLabel.textContent = currentYear;
+            grid.innerHTML = '';
+            for (let m = 1; m <= 12; m++) {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'btn-month-cell' + (currentYear === selectedYear && m === selectedMonth ? ' active' : '');
+                btn.textContent = monthNamesShort[m - 1];
+                btn.dataset.month = m;
+                btn.addEventListener('click', function (e) {
+                    e.stopPropagation();
+                    selectedMonth = m;
+                    selectedYear = currentYear;
+                    const paddedM = String(m).padStart(2, '0');
+                    if (hiddenInput) hiddenInput.value = `${selectedYear}-${paddedM}`;
+                    if (displayLabel) displayLabel.textContent = `${monthNamesFull[m - 1]} ${selectedYear}`;
+                    closeAllDropdowns();
+                });
+                grid.appendChild(btn);
+            }
+        }
+
+        renderGrid();
+
+        document.getElementById(`btn_${prefix}_prev_year`)?.addEventListener('click', function (e) {
+            e.stopPropagation();
+            currentYear--;
+            renderGrid();
+        });
+
+        document.getElementById(`btn_${prefix}_next_year`)?.addEventListener('click', function (e) {
+            e.stopPropagation();
+            currentYear++;
+            renderGrid();
+        });
+
+        trigger.addEventListener('click', function (e) {
+            e.stopPropagation();
+            const isHidden = dropdown.classList.contains('d-none');
+            closeAllDropdowns();
+            if (isHidden) {
+                dropdown.classList.remove('d-none');
+                trigger.classList.add('active');
             }
         });
     }
+
+    function closeAllDropdowns() {
+        document.querySelectorAll('.month-picker-dropdown').forEach(d => d.classList.add('d-none'));
+        document.querySelectorAll('.month-picker-trigger').forEach(t => t.classList.remove('active'));
+    }
+
+    document.addEventListener('click', function (e) {
+        if (!e.target.closest('.custom-month-picker')) {
+            closeAllDropdowns();
+        }
+    });
+
+    initMonthPicker('dari', {{ $dariTahun }}, {{ $dariBulan }});
+    initMonthPicker('sampai', {{ $sampaiTahun }}, {{ $sampaiBulan }});
+
+    // Handler Filter Fitur Tab 2: Channel Marketplace & Search Top Produk
+    let currentMpChannel = 'all';
+
+    function applyTopProdukFilter() {
+        const q = (searchTopProduk ? searchTopProduk.value : '').toLowerCase().trim();
+        let visibleCount = 0;
+        document.querySelectorAll('.top-produk-row').forEach(row => {
+            const name = row.dataset.topProdukName || '';
+            const channels = (row.dataset.channels || '').split(',');
+            const matchChannel = (currentMpChannel === 'all' || channels.includes(currentMpChannel));
+            const matchSearch = (!q || name.includes(q));
+            const show = matchChannel && matchSearch;
+            row.style.display = show ? '' : 'none';
+            if (show) visibleCount++;
+        });
+        const emptyEl = document.getElementById('emptyTopProdukRow');
+        if (emptyEl) {
+            emptyEl.style.display = visibleCount === 0 ? '' : 'none';
+        }
+    }
+
+    function updateMarketplaceChart(ch) {
+        if (!chartInstances.mp || !CHANNEL_STATS.length) return;
+        if (ch === 'all') {
+            chartInstances.mp.data.labels = CHANNEL_STATS.map(c => c.label);
+            chartInstances.mp.data.datasets[0].data = CHANNEL_STATS.map(c => c.omzet);
+            chartInstances.mp.data.datasets[1].data = CHANNEL_STATS.map(c => c.bersih);
+            chartInstances.mp.data.datasets[2].data = CHANNEL_STATS.map(c => c.forecast_next);
+        } else {
+            const filtered = CHANNEL_STATS.filter(c => c.channel_key === ch);
+            chartInstances.mp.data.labels = filtered.map(c => c.label);
+            chartInstances.mp.data.datasets[0].data = filtered.map(c => c.omzet);
+            chartInstances.mp.data.datasets[1].data = filtered.map(c => c.bersih);
+            chartInstances.mp.data.datasets[2].data = filtered.map(c => c.forecast_next);
+        }
+        chartInstances.mp.update();
+    }
+
+    document.querySelectorAll('[data-mp-channel]').forEach(btn => {
+        btn.addEventListener('click', function () {
+            const ch = this.dataset.mpChannel;
+            currentMpChannel = ch;
+            document.querySelectorAll('[data-mp-channel]').forEach(b => b.classList.remove('active'));
+            this.classList.add('active');
+
+            document.querySelectorAll('.channel-card-col').forEach(card => {
+                if (ch === 'all' || card.dataset.channelCard === ch) {
+                    card.style.display = '';
+                    card.style.opacity = '1';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+
+            updateMarketplaceChart(ch);
+            applyTopProdukFilter();
+        });
+    });
+
+    const searchTopProduk = document.getElementById('searchTopProduk');
+    if (searchTopProduk) {
+        searchTopProduk.addEventListener('input', applyTopProdukFilter);
+    }
+
+    // Handler Filter Fitur Tab 3: Alokasi Biaya & Operasional
+    const totalBahanVal = {{ (float) $totalPembelian }};
+    const totalBiayaVal = {{ (float) $totalPengeluaran }};
+    const totalPriveVal = {{ (float) ($totalPriveBulanIni + $totalKasbonBulanIni) }};
+    const totalSemuaVal = totalBahanVal + totalBiayaVal;
+
+    document.querySelectorAll('[data-filter-operasional]').forEach(btn => {
+        btn.addEventListener('click', function () {
+            const alokasi = this.dataset.filterOperasional;
+            document.querySelectorAll('[data-filter-operasional]').forEach(b => b.classList.remove('active'));
+            this.classList.add('active');
+
+            document.querySelectorAll('.alokasi-col').forEach(el => {
+                if (alokasi === 'all') {
+                    el.style.display = '';
+                } else {
+                    const types = (el.dataset.alokasi || '').split(' ');
+                    el.style.display = types.includes(alokasi) ? '' : 'none';
+                }
+            });
+
+            const lblWrap = document.getElementById('lblKasKeluarWrap');
+            if (lblWrap) {
+                if (alokasi === 'bahan') {
+                    lblWrap.innerHTML = 'Total Belanja Bahan (HPP): <strong class="text-info">' + formatRupiah(totalBahanVal) + '</strong>';
+                } else if (alokasi === 'biaya') {
+                    lblWrap.innerHTML = 'Total Biaya Operasional & Ads: <strong class="text-warning">' + formatRupiah(totalBiayaVal) + '</strong>';
+                } else if (alokasi === 'prive') {
+                    lblWrap.innerHTML = 'Total Prive & Kasbon: <strong class="text-danger">' + formatRupiah(totalPriveVal) + '</strong>';
+                } else {
+                    lblWrap.innerHTML = 'Total Kas Keluar ({{ $namaBulanIni }}): <strong class="text-danger">' + formatRupiah(totalSemuaVal) + '</strong>';
+                }
+            }
+
+            if (chartInstances.pengeluaran) {
+                if (alokasi === 'bahan') {
+                    chartInstances.pengeluaran.setDatasetVisibility(0, true);
+                    chartInstances.pengeluaran.setDatasetVisibility(1, false);
+                } else if (alokasi === 'biaya') {
+                    chartInstances.pengeluaran.setDatasetVisibility(0, false);
+                    chartInstances.pengeluaran.setDatasetVisibility(1, true);
+                } else {
+                    chartInstances.pengeluaran.setDatasetVisibility(0, true);
+                    chartInstances.pengeluaran.setDatasetVisibility(1, true);
+                }
+                chartInstances.pengeluaran.update();
+            }
+        });
+    });
+
+    // Handler Filter Fitur Tab 4: Status Kebutuhan Stok (Kritis, Restock, Aman) & Search SKU
+    let currentStokStatus = 'all';
+    let currentStokSearch = '';
+
+    function applyStokForecastingFilter() {
+        let visibleCount = 0;
+        document.querySelectorAll('.stok-forecast-row').forEach(row => {
+            const status = row.dataset.stokStatus || '';
+            const name   = row.dataset.namaProduk || '';
+            const code   = row.dataset.kodeProduk || '';
+
+            const matchStatus = (currentStokStatus === 'all' || status === currentStokStatus);
+            const matchSearch = (!currentStokSearch || name.includes(currentStokSearch) || code.includes(currentStokSearch));
+            const show = matchStatus && matchSearch;
+            row.style.display = show ? '' : 'none';
+            if (show) visibleCount++;
+        });
+        const emptyEl = document.getElementById('emptyStokRow');
+        if (emptyEl) {
+            emptyEl.style.display = visibleCount === 0 ? '' : 'none';
+        }
+    }
+
+    document.querySelectorAll('[data-filter-status]').forEach(btn => {
+        btn.addEventListener('click', function () {
+            document.querySelectorAll('[data-filter-status]').forEach(b => b.classList.remove('active'));
+            this.classList.add('active');
+            currentStokStatus = this.dataset.filterStatus;
+            applyStokForecastingFilter();
+        });
+    });
+
+    document.querySelectorAll('[data-stok-trigger]').forEach(card => {
+        card.addEventListener('click', function () {
+            const trigger = this.dataset.stokTrigger;
+            const targetBtn = document.querySelector(`[data-filter-status="${trigger}"]`);
+            if (targetBtn) {
+                targetBtn.click();
+            }
+        });
+    });
+
+    const searchStok = document.getElementById('searchStokForecasting');
+    if (searchStok) {
+        searchStok.addEventListener('input', function () {
+            currentStokSearch = this.value.toLowerCase().trim();
+            applyStokForecastingFilter();
+        });
+    }
+
+    // Handler Filter Fitur Tab 5: Channel Pesanan Marketplace Terbaru
+    document.querySelectorAll('[data-filter-trx-channel]').forEach(btn => {
+        btn.addEventListener('click', function () {
+            const ch = this.dataset.filterTrxChannel;
+            document.querySelectorAll('[data-filter-trx-channel]').forEach(b => b.classList.remove('active'));
+            this.classList.add('active');
+
+            let visibleCount = 0;
+            document.querySelectorAll('.trx-penjualan-row').forEach(row => {
+                const rowCh = row.dataset.trxChannel || '';
+                const show = (ch === 'all' || rowCh === ch);
+                row.style.display = show ? '' : 'none';
+                if (show) visibleCount++;
+            });
+            const emptyTrx = document.getElementById('emptyTrxRow');
+            if (emptyTrx) {
+                emptyTrx.style.display = visibleCount === 0 ? '' : 'none';
+            }
+        });
+    });
 
     // Global Defaults untuk Chart.js agar tipografi & warna seragam profesional
     if (window.Chart) {
@@ -1421,8 +2214,8 @@ document.addEventListener('DOMContentLoaded', function () {
             const { ctx, chartArea, scales } = chart;
             if (!chartArea || !scales.x || !FC_DATA) return;
 
-            // Index 11 adalah bulan historis ke-12 (titik sambung ke forecast)
-            const splitIndex = 11;
+            // Titik sambung historis ke forecast ditentukan dinamis sesuai jumlah data historis
+            const splitIndex = Math.max(0, (FC_DATA.hist_count || 12) - 1);
             const xSplit = scales.x.getPixelForValue(splitIndex);
             if (!xSplit || xSplit >= chartArea.right) return;
 
@@ -1572,6 +2365,19 @@ document.addEventListener('DOMContentLoaded', function () {
                         hidden: true,
                     },
                     {
+                        label: 'Forecast Belanja Bahan (Prediksi)',
+                        data: FC_DATA.pred_pembelian,
+                        borderColor: '#0284c7',
+                        backgroundColor: '#0284c7',
+                        borderDash: [6, 4],
+                        borderWidth: 2,
+                        tension: 0.35,
+                        fill: false,
+                        pointRadius: 4,
+                        pointStyle: 'rectRot',
+                        hidden: true,
+                    },
+                    {
                         label: 'Biaya Operasional & Ads (Aktual)',
                         data: FC_DATA.actual_pengeluaran,
                         borderColor: '#f59e0b',
@@ -1580,6 +2386,19 @@ document.addEventListener('DOMContentLoaded', function () {
                         tension: 0.35,
                         fill: false,
                         pointRadius: 3,
+                        hidden: true,
+                    },
+                    {
+                        label: 'Forecast Biaya & Ads (Prediksi)',
+                        data: FC_DATA.pred_pengeluaran,
+                        borderColor: '#f59e0b',
+                        backgroundColor: '#f59e0b',
+                        borderDash: [6, 4],
+                        borderWidth: 2,
+                        tension: 0.35,
+                        fill: false,
+                        pointRadius: 4,
+                        pointStyle: 'rectRot',
                         hidden: true,
                     },
                 ],
@@ -1619,7 +2438,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 scales: {
                     x: {
                         grid: { display: false },
-                        ticks: { font: { size: 10.5, weight: '500' }, color: '#64748b', maxRotation: 0 },
+                        ticks: { font: { size: 10, weight: '500' }, color: '#64748b', autoSkip: true, maxRotation: 45, minRotation: 0 },
                     },
                     y: {
                         grid: { color: 'rgba(15, 23, 42, 0.05)', drawBorder: false },
@@ -1639,12 +2458,12 @@ document.addEventListener('DOMContentLoaded', function () {
 
                 if (mode === 'omzet') {
                     [0, 1, 2, 3].forEach(i => chart.setDatasetVisibility(i, true));
-                    [4, 5, 6, 7].forEach(i => chart.setDatasetVisibility(i, false));
+                    [4, 5, 6, 7, 8, 9].forEach(i => chart.setDatasetVisibility(i, false));
                 } else if (mode === 'lengkap') {
-                    [0, 1, 2, 3, 4, 5, 6, 7].forEach(i => chart.setDatasetVisibility(i, true));
+                    [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].forEach(i => chart.setDatasetVisibility(i, true));
                 } else {
-                    [0, 1, 2, 3, 4, 5].forEach(i => chart.setDatasetVisibility(i, true));
-                    [6, 7].forEach(i => chart.setDatasetVisibility(i, false));
+                    [0, 1, 4, 5].forEach(i => chart.setDatasetVisibility(i, true));
+                    [2, 3, 6, 7, 8, 9].forEach(i => chart.setDatasetVisibility(i, false));
                 }
                 chart.update();
             });
@@ -1719,14 +2538,14 @@ document.addEventListener('DOMContentLoaded', function () {
                 datasets: [
                     {
                         label: 'Modal Belanja Bahan & Jasa',
-                        data: FC_DATA.actual_pembelian,
+                        data: @json($dataPembelian),
                         backgroundColor: '#0284c7',
                         borderRadius: 4,
                         maxBarThickness: 22,
                     },
                     {
                         label: 'Biaya Operasional & Ads',
-                        data: FC_DATA.actual_pengeluaran,
+                        data: @json($dataPengeluaran),
                         backgroundColor: '#f59e0b',
                         borderRadius: 4,
                         maxBarThickness: 22,
@@ -1753,7 +2572,7 @@ document.addEventListener('DOMContentLoaded', function () {
                     },
                 },
                 scales: {
-                    x: { grid: { display: false }, ticks: { font: { size: 10 }, maxRotation: 0 } },
+                    x: { grid: { display: false }, ticks: { font: { size: 10 }, autoSkip: true, maxRotation: 25, minRotation: 0 } },
                     y: {
                         beginAtZero: true,
                         grid: { color: 'rgba(15, 23, 42, 0.05)' },
@@ -1883,6 +2702,14 @@ document.addEventListener('DOMContentLoaded', function () {
     document.querySelectorAll('[data-dash-target]').forEach(tabBtn => {
         tabBtn.addEventListener('click', function () {
             const targetId = this.getAttribute('data-dash-target');
+
+            const activeTabInput = document.getElementById('activeTabInput');
+            if (activeTabInput) activeTabInput.value = targetId;
+
+            // Simpan tab terpilih di URL query parameter tanpa reload
+            const url = new URL(window.location.href);
+            url.searchParams.set('tab', targetId);
+            window.history.replaceState(null, '', url.toString());
 
             document.querySelectorAll('[data-dash-target]').forEach(b => b.classList.remove('active'));
             this.classList.add('active');

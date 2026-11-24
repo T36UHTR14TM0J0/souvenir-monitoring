@@ -313,9 +313,11 @@ class TransaksiPenjualanController extends Controller
     public function show(Transaksi $transaksiPenjualan)
     {
         $transaksiPenjualan->load(['details.produk.satuan', 'user']);
+        $allowedStatuses = Transaksi::getAllowedNextStatuses($transaksiPenjualan->status_pesanan);
 
         return view('transaksi-penjualan.show', [
             'transaksi' => $transaksiPenjualan,
+            'allowedStatuses' => $allowedStatuses,
         ]);
     }
 
@@ -329,6 +331,27 @@ class TransaksiPenjualanController extends Controller
             'no_resi' => ['nullable', 'string', 'max:100'],
             'kurir' => ['nullable', 'string', 'max:50'],
         ]);
+
+        // Cek validasi alur step-by-step
+        $allowedStatuses = Transaksi::getAllowedNextStatuses($transaksiPenjualan->status_pesanan);
+        if (! array_key_exists($request->status_pesanan, $allowedStatuses)) {
+            $currLabel = Transaksi::STATUS_PESANAN[$transaksiPenjualan->status_pesanan] ?? $transaksiPenjualan->status_pesanan;
+            $newLabel = Transaksi::STATUS_PESANAN[$request->status_pesanan] ?? $request->status_pesanan;
+            $msg = "Transisi status dari '{$currLabel}' ke '{$newLabel}' tidak diizinkan.";
+
+            if ($request->ajax() || $request->wantsJson()) {
+                return response()->json([
+                    'success' => false,
+                    'message' => $msg,
+                ], 422);
+            }
+
+            return back()->with('swal', [
+                'type' => 'error',
+                'title' => 'Transisi Status Tidak Valid',
+                'text' => $msg,
+            ]);
+        }
 
         $updateData = ['status_pesanan' => $request->status_pesanan];
 

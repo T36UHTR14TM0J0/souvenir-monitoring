@@ -26,6 +26,47 @@ class Transaksi extends Model
         'batal' => 'Dibatalkan',
     ];
 
+    public const ALLOWED_STATUS_TRANSITIONS = [
+        'siap_packing' => [
+            'siap_packing' => 'Siap Packing (Tetap)',
+            'perlu_dikirim' => 'Siap Dikirim (Langkah Selanjutnya)',
+            'batal' => 'Dibatalkan (Batal Pesanan)',
+        ],
+        'perlu_dikirim' => [
+            'perlu_dikirim' => 'Siap Dikirim (Tetap)',
+            'dikirim' => 'Sedang Dikirim (Langkah Selanjutnya)',
+            'siap_packing' => 'Kembalikan ke Siap Packing (Koreksi)',
+            'batal' => 'Dibatalkan (Batal Pesanan)',
+        ],
+        'dikirim' => [
+            'dikirim' => 'Sedang Dikirim (Tetap)',
+            'selesai' => 'Selesai (Pesanan Diterima)',
+            'retur' => 'Retur / Komplain (Gagal Antar)',
+        ],
+        'selesai' => [
+            'selesai' => 'Selesai (Tetap)',
+            'retur' => 'Retur / Komplain (Pengajuan Purna Jual)',
+        ],
+        'batal' => [
+            'batal' => 'Dibatalkan (Final)',
+        ],
+        'retur' => [
+            'retur' => 'Retur / Komplain (Final)',
+        ],
+    ];
+
+    public static function getAllowedNextStatuses(string $currentStatus): array
+    {
+        return self::ALLOWED_STATUS_TRANSITIONS[$currentStatus] ?? [
+            $currentStatus => self::STATUS_PESANAN[$currentStatus] ?? $currentStatus,
+        ];
+    }
+
+    public function isStatusFinal(): bool
+    {
+        return in_array($this->status_pesanan, ['batal', 'retur'], true);
+    }
+
     protected $fillable = [
         'channel',
         'kode_transaksi',
