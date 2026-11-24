@@ -18,60 +18,102 @@
         background: #ffffff;
         border: 1px solid #e2e8f0;
         border-radius: 0.75rem;
-        padding: 1.1rem 1.25rem;
+        padding: 14px 16px;
         box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
         transition: transform 0.15s ease, box-shadow 0.15s ease;
         height: 100%;
         display: flex;
         flex-direction: column;
-        justify-content: center;
+        justify-content: space-between;
+        position: relative;
+        overflow: hidden;
     }
     .kpi-card-modern:hover {
         transform: translateY(-2px);
-        box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+        box-shadow: 0 6px 16px rgba(15, 23, 42, 0.07);
     }
-    .kpi-accent-indigo { border-left: 3.5px solid #4f46e5; }
-    .kpi-accent-danger { border-left: 3.5px solid #ef4444; }
-    .kpi-accent-success { border-left: 3.5px solid #10b981; }
-    .kpi-accent-info { border-left: 3.5px solid #0284c7; }
-    .kpi-accent-warning { border-left: 3.5px solid #f59e0b; }
+    .kpi-accent-indigo  { border-left: 4px solid #4f46e5; }
+    .kpi-accent-danger  { border-left: 4px solid #ef4444; }
+    .kpi-accent-success { border-left: 4px solid #10b981; }
+    .kpi-accent-info    { border-left: 4px solid #0284c7; }
+    .kpi-accent-warning { border-left: 4px solid #f59e0b; }
+    .kpi-accent-purple  { border-left: 4px solid #7c3aed; }
+
+    .kpi-header {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 10px;
+        margin-bottom: 6px;
+        min-height: 38px;
+    }
 
     .kpi-icon-wrap {
-        width: 44px;
-        height: 44px;
-        border-radius: 0.5rem;
-        display: flex;
+        width: 32px;
+        height: 32px;
+        border-radius: 0.45rem;
+        display: inline-flex;
         align-items: center;
         justify-content: center;
-        font-size: 1.15rem;
+        font-size: 0.9rem;
         flex-shrink: 0;
     }
     .kpi-label {
-        font-size: 0.72rem;
-        font-weight: 700;
-        text-transform: uppercase;
-        letter-spacing: 0.05em;
-        color: #64748b;
-        margin-bottom: 0.2rem;
-        white-space: normal;
+        font-size: 0.74rem !important;
+        font-weight: 700 !important;
+        color: #475569;
+        margin-bottom: 0 !important;
         line-height: 1.35;
+        white-space: normal !important;
+        word-break: normal !important;
+        overflow: visible !important;
+        text-overflow: clip !important;
+        flex: 1 1 auto;
+    }
+    .kpi-body {
+        width: 100%;
+        margin-bottom: 2px;
     }
     .kpi-value {
-        font-size: 1.15rem;
-        font-weight: 800;
+        font-size: 1.25rem !important;
+        font-weight: 800 !important;
         color: #0f172a;
-        line-height: 1.25;
+        line-height: 1.2;
+        margin-bottom: 0 !important;
         white-space: nowrap;
         font-variant-numeric: tabular-nums;
+        letter-spacing: -0.02em;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        display: block;
+        width: 100%;
     }
-    .kpi-subtext {
+    .kpi-footer-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        padding-top: 8px;
+        margin-top: 8px;
+        border-top: 1px dashed #e2e8f0;
         font-size: 0.72rem;
-        color: #94a3b8;
-        margin-top: 0.2rem;
+        color: #64748b;
         font-weight: 500;
-        white-space: normal;
-        line-height: 1.35;
     }
+    .kpi-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        padding: 2px 8px;
+        border-radius: 999px;
+        font-size: 0.68rem;
+        font-weight: 700;
+        white-space: nowrap;
+    }
+    .kpi-pill-success { background: #ecfdf5; color: #059669; border: 1px solid #a7f3d0; }
+    .kpi-pill-danger  { background: #fef2f2; color: #dc2626; border: 1px solid #fecaca; }
+    .kpi-pill-info    { background: #e0f2fe; color: #0284c7; border: 1px solid #bae6fd; }
+    .kpi-pill-purple  { background: #f3e8ff; color: #7c3aed; border: 1px solid #ddd6fe; }
 
     /* SEARCH TOOLBAR INPUT GROUP */
     .search-input-group {
@@ -382,19 +424,20 @@
         {{-- 1. Kas Masuk Periode Aktif --}}
         <div class="col-12 col-sm-6 col-xl-3">
             <div class="kpi-card-modern kpi-accent-info">
-                <div class="d-flex align-items-center gap-3">
+                <div class="kpi-header">
+                    <div class="kpi-label" style="color: #0284c7;">Kas Masuk ({{ $periodeLabel }})</div>
                     <div class="kpi-icon-wrap" style="background: #e0f2fe; color: #0284c7;">
                         <i class="fas fa-wallet"></i>
                     </div>
-                    <div>
-                        <div class="kpi-label">Kas Masuk ({{ $periodeLabel }})</div>
-                        <div class="kpi-value text-primary">
-                            Rp {{ number_format($totalBulanIni ?? 0, 0, ',', '.') }}
-                        </div>
-                        <div class="kpi-subtext">
-                            Modal: Rp {{ number_format($totalModalDisetorBulanIni ?? 0, 0, ',', '.') }} &bull; {{ number_format($totalTransaksiBulanIni ?? 0) }} trx
-                        </div>
+                </div>
+                <div class="kpi-body">
+                    <div class="kpi-value text-primary">
+                        Rp {{ number_format($totalBulanIni ?? 0, 0, ',', '.') }}
                     </div>
+                </div>
+                <div class="kpi-footer-row">
+                    <span>Modal: <strong>Rp {{ number_format($totalModalDisetorBulanIni ?? 0, 0, ',', '.') }}</strong></span>
+                    <span class="kpi-pill kpi-pill-info">{{ number_format($totalTransaksiBulanIni ?? 0) }} trx</span>
                 </div>
             </div>
         </div>
@@ -402,17 +445,20 @@
         {{-- 2. Kas Keluar Periode Aktif --}}
         <div class="col-12 col-sm-6 col-xl-3">
             <div class="kpi-card-modern kpi-accent-danger">
-                <div class="d-flex align-items-center gap-3">
+                <div class="kpi-header">
+                    <div class="kpi-label" style="color: #ef4444;">Kas Keluar ({{ $periodeLabel }})</div>
                     <div class="kpi-icon-wrap" style="background: #fee2e2; color: #ef4444;">
                         <i class="fas fa-arrow-up-right-from-square"></i>
                     </div>
-                    <div>
-                        <div class="kpi-label" style="color: #ef4444;">Kas Keluar ({{ $periodeLabel }})</div>
-                        <div class="kpi-value text-danger">
-                            Rp {{ number_format($totalKasKeluarBulanIni ?? 0, 0, ',', '.') }}
-                        </div>
-                        <div class="kpi-subtext">Belanja bahan &amp; operasional</div>
+                </div>
+                <div class="kpi-body">
+                    <div class="kpi-value text-danger">
+                        Rp {{ number_format($totalKasKeluarBulanIni ?? 0, 0, ',', '.') }}
                     </div>
+                </div>
+                <div class="kpi-footer-row">
+                    <span>Belanja bahan &amp; operasional</span>
+                    <span class="kpi-pill kpi-pill-danger">Biaya Toko</span>
                 </div>
             </div>
         </div>
@@ -420,43 +466,45 @@
         {{-- 3. Sisa Uang Periode Aktif --}}
         <div class="col-12 col-sm-6 col-xl-3">
             <div class="kpi-card-modern {{ ($sisaUangBulanIni ?? 0) >= 0 ? 'kpi-accent-success' : 'kpi-accent-danger' }}">
-                <div class="d-flex align-items-center gap-3">
+                <div class="kpi-header">
+                    <div class="kpi-label" style="color: {{ ($sisaUangBulanIni ?? 0) >= 0 ? '#059669' : '#e11d48' }};">Sisa Uang ({{ $periodeLabel }})</div>
                     <div class="kpi-icon-wrap" style="background: {{ ($sisaUangBulanIni ?? 0) >= 0 ? '#ecfdf5' : '#fff1f2' }}; color: {{ ($sisaUangBulanIni ?? 0) >= 0 ? '#059669' : '#e11d48' }};">
                         <i class="fas fa-scale-balanced"></i>
                     </div>
-                    <div>
-                        <div class="kpi-label" style="color: {{ ($sisaUangBulanIni ?? 0) >= 0 ? '#059669' : '#e11d48' }};">Sisa Uang ({{ $periodeLabel }})</div>
-                        <div class="kpi-value {{ ($sisaUangBulanIni ?? 0) >= 0 ? 'text-success' : 'text-danger' }}">
-                            Rp {{ number_format($sisaUangBulanIni ?? 0, 0, ',', '.') }}
-                        </div>
-                        <div class="kpi-subtext">
-                            @if(($sisaUangBulanIni ?? 0) >= 0)
-                                <span class="text-success fw-bold"><i class="fas fa-arrow-trend-up me-1"></i>Surplus Kas Periode</span>
-                            @else
-                                <span class="text-danger fw-bold"><i class="fas fa-arrow-trend-down me-1"></i>Defisit Kas Periode</span>
-                            @endif
-                        </div>
+                </div>
+                <div class="kpi-body">
+                    <div class="kpi-value {{ ($sisaUangBulanIni ?? 0) >= 0 ? 'text-success' : 'text-danger' }}">
+                        Rp {{ number_format($sisaUangBulanIni ?? 0, 0, ',', '.') }}
                     </div>
+                </div>
+                <div class="kpi-footer-row">
+                    <span>Arus Kas Periode</span>
+                    @if(($sisaUangBulanIni ?? 0) >= 0)
+                        <span class="kpi-pill kpi-pill-success"><i class="fas fa-arrow-trend-up"></i> Surplus</span>
+                    @else
+                        <span class="kpi-pill kpi-pill-danger"><i class="fas fa-arrow-trend-down"></i> Defisit Kas Periode</span>
+                    @endif
                 </div>
             </div>
         </div>
 
         {{-- 4. Total Saldo Sekarang (Kas Riil Toko All-Time di luar Pengeluaran) --}}
         <div class="col-12 col-sm-6 col-xl-3">
-            <div class="kpi-card-modern kpi-accent-indigo">
-                <div class="d-flex align-items-center gap-3">
+            <div class="kpi-card-modern {{ ($sisaUangAkumulasi ?? 0) >= 0 ? 'kpi-accent-indigo' : 'kpi-accent-danger' }}">
+                <div class="kpi-header">
+                    <div class="kpi-label" style="color: #4f46e5;">Total Saldo Sekarang</div>
                     <div class="kpi-icon-wrap" style="background: #eef2ff; color: #4f46e5;">
                         <i class="fas fa-vault"></i>
                     </div>
-                    <div>
-                        <div class="kpi-label" style="color: #4f46e5;">Total Saldo Sekarang</div>
-                        <div class="kpi-value {{ ($sisaUangAkumulasi ?? 0) >= 0 ? 'text-dark' : 'text-danger' }}">
-                            Rp {{ number_format($sisaUangAkumulasi ?? 0, 0, ',', '.') }}
-                        </div>
-                        <div class="kpi-subtext">
-                            Sisa kas riil toko (All-Time)
-                        </div>
+                </div>
+                <div class="kpi-body">
+                    <div class="kpi-value {{ ($sisaUangAkumulasi ?? 0) >= 0 ? 'text-dark' : 'text-danger' }}">
+                        Rp {{ number_format($sisaUangAkumulasi ?? 0, 0, ',', '.') }}
                     </div>
+                </div>
+                <div class="kpi-footer-row">
+                    <span>Sisa kas riil toko</span>
+                    <span class="kpi-pill kpi-pill-purple">All-Time</span>
                 </div>
             </div>
         </div>
