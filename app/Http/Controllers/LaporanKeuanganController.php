@@ -11,6 +11,8 @@ use Barryvdh\DomPDF\Facade\Pdf;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
+use Illuminate\Pagination\LengthAwarePaginator;
+use Illuminate\Pagination\Paginator;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 use Maatwebsite\Excel\Facades\Excel;
@@ -19,8 +21,9 @@ use Spatie\Permission\Models\Permission;
 class LaporanKeuanganController extends Controller
 {
     private const VALID_TABS = [
-        'laba-rugi',
+        'keuangan',
         'penjualan',
+        'laba-rugi',
         'pengeluaran',
         'kasbon',
     ];
@@ -32,10 +35,11 @@ class LaporanKeuanganController extends Controller
     {
         $tab = $this->resolveAuthorizedTab($request);
         $bulan = $request->get('bulan', 'all');   // 1-12 atau 'all'
+        $alokasi = (string) $request->get('alokasi', 'all');
         $tahunList = $this->getTahunList();
         $tahun = $this->resolveDefaultYear($request, $tahunList);
 
-        $data = $this->resolveTabData($tab, $bulan, $tahun);
+        $data = $this->resolveTabData($tab, $bulan, $tahun, $alokasi);
 
         $bulanList = $this->getBulanList();
 
@@ -51,16 +55,17 @@ class LaporanKeuanganController extends Controller
     {
         $tab = $this->resolveAuthorizedTab($request);
         $bulan = $request->get('bulan', 'all');
+        $alokasi = (string) $request->get('alokasi', 'all');
         $tahun = $this->resolveDefaultYear($request, $this->getTahunList());
 
-        $data = $this->resolveTabData($tab, $bulan, $tahun);
+        $data = $this->resolveTabData($tab, $bulan, $tahun, $alokasi);
         $bulanList = $this->getBulanList();
 
         $pdf = Pdf::loadView('laporan.keuangan-pdf', array_merge($data, compact(
             'tab', 'bulan', 'tahun', 'bulanList'
         )));
 
-        $pdf->setPaper('A4', in_array($tab, ['laba-rugi', 'penjualan'], true) ? 'landscape' : 'portrait');
+        $pdf->setPaper('A4', in_array($tab, ['keuangan', 'laba-rugi', 'penjualan'], true) ? 'landscape' : 'portrait');
 
         $labelTab = $this->getTabFilenameLabel($tab);
         $filename = "Laporan-{$labelTab}-{$tahun}.pdf";
@@ -75,9 +80,10 @@ class LaporanKeuanganController extends Controller
     {
         $tab = $this->resolveAuthorizedTab($request);
         $bulan = $request->get('bulan', 'all');
+        $alokasi = (string) $request->get('alokasi', 'all');
         $tahun = $this->resolveDefaultYear($request, $this->getTahunList());
 
-        $data = $this->resolveTabData($tab, $bulan, $tahun);
+        $data = $this->resolveTabData($tab, $bulan, $tahun, $alokasi);
         $rows = $this->transformToExcelRows($tab, $data);
         $bulanList = $this->getBulanList();
 
@@ -124,7 +130,7 @@ class LaporanKeuanganController extends Controller
         $requestedTab = $request->get('tab');
 
         if ($requestedTab !== null && in_array($requestedTab, self::VALID_TABS, true)) {
-            $permName = "laporan-{$requestedTab}";
+            $permName = $requestedTab === 'keuangan' ? 'laporan-laba-rugi' : "laporan-{$requestedTab}";
             $permExists = Permission::where('name', $permName)->exists();
 
             if ($permExists && (! $user || ! $user->can($permName))) {
@@ -136,7 +142,7 @@ class LaporanKeuanganController extends Controller
 
         // Jika tidak ada parameter tab, arahkan ke tab pertama yang diizinkan untuk user tersebut
         foreach (self::VALID_TABS as $candidateTab) {
-            $permName = "laporan-{$candidateTab}";
+            $permName = $candidateTab === 'keuangan' ? 'laporan-laba-rugi' : "laporan-{$candidateTab}";
             $permExists = Permission::where('name', $permName)->exists();
 
             if (! $permExists || ($user && $user->can($permName))) {
@@ -150,13 +156,14 @@ class LaporanKeuanganController extends Controller
     /**
      * Resolve data array berdasarkan tab.
      */
-    private function resolveTabData(string $tab, string|int $bulan, int $tahun): array
+    private function resolveTabData(string $tab, string|int $bulan, int $tahun, string $alokasi = 'all'): array
     {
         return match ($tab) {
             'penjualan' => $this->dataPenjualan($bulan, $tahun),
             'pengeluaran' => $this->dataPengeluaran($bulan, $tahun),
             'kasbon' => $this->dataKasbon($bulan, $tahun),
-            default => $this->dataLabaRugi($bulan, $tahun),
+            'laba-rugi' => $this->dataLabaRugi($bulan, $tahun),
+            default => $this->dataKeuangan($bulan, $tahun, $alokasi),
         };
     }
 
@@ -169,6 +176,150 @@ class LaporanKeuanganController extends Controller
             $q->whereNull('status_pesanan')
                 ->orWhereNotIn('status_pesanan', ['batal', 'retur']);
         });
+    }
+
+    // ============================================
+    // DATA: LAPORAN KEUANGAN GABUNGAN (KAS MASUK + PESANAN VS KAS KELUAR)
+    // ============================================
+    private function dataKeuangan($bulan, int $tahun, string $alokasi = 'all'): array
+    {
+        if (! in_array($alokasi, ['all', 'bisnis', 'pribadi', 'kasbon'], true)) {
+            $alokasi = 'all';
+        }
+
+        $bulanList = $this->getBulanList();
+        $rows = [];
+
+        if ($bulan === 'all') {
+            foreach ($bulanList as $m => $namaBulan) {
+                $rows[] = $this->buildKeuanganRow($namaBulan, $m, $tahun, $alokasi);
+            }
+            $activeRows = array_values(array_filter(
+                $rows,
+                fn (array $r): bool => $r['total_pemasukan'] > 0 || $r['total_kas_keluar'] > 0
+            ));
+            if (! empty($activeRows)) {
+                $rows = $activeRows;
+            }
+        } else {
+            $m = (int) $bulan;
+            $rows[] = $this->buildKeuanganRow($bulanList[$m] ?? "Bulan {$m}", $m, $tahun, $alokasi);
+        }
+
+        $totalPenjualanBersih = (float) array_sum(array_column($rows, 'penjualan_bersih'));
+        $totalKasMasukLain = (float) array_sum(array_column($rows, 'kas_masuk_lain'));
+        $totalPemasukan = $totalPenjualanBersih + $totalKasMasukLain;
+        $totalKasKeluarBahan = (float) array_sum(array_column($rows, 'kas_keluar_bahan'));
+        $totalKasKeluarOperasional = (float) array_sum(array_column($rows, 'kas_keluar_operasional'));
+        $totalKasKeluar = (float) array_sum(array_column($rows, 'total_kas_keluar'));
+        $totalSisaKas = $totalPemasukan - $totalKasKeluar;
+
+        // Rekap Kas Keluar per Kategori
+        $pengQuery = Pengeluaran::query()->whereYear('tanggal', $tahun);
+        if ($bulan !== 'all') {
+            $pengQuery->whereMonth('tanggal', (int) $bulan);
+        }
+        $pengeluarans = $pengQuery->get();
+        $perKategori = $pengeluarans->groupBy('kategori')->map(function ($items, $kategori) use ($totalKasKeluar) {
+            $jumlah = (float) $items->sum('jumlah');
+
+            return [
+                'kategori' => Pengeluaran::KATEGORI[$kategori] ?? ucfirst($kategori),
+                'count' => $items->count(),
+                'total' => $jumlah,
+                'persen' => $totalKasKeluar > 0 ? round(($jumlah / $totalKasKeluar) * 100, 1) : 0,
+            ];
+        })->sortByDesc('total')->values();
+
+        // Daftar Kas Masuk (Modal & Pendapatan Lain)
+        $kmQuery = KasMasuk::query()->whereYear('tanggal', $tahun)->orderByDesc('tanggal');
+        if ($bulan !== 'all') {
+            $kmQuery->whereMonth('tanggal', (int) $bulan);
+        }
+        $kasMasuks = $kmQuery->get();
+
+        return [
+            'alokasi' => $alokasi,
+            'rows' => $rows,
+            'per_kategori' => $perKategori,
+            'kas_masuks' => $kasMasuks,
+            'total' => [
+                'penjualan_bersih' => $totalPenjualanBersih,
+                'kas_masuk_lain' => $totalKasMasukLain,
+                'total_pemasukan' => $totalPemasukan,
+                'kas_keluar_bahan' => $totalKasKeluarBahan,
+                'kas_keluar_operasional' => $totalKasKeluarOperasional,
+                'total_kas_keluar' => $totalKasKeluar,
+                'sisa_kas' => $totalSisaKas,
+            ],
+            'chart' => [
+                'labels' => array_column($rows, 'label'),
+                'pemasukan' => array_column($rows, 'total_pemasukan'),
+                'kas_keluar' => array_column($rows, 'total_kas_keluar'),
+                'sisa_kas' => array_column($rows, 'sisa_kas'),
+            ],
+        ];
+    }
+
+    /**
+     * Hitung satu baris periode Laporan Keuangan Gabungan.
+     */
+    private function buildKeuanganRow(string $label, int $bulan, int $tahun, string $alokasi = 'all'): array
+    {
+        $validTrx = $this->validTransaksiQuery()
+            ->whereMonth('tanggal', $bulan)
+            ->whereYear('tanggal', $tahun);
+
+        $penjualanKotor = (float) (clone $validTrx)->sum('grand_total');
+        $biayaAdmin = (float) (clone $validTrx)->sum('biaya_admin_marketplace');
+        $penjualanBersih = $penjualanKotor - $biayaAdmin;
+
+        $kasMasukLain = (float) KasMasuk::whereMonth('tanggal', $bulan)
+            ->whereYear('tanggal', $tahun)
+            ->sum('jumlah');
+
+        $totalPemasukan = $penjualanBersih + $kasMasukLain;
+
+        $kasKeluarBahan = in_array($alokasi, ['all', 'bisnis'], true)
+            ? (float) Pengeluaran::modalBahan()
+                ->whereMonth('tanggal', $bulan)
+                ->whereYear('tanggal', $tahun)
+                ->sum('jumlah')
+            : 0.0;
+
+        $kasKeluarOperasional = in_array($alokasi, ['all', 'bisnis'], true)
+            ? (float) Pengeluaran::operasionalMurni()
+                ->whereMonth('tanggal', $bulan)
+                ->whereYear('tanggal', $tahun)
+                ->sum('jumlah')
+            : 0.0;
+
+        $pengQuery = Pengeluaran::whereMonth('tanggal', $bulan)
+            ->whereYear('tanggal', $tahun);
+
+        if ($alokasi !== 'all') {
+            if ($alokasi === 'bisnis') {
+                $pengQuery->bisnis();
+            } elseif ($alokasi === 'pribadi') {
+                $pengQuery->pribadi();
+            } elseif ($alokasi === 'kasbon') {
+                $pengQuery->kasbon();
+            }
+        }
+
+        $totalKasKeluar = (float) $pengQuery->sum('jumlah');
+
+        return [
+            'label' => $label,
+            'bulan' => $bulan,
+            'penjualan_bersih' => $penjualanBersih,
+            'kas_masuk_lain' => $kasMasukLain,
+            'total_pemasukan' => $totalPemasukan,
+            'kas_keluar_bahan' => $kasKeluarBahan,
+            'kas_keluar_operasional' => $kasKeluarOperasional,
+            'total_kas_keluar' => $totalKasKeluar,
+            'sisa_kas' => $totalPemasukan - $totalKasKeluar,
+        ];
     }
 
     // ============================================
@@ -402,8 +553,19 @@ class LaporanKeuanganController extends Controller
             }
         }
 
+        $perPage = 15;
+        $currentPage = Paginator::resolveCurrentPage();
+        $paginatedRows = (new LengthAwarePaginator(
+            $transaksis->forPage($currentPage, $perPage)->values(),
+            $transaksis->count(),
+            $perPage,
+            $currentPage,
+            ['path' => Paginator::resolveCurrentPath()]
+        ))->withQueryString();
+
         return [
             'rows' => $transaksis,
+            'paginatedRows' => $paginatedRows,
             'per_channel' => $perChannel,
             'total' => [
                 'penjualan' => $totalPenjualan,
@@ -572,7 +734,8 @@ class LaporanKeuanganController extends Controller
     private function getTabFilenameLabel(string $tab): string
     {
         return match ($tab) {
-            'penjualan' => 'Penjualan-Marketplace',
+            'keuangan' => 'Keuangan-Kas-Masuk-Dan-Keluar',
+            'penjualan' => 'Laporan-Pesanan',
             'pengeluaran' => 'Biaya-Operasional-Dan-Bahan',
             'kasbon' => 'Kasbon-Tim',
             default => 'Laba-Rugi',
@@ -630,6 +793,31 @@ class LaporanKeuanganController extends Controller
         $rows = [];
 
         switch ($tab) {
+            case 'keuangan':
+                foreach ($data['rows'] as $row) {
+                    $rows[] = [
+                        $row['label'],
+                        $row['penjualan_bersih'],
+                        $row['kas_masuk_lain'],
+                        $row['total_pemasukan'],
+                        $row['kas_keluar_bahan'],
+                        $row['kas_keluar_operasional'],
+                        $row['total_kas_keluar'],
+                        $row['sisa_kas'],
+                    ];
+                }
+                $rows[] = [
+                    'TOTAL',
+                    $data['total']['penjualan_bersih'],
+                    $data['total']['kas_masuk_lain'],
+                    $data['total']['total_pemasukan'],
+                    $data['total']['kas_keluar_bahan'],
+                    $data['total']['kas_keluar_operasional'],
+                    $data['total']['total_kas_keluar'],
+                    $data['total']['sisa_kas'],
+                ];
+                break;
+
             case 'laba-rugi':
                 foreach ($data['rows'] as $row) {
                     $rows[] = [

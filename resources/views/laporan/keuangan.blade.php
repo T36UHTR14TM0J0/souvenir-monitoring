@@ -2,9 +2,15 @@
 
 @php
     $pageMeta = match($tab) {
+        'keuangan' => [
+            'title' => 'Laporan Keuangan (Kas Masuk & Kas Keluar)',
+            'subtitle' => 'Ringkasan gabungan Pemasukan (Dana Bersih Pesanan + Kas Masuk Modal/Lain) vs Kas Keluar Toko.',
+            'icon' => 'fas fa-chart-line',
+            'search_placeholder' => 'Cari bulan atau keterangan...',
+        ],
         'penjualan' => [
-            'title' => 'Laporan Penjualan Marketplace',
-            'subtitle' => 'Analisis omzet kotor, potongan admin, dan dana bersih dari Shopee, Lazada & TikTok Shop.',
+            'title' => 'Laporan Pesanan',
+            'subtitle' => 'Ringkasan performa pesanan marketplace (Shopee, TikTok Shop, Lazada) dan daftar transaksi pesanan.',
             'icon' => 'fas fa-bag-shopping',
             'search_placeholder' => 'Cari kode transaksi, no pesanan marketplace, pelanggan, channel, atau resi...',
         ],
@@ -44,6 +50,11 @@
         border-radius: 0.75rem;
         box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
         overflow: hidden;
+    }
+
+    .row > [class*="col-"] > .card-modern,
+    .row > [class*="col-"] > .kpi-card-modern {
+        margin-bottom: 0 !important;
     }
 
     /* KPI STATS CARDS */
@@ -398,7 +409,66 @@
 
     {{-- 2. KPI STATS SUMMARY (4 CARDS - IKON DI KIRI PERSIS KATALOG SOUVENIR) --}}
     <div class="row g-3 mb-3">
-        @if($tab === 'penjualan')
+        @if($tab === 'keuangan')
+            <div class="col-12 col-sm-6 col-xl-3">
+                <div class="kpi-card-modern kpi-accent-info">
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="kpi-icon-wrap" style="background: #e0f2fe; color: #0284c7;">
+                            <i class="fas fa-bag-shopping"></i>
+                        </div>
+                        <div>
+                            <div class="kpi-label">Penjualan Bersih (Pesanan)</div>
+                            <div class="kpi-value text-primary">Rp {{ number_format($total['penjualan_bersih'], 0, ',', '.') }}</div>
+                            <div class="kpi-subtext">Dana bersih dari marketplace</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-12 col-sm-6 col-xl-3">
+                <div class="kpi-card-modern kpi-accent-success">
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="kpi-icon-wrap" style="background: #ecfdf5; color: #059669;">
+                            <i class="fas fa-hand-holding-dollar"></i>
+                        </div>
+                        <div>
+                            <div class="kpi-label" style="color: #059669;">Total Pemasukan</div>
+                            <div class="kpi-value text-success">Rp {{ number_format($total['total_pemasukan'], 0, ',', '.') }}</div>
+                            <div class="kpi-subtext">Modal &amp; Lain: Rp {{ number_format($total['kas_masuk_lain'], 0, ',', '.') }}</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-12 col-sm-6 col-xl-3">
+                <div class="kpi-card-modern kpi-accent-danger">
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="kpi-icon-wrap" style="background: #fef2f2; color: #dc2626;">
+                            <i class="fas fa-wallet"></i>
+                        </div>
+                        <div>
+                            <div class="kpi-label" style="color: #dc2626;">Total Kas Keluar</div>
+                            <div class="kpi-value text-danger">Rp {{ number_format($total['total_kas_keluar'], 0, ',', '.') }}</div>
+                            <div class="kpi-subtext">Bahan: Rp {{ number_format($total['kas_keluar_bahan'], 0, ',', '.') }}</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-12 col-sm-6 col-xl-3">
+                <div class="kpi-card-modern {{ $total['sisa_kas'] >= 0 ? 'kpi-accent-indigo' : 'kpi-accent-danger' }}">
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="kpi-icon-wrap" style="background: {{ $total['sisa_kas'] >= 0 ? '#eef2ff' : '#fef2f2' }}; color: {{ $total['sisa_kas'] >= 0 ? '#4f46e5' : '#dc2626' }};">
+                            <i class="fas fa-scale-balanced"></i>
+                        </div>
+                        <div>
+                            <div class="kpi-label">Sisa Kas / Selisih</div>
+                            <div class="kpi-value {{ $total['sisa_kas'] >= 0 ? 'text-success' : 'text-danger' }}">
+                                {{ $total['sisa_kas'] >= 0 ? '' : '-' }}Rp {{ number_format(abs($total['sisa_kas']), 0, ',', '.') }}
+                            </div>
+                            <div class="kpi-subtext">Total Pemasukan &minus; Kas Keluar</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        @elseif($tab === 'penjualan')
             <div class="col-12 col-sm-6 col-xl-3">
                 <div class="kpi-card-modern kpi-accent-indigo">
                     <div class="d-flex align-items-center gap-3">
@@ -693,7 +763,7 @@
                     @endif
 
                     @can('laporan-export')
-                        <a href="{{ route('laporan.keuangan.export-pdf', ['tab' => $tab, 'bulan' => $bulan, 'tahun' => $tahun]) }}"
+                        <a href="{{ route('laporan.keuangan.export-pdf', ['tab' => $tab, 'bulan' => $bulan, 'tahun' => $tahun, 'alokasi' => $alokasi ?? 'all']) }}"
                            class="btn btn-secondary-custom">
                             <i class="fas fa-file-pdf"></i>
                             <span>Export PDF</span>
@@ -716,7 +786,7 @@
                                     <h6 class="dropdown-header text-uppercase fw-bold" style="font-size: 0.68rem; letter-spacing: 0.05em; color: #64748b;">Pilihan Format Excel</h6>
                                 </li>
                                 <li>
-                                    <a class="dropdown-item py-2 px-3 d-flex align-items-center gap-2.5" href="{{ route('laporan.keuangan.export-excel', ['tab' => $tab, 'bulan' => $bulan, 'tahun' => $tahun]) }}">
+                                    <a class="dropdown-item py-2 px-3 d-flex align-items-center gap-2.5" href="{{ route('laporan.keuangan.export-excel', ['tab' => $tab, 'bulan' => $bulan, 'tahun' => $tahun, 'alokasi' => $alokasi ?? 'all']) }}">
                                         <span class="d-inline-flex align-items-center justify-content-center rounded-2" style="width: 30px; height: 30px; background: #eef2ff; color: #26476f; flex-shrink: 0;">
                                             <i class="fas fa-table"></i>
                                         </span>
@@ -777,10 +847,12 @@
     </div>
 
     {{-- 4. KONTEN CHART & TABEL LAPORAN AKTIF --}}
-    @if($tab === 'laba-rugi')
+    @if($tab === 'keuangan')
+        @include('laporan.partials.tab-keuangan', ['rows' => $rows, 'total' => $total, 'alokasi' => $alokasi ?? 'all', 'bulan' => $bulan, 'tahun' => $tahun])
+    @elseif($tab === 'laba-rugi')
         @include('laporan.partials.tab-laba-rugi', ['rows' => $rows, 'total' => $total, 'chart' => $chart])
     @elseif($tab === 'penjualan')
-        @include('laporan.partials.tab-penjualan', ['rows' => $rows, 'total' => $total, 'chart' => $chart, 'per_channel' => $per_channel ?? collect()])
+        @include('laporan.partials.tab-penjualan', ['rows' => $rows, 'paginatedRows' => $paginatedRows ?? null, 'total' => $total, 'chart' => $chart, 'per_channel' => $per_channel ?? collect()])
     @elseif($tab === 'pengeluaran')
         @include('laporan.partials.tab-pengeluaran', ['rows' => $rows, 'total' => $total, 'chart' => $chart])
     @elseif($tab === 'kasbon')
@@ -801,30 +873,14 @@
                 <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <form method="GET" action="{{ route('laporan.keuangan') }}">
+                <input type="hidden" name="tab" value="{{ $tab }}">
+                <input type="hidden" name="alokasi" value="{{ $alokasi ?? 'all' }}">
                 @if(request('search'))
                     <input type="hidden" name="search" value="{{ request('search') }}">
                 @endif
 
                 <div class="modal-body p-4">
                     <div class="row g-3">
-                        <div class="col-12">
-                            <label class="form-label" for="modal_tab">Jenis Laporan &amp; Analitik</label>
-                            <select name="tab" id="modal_tab" class="form-select">
-                                @can('laporan-laba-rugi')
-                                    <option value="laba-rugi" {{ $tab === 'laba-rugi' ? 'selected' : '' }}>Laba / Rugi Bisnis</option>
-                                @endcan
-                                @can('laporan-penjualan')
-                                    <option value="penjualan" {{ $tab === 'penjualan' ? 'selected' : '' }}>Laporan Penjualan Marketplace</option>
-                                @endcan
-                                @can('laporan-pengeluaran')
-                                    <option value="pengeluaran" {{ $tab === 'pengeluaran' ? 'selected' : '' }}>Laporan Pengeluaran &amp; Belanja Bahan</option>
-                                @endcan
-                                @can('laporan-kasbon')
-                                    <option value="kasbon" {{ $tab === 'kasbon' ? 'selected' : '' }}>Laporan Kasbon &amp; Piutang Tim</option>
-                                @endcan
-                            </select>
-                        </div>
-
                         <div class="col-12 col-md-6">
                             <label class="form-label" for="modal_bulan">Bulan Periode</label>
                             <select name="bulan" id="modal_bulan" class="form-select">

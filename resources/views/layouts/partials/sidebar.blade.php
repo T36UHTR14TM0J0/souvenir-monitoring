@@ -99,53 +99,31 @@
                 'laporan-view',
                 'laporan-laba-rugi',
                 'laporan-penjualan',
-                'laporan-pembelian',
                 'laporan-pengeluaran',
-                'laporan-produksi',
-                'laporan-pribadi',
-                'laporan-rekonsiliasi',
                 'laporan-kasbon',
             ])
                 @php
-                    $currentLaporanTab = request()->routeIs('laporan.*') ? request('tab', 'laba-rugi') : null;
+                    $currentLaporanTab = request()->routeIs('laporan.*') ? request('tab', 'keuangan') : null;
                 @endphp
                 <li class="sidebar-header">Laporan &amp; Analitik</li>
 
-                @can('laporan-laba-rugi')
-                    <li class="sidebar-item {{ $currentLaporanTab === 'laba-rugi' ? 'active' : '' }}">
-                        <a class="sidebar-link" href="{{ route('laporan.keuangan', ['tab' => 'laba-rugi']) }}">
-                            <span class="sidebar-link-icon"><i class="fas fa-chart-line"></i></span>
-                            <span>Laba / Rugi Bisnis</span>
-                        </a>
-                    </li>
-                @endcan
-
-                @can('laporan-penjualan')
+                @canany(['laporan-penjualan', 'laporan-view'])
                     <li class="sidebar-item {{ $currentLaporanTab === 'penjualan' ? 'active' : '' }}">
                         <a class="sidebar-link" href="{{ route('laporan.keuangan', ['tab' => 'penjualan']) }}">
                             <span class="sidebar-link-icon"><i class="fas fa-bag-shopping"></i></span>
-                            <span>Penjualan Marketplace</span>
+                            <span>Laporan Pesanan</span>
                         </a>
                     </li>
-                @endcan
+                @endcanany
 
-                @can('laporan-pengeluaran')
-                    <li class="sidebar-item {{ $currentLaporanTab === 'pengeluaran' ? 'active' : '' }}">
-                        <a class="sidebar-link" href="{{ route('laporan.keuangan', ['tab' => 'pengeluaran']) }}">
-                            <span class="sidebar-link-icon"><i class="fas fa-wallet"></i></span>
-                            <span>Pengeluaran &amp; Bahan</span>
+                @canany(['laporan-laba-rugi', 'laporan-pengeluaran', 'laporan-view'])
+                    <li class="sidebar-item {{ in_array($currentLaporanTab, ['keuangan', 'laba-rugi', 'pengeluaran'], true) ? 'active' : '' }}">
+                        <a class="sidebar-link" href="{{ route('laporan.keuangan', ['tab' => 'keuangan']) }}">
+                            <span class="sidebar-link-icon"><i class="fas fa-chart-line"></i></span>
+                            <span>Laporan Keuangan</span>
                         </a>
                     </li>
-                @endcan
-
-                @can('laporan-kasbon')
-                    <li class="sidebar-item {{ $currentLaporanTab === 'kasbon' ? 'active' : '' }}">
-                        <a class="sidebar-link" href="{{ route('laporan.keuangan', ['tab' => 'kasbon']) }}">
-                            <span class="sidebar-link-icon"><i class="fas fa-hand-holding-dollar"></i></span>
-                            <span>Kasbon Karyawan</span>
-                        </a>
-                    </li>
-                @endcan
+                @endcanany
             @endcanany
 
             {{-- 6. Pengaturan Akses --}}

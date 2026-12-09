@@ -2,60 +2,20 @@
 
 namespace App\Http\Controllers;
 
+use App\Exports\KasTransaksiExport;
 use App\Models\Pengeluaran;
+use Barryvdh\DomPDF\Facade\Pdf;
 use Carbon\Carbon;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
+use Maatwebsite\Excel\Facades\Excel;
 
 class PengeluaranController extends Controller
 {
     public function index(Request $request)
     {
-        $query = Pengeluaran::with('user');
-
-        if ($request->filled('search')) {
-            $query->where(function ($q) use ($request) {
-                $q->where('kode_pengeluaran', 'like', '%'.$request->search.'%')
-                    ->orWhere('keterangan', 'like', '%'.$request->search.'%')
-                    ->orWhere('karyawan_nama', 'like', '%'.$request->search.'%');
-            });
-        }
-
-        if ($request->filled('tipe_alokasi')) {
-            $query->where('tipe_alokasi', $request->tipe_alokasi);
-        }
-
-        if ($request->filled('kategori')) {
-            $query->where('kategori', $request->kategori);
-        }
-
-        if ($request->filled('dari_tanggal')) {
-            $query->whereDate('tanggal', '>=', $request->dari_tanggal);
-        }
-
-        if ($request->filled('sampai_tanggal')) {
-            $query->whereDate('tanggal', '<=', $request->sampai_tanggal);
-        }
-
-        if ($request->filled('bulan')) {
-            $query->whereMonth('tanggal', $request->bulan);
-        }
-
-        if ($request->filled('tahun')) {
-            $query->whereYear('tanggal', $request->tahun);
-        }
-
-        if ($request->filled('status_kasbon')) {
-            $query->where('status_kasbon', $request->status_kasbon);
-        }
-
-        $sort = $request->input('sort', 'latest');
-        match ($sort) {
-            'oldest' => $query->oldest('tanggal')->oldest('id'),
-            'jumlah_desc' => $query->orderByDesc('jumlah')->latest('tanggal'),
-            'jumlah_asc' => $query->orderBy('jumlah')->latest('tanggal'),
-            default => $query->latest('tanggal')->latest('id'),
-        };
+        $query = $this->buildFilteredQuery($request);
 
         $totalFiltered = (float) (clone $query)->sum('jumlah');
         $pengeluarans = $query->paginate(10)->withQueryString();
@@ -140,6 +100,105 @@ class PengeluaranController extends Controller
             'kategoris',
             'tipeAlokasis'
         ));
+    }
+
+    public function exportPdf(Request $request)
+    {
+        $query = $this->buildFilteredQuery($request);
+        $totalFiltered = (float) (clone $query)->sum('jumlah');
+        $pengeluarans = $query->get();
+
+        $pdf = Pdf::loadView('pengeluaran.pdf', compact('pengeluarans', 'totalFiltered'))
+            ->setPaper('A4', 'landscape');
+
+        return $pdf->download('Kas-Keluar-'.now()->format('Ymd').'.pdf');
+    }
+
+    public function exportExcel(Request $request)
+    {
+        $query = $this->buildFilteredQuery($request);
+        $totalFiltered = (float) (clone $query)->sum('jumlah');
+        $pengeluarans = $query->get();
+
+        $rows = [];
+        foreach ($pengeluarans as $pgl) {
+            $rows[] = [
+                $pgl->kode_pengeluaran,
+                $pgl->tanggal->format('d/m/Y'),
+                $pgl->tipe_alokasi_label,
+                $pgl->kategori_label,
+                $pgl->keterangan ?? '-',
+                (float) $pgl->jumlah,
+            ];
+        }
+
+        $rows[] = [
+            'TOTAL',
+            '',
+            '',
+            '',
+            count($pengeluarans).' transaksi',
+            $totalFiltered,
+        ];
+
+        $headings = ['Kode Pengeluaran', 'Tanggal', 'Alokasi Keuangan', 'Kategori Biaya', 'Keterangan', 'Nominal Keluar (Rp)'];
+        $widths = ['A' => 20, 'B' => 14, 'C' => 22, 'D' => 28, 'E' => 42, 'F' => 22];
+
+        return Excel::download(
+            new KasTransaksiExport($rows, $headings, $widths, 'Kas Keluar', 'F', 'F'),
+            'Kas-Keluar-'.now()->format('Ymd').'.xlsx'
+        );
+    }
+
+    private function buildFilteredQuery(Request $request): Builder
+    {
+        $query = Pengeluaran::with('user');
+
+        if ($request->filled('search')) {
+            $query->where(function ($q) use ($request) {
+                $q->where('kode_pengeluaran', 'like', '%'.$request->search.'%')
+                    ->orWhere('keterangan', 'like', '%'.$request->search.'%')
+                    ->orWhere('karyawan_nama', 'like', '%'.$request->search.'%');
+            });
+        }
+
+        if ($request->filled('tipe_alokasi')) {
+            $query->where('tipe_alokasi', $request->tipe_alokasi);
+        }
+
+        if ($request->filled('kategori')) {
+            $query->where('kategori', $request->kategori);
+        }
+
+        if ($request->filled('dari_tanggal')) {
+            $query->whereDate('tanggal', '>=', $request->dari_tanggal);
+        }
+
+        if ($request->filled('sampai_tanggal')) {
+            $query->whereDate('tanggal', '<=', $request->sampai_tanggal);
+        }
+
+        if ($request->filled('bulan')) {
+            $query->whereMonth('tanggal', $request->bulan);
+        }
+
+        if ($request->filled('tahun')) {
+            $query->whereYear('tanggal', $request->tahun);
+        }
+
+        if ($request->filled('status_kasbon')) {
+            $query->where('status_kasbon', $request->status_kasbon);
+        }
+
+        $sort = $request->input('sort', 'latest');
+        match ($sort) {
+            'oldest' => $query->oldest('tanggal')->oldest('id'),
+            'jumlah_desc' => $query->orderByDesc('jumlah')->latest('tanggal'),
+            'jumlah_asc' => $query->orderBy('jumlah')->latest('tanggal'),
+            default => $query->latest('tanggal')->latest('id'),
+        };
+
+        return $query;
     }
 
     public function create()

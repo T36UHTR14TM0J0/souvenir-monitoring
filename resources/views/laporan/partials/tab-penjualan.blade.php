@@ -101,7 +101,7 @@
                     </tr>
                 </thead>
                 <tbody>
-                    @forelse($rows as $trx)
+                    @forelse(($paginatedRows ?? $rows) as $trx)
                         @php
                             $isCancelled = in_array($trx->status_pesanan, ['batal', 'retur'], true);
                             $danaBersih = (float) $trx->grand_total - (float) $trx->biaya_admin_marketplace;
@@ -171,4 +171,8 @@
             </table>
         </div>
     </div>
+
+    @if(isset($paginatedRows) && $paginatedRows->total() > 0)
+        <x-pagination :paginator="$paginatedRows" label="pesanan" />
+    @endif
 </div>

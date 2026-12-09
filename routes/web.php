@@ -171,6 +171,10 @@ Route::middleware(['auth', 'user.active'])->group(function () {
     Route::middleware('permission:pengeluaran-list')->group(function () {
         Route::get('/pengeluaran', [PengeluaranController::class, 'index'])
             ->name('pengeluaran.index');
+        Route::get('/pengeluaran/export-pdf', [PengeluaranController::class, 'exportPdf'])
+            ->name('pengeluaran.export-pdf');
+        Route::get('/pengeluaran/export-excel', [PengeluaranController::class, 'exportExcel'])
+            ->name('pengeluaran.export-excel');
     });
 
     Route::middleware('permission:pengeluaran-create')->group(function () {
@@ -204,6 +208,8 @@ Route::middleware(['auth', 'user.active'])->group(function () {
     // ============================================
     Route::middleware('permission:kas-masuk-list|pengeluaran-list')->group(function () {
         Route::get('/kas-masuk', [KasMasukController::class, 'index'])->name('kas-masuk.index');
+        Route::get('/kas-masuk/export-pdf', [KasMasukController::class, 'exportPdf'])->name('kas-masuk.export-pdf');
+        Route::get('/kas-masuk/export-excel', [KasMasukController::class, 'exportExcel'])->name('kas-masuk.export-excel');
     });
     Route::middleware('permission:kas-masuk-create|pengeluaran-create')->group(function () {
         Route::get('/kas-masuk/create', [KasMasukController::class, 'create'])->name('kas-masuk.create');

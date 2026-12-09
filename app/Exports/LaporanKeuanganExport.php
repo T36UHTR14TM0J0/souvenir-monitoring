@@ -32,6 +32,16 @@ class LaporanKeuanganExport implements FromArray, WithColumnWidths, WithEvents, 
     public function headings(): array
     {
         return match ($this->tab) {
+            'keuangan' => [
+                'Periode',
+                'Penjualan Bersih (Pesanan)',
+                'Kas Masuk (Modal & Lain)',
+                'Total Pemasukan',
+                'Kas Keluar (Bahan & Jasa)',
+                'Kas Keluar (Operasional)',
+                'Total Kas Keluar',
+                'Sisa Kas / Selisih',
+            ],
             'laba-rugi' => [
                 'Periode',
                 'Omzet Kotor',
@@ -67,7 +77,7 @@ class LaporanKeuanganExport implements FromArray, WithColumnWidths, WithEvents, 
     public function columnWidths(): array
     {
         return match ($this->tab) {
-            'laba-rugi' => ['A' => 18, 'B' => 18, 'C' => 18, 'D' => 20, 'E' => 20, 'F' => 18, 'G' => 22, 'H' => 20],
+            'keuangan', 'laba-rugi' => ['A' => 18, 'B' => 22, 'C' => 22, 'D' => 20, 'E' => 22, 'F' => 22, 'G' => 20, 'H' => 20],
             'penjualan' => ['A' => 18, 'B' => 14, 'C' => 14, 'D' => 22, 'E' => 16, 'F' => 10, 'G' => 18, 'H' => 18, 'I' => 20],
             'pengeluaran' => ['A' => 20, 'B' => 15, 'C' => 25, 'D' => 40, 'E' => 20],
             'kasbon' => ['A' => 20, 'B' => 15, 'C' => 22, 'D' => 35, 'E' => 20, 'F' => 18],
@@ -79,7 +89,7 @@ class LaporanKeuanganExport implements FromArray, WithColumnWidths, WithEvents, 
     {
         return match ($this->tab) {
             'penjualan' => 'I',
-            'laba-rugi' => 'H',
+            'keuangan', 'laba-rugi' => 'H',
             'kasbon' => 'F',
             'pengeluaran' => 'E',
             default => 'F',
@@ -177,7 +187,7 @@ class LaporanKeuanganExport implements FromArray, WithColumnWidths, WithEvents, 
                 ]);
 
                 $currencyColumns = match ($this->tab) {
-                    'laba-rugi' => ['B', 'C', 'D', 'E', 'F', 'G', 'H'],
+                    'keuangan', 'laba-rugi' => ['B', 'C', 'D', 'E', 'F', 'G', 'H'],
                     'penjualan' => ['G', 'H', 'I'],
                     'pembelian' => ['G', 'H'],
                     'pengeluaran', 'pribadi', 'kasbon' => ['E'],

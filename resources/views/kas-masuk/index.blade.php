@@ -480,6 +480,15 @@
                         </a>
                     @endif
 
+                    <a href="{{ route('kas-masuk.export-pdf', request()->query()) }}" class="btn btn-secondary-custom" title="Export PDF">
+                        <i class="fas fa-file-pdf text-danger"></i>
+                        <span class="d-none d-md-inline">PDF</span>
+                    </a>
+                    <a href="{{ route('kas-masuk.export-excel', request()->query()) }}" class="btn btn-secondary-custom" title="Export Excel">
+                        <i class="fas fa-file-excel text-success"></i>
+                        <span class="d-none d-md-inline">Excel</span>
+                    </a>
+
                     @canany(['kas-masuk-create', 'pengeluaran-create'])
                         <a href="{{ route('kas-masuk.create') }}" class="btn btn-primary-custom shadow-sm">
                             <i class="fas fa-plus"></i>
