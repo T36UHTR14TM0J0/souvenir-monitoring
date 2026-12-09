@@ -59,10 +59,12 @@ class KeuanganKpiCardsTest extends TestCase
         $response->assertViewHas('totalModalDisetorBulanIni', 5000000.0);
         $response->assertViewHas('totalPendapatanLainBulanIni', 1500000.0);
         $response->assertViewHas('totalAkumulasi', 6500000.0);
-        $response->assertSee('Oktober 2026');
         $response->assertSee('5.000.000');
         $response->assertSee('1.500.000');
         $response->assertSee('6.500.000');
+        $response->assertSee('Total Kas Masuk (2 transaksi)');
+        $response->assertSee('pagination-wrapper');
+        $response->assertDontSee('Total Saldo Sekarang');
     }
 
     public function test_kas_masuk_kpi_cards_adapt_to_custom_filtered_date_range(): void
@@ -95,7 +97,9 @@ class KeuanganKpiCardsTest extends TestCase
         $response->assertOk();
         $response->assertViewHas('totalBulanIni', 10000000.0);
         $response->assertViewHas('totalModalDisetorBulanIni', 10000000.0);
+        $response->assertViewHas('totalFiltered', 10000000.0);
         $response->assertSee('10.000.000');
+        $response->assertSee('Total Kas Masuk (1 transaksi)');
     }
 
     public function test_pengeluaran_kpi_cards_anchor_to_latest_data_and_display_all_categories(): void
@@ -154,10 +158,11 @@ class KeuanganKpiCardsTest extends TestCase
         $response->assertViewHas('totalBulanIni', 10000000.0);
 
         $response->assertSeeText('Kas Keluar');
-        $response->assertSee('Modal Bahan (Oktober 2026)');
+        $response->assertSee('Total Kas Keluar (4 transaksi)');
+        $response->assertSee('pagination-wrapper');
         $response->assertSee('4.500.000');
         $response->assertSee('2.000.000');
-        $response->assertSee('3.500.000'); // Kasbon + Prive = 500rb + 3jt
         $response->assertSee('10.000.000');
+        $response->assertDontSee('Modal Bahan (Oktober 2026)');
     }
 }

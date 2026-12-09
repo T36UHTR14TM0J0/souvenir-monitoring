@@ -54,6 +54,7 @@ class KasMasukController extends Controller
             default => $query->latest('tanggal')->latest('id'),
         };
 
+        $totalFiltered = (float) (clone $query)->sum('jumlah');
         $kasMasuks = $query->paginate(10)->withQueryString();
 
         $hasDateFilter = $request->filled('dari_tanggal') || $request->filled('sampai_tanggal') || $request->filled('bulan') || $request->filled('tahun');
@@ -145,6 +146,7 @@ class KasMasukController extends Controller
 
         return view('kas-masuk.index', compact(
             'kasMasuks',
+            'totalFiltered',
             'periodeLabel',
             'totalBulanIni',
             'totalModalDisetorBulanIni',

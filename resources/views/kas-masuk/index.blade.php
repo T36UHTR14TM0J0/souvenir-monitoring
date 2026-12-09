@@ -419,97 +419,6 @@
         subtitle="Pencatatan pencairan saldo marketplace, setoran modal harian (Debit), dan pemasukan kas toko lainnya."
     />
 
-    {{-- KPI STATS SUMMARY (4 CARDS: KAS MASUK, KAS KELUAR, SISA UANG PERIODE, TOTAL SALDO SEKARANG) --}}
-    <div class="row g-3 mb-3">
-        {{-- 1. Kas Masuk Periode Aktif --}}
-        <div class="col-12 col-sm-6 col-xl-3">
-            <div class="kpi-card-modern kpi-accent-info">
-                <div class="kpi-header">
-                    <div class="kpi-label" style="color: #0284c7;">Kas Masuk ({{ $periodeLabel }})</div>
-                    <div class="kpi-icon-wrap" style="background: #e0f2fe; color: #0284c7;">
-                        <i class="fas fa-wallet"></i>
-                    </div>
-                </div>
-                <div class="kpi-body">
-                    <div class="kpi-value text-primary">
-                        Rp {{ number_format($totalBulanIni ?? 0, 0, ',', '.') }}
-                    </div>
-                </div>
-                <div class="kpi-footer-row">
-                    <span>Modal: <strong>Rp {{ number_format($totalModalDisetorBulanIni ?? 0, 0, ',', '.') }}</strong></span>
-                    <span class="kpi-pill kpi-pill-info">{{ number_format($totalTransaksiBulanIni ?? 0) }} trx</span>
-                </div>
-            </div>
-        </div>
-
-        {{-- 2. Kas Keluar Periode Aktif --}}
-        <div class="col-12 col-sm-6 col-xl-3">
-            <div class="kpi-card-modern kpi-accent-danger">
-                <div class="kpi-header">
-                    <div class="kpi-label" style="color: #ef4444;">Kas Keluar ({{ $periodeLabel }})</div>
-                    <div class="kpi-icon-wrap" style="background: #fee2e2; color: #ef4444;">
-                        <i class="fas fa-arrow-up-right-from-square"></i>
-                    </div>
-                </div>
-                <div class="kpi-body">
-                    <div class="kpi-value text-danger">
-                        Rp {{ number_format($totalKasKeluarBulanIni ?? 0, 0, ',', '.') }}
-                    </div>
-                </div>
-                <div class="kpi-footer-row">
-                    <span>Belanja bahan &amp; operasional</span>
-                    <span class="kpi-pill kpi-pill-danger">Biaya Toko</span>
-                </div>
-            </div>
-        </div>
-
-        {{-- 3. Sisa Uang Periode Aktif --}}
-        <div class="col-12 col-sm-6 col-xl-3">
-            <div class="kpi-card-modern {{ ($sisaUangBulanIni ?? 0) >= 0 ? 'kpi-accent-success' : 'kpi-accent-danger' }}">
-                <div class="kpi-header">
-                    <div class="kpi-label" style="color: {{ ($sisaUangBulanIni ?? 0) >= 0 ? '#059669' : '#e11d48' }};">Sisa Uang ({{ $periodeLabel }})</div>
-                    <div class="kpi-icon-wrap" style="background: {{ ($sisaUangBulanIni ?? 0) >= 0 ? '#ecfdf5' : '#fff1f2' }}; color: {{ ($sisaUangBulanIni ?? 0) >= 0 ? '#059669' : '#e11d48' }};">
-                        <i class="fas fa-scale-balanced"></i>
-                    </div>
-                </div>
-                <div class="kpi-body">
-                    <div class="kpi-value {{ ($sisaUangBulanIni ?? 0) >= 0 ? 'text-success' : 'text-danger' }}">
-                        Rp {{ number_format($sisaUangBulanIni ?? 0, 0, ',', '.') }}
-                    </div>
-                </div>
-                <div class="kpi-footer-row">
-                    <span>Arus Kas Periode</span>
-                    @if(($sisaUangBulanIni ?? 0) >= 0)
-                        <span class="kpi-pill kpi-pill-success"><i class="fas fa-arrow-trend-up"></i> Surplus</span>
-                    @else
-                        <span class="kpi-pill kpi-pill-danger"><i class="fas fa-arrow-trend-down"></i> Defisit Kas Periode</span>
-                    @endif
-                </div>
-            </div>
-        </div>
-
-        {{-- 4. Total Saldo Sekarang (Kas Riil Toko All-Time di luar Pengeluaran) --}}
-        <div class="col-12 col-sm-6 col-xl-3">
-            <div class="kpi-card-modern {{ ($sisaUangAkumulasi ?? 0) >= 0 ? 'kpi-accent-indigo' : 'kpi-accent-danger' }}">
-                <div class="kpi-header">
-                    <div class="kpi-label" style="color: #4f46e5;">Total Saldo Sekarang</div>
-                    <div class="kpi-icon-wrap" style="background: #eef2ff; color: #4f46e5;">
-                        <i class="fas fa-vault"></i>
-                    </div>
-                </div>
-                <div class="kpi-body">
-                    <div class="kpi-value {{ ($sisaUangAkumulasi ?? 0) >= 0 ? 'text-dark' : 'text-danger' }}">
-                        Rp {{ number_format($sisaUangAkumulasi ?? 0, 0, ',', '.') }}
-                    </div>
-                </div>
-                <div class="kpi-footer-row">
-                    <span>Sisa kas riil toko</span>
-                    <span class="kpi-pill kpi-pill-purple">All-Time</span>
-                </div>
-            </div>
-        </div>
-    </div>
-
     {{-- FILTER & SEARCH TOOLBAR (STRUKTUR PERSIS KATALOG SOUVENIR) --}}
     @php
         $activeFilterCount = 0;
@@ -765,12 +674,25 @@
                         </tr>
                         @endforelse
                     </tbody>
+                    @if($kasMasuks->total() > 0)
+                        <tfoot>
+                            <tr class="table-light fw-bold">
+                                <td colspan="5" class="ps-4 py-2.5 text-uppercase">
+                                    Total Kas Masuk ({{ number_format($kasMasuks->total(), 0, ',', '.') }} transaksi)
+                                </td>
+                                <td class="text-end py-2.5 font-monospace text-success">
+                                    Rp {{ number_format($totalFiltered ?? 0, 0, ',', '.') }}
+                                </td>
+                                <td class="pe-4"></td>
+                            </tr>
+                        </tfoot>
+                    @endif
                 </table>
             </div>
         </div>
 
         {{-- PAGINATION --}}
-        @if($kasMasuks->hasPages())
+        @if($kasMasuks->total() > 0)
             <x-pagination :paginator="$kasMasuks" label="kas masuk" />
         @endif
     </div>

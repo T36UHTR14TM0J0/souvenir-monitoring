@@ -384,81 +384,6 @@
         subtitle="Kelola pembelian bahan baku souvenir, operasional workshop, biaya iklan marketplace (Ads), dan kasbon/prive."
     />
 
-    {{-- KPI STATS SUMMARY (4 CARDS SESUAI BUKU KEUANGAN) --}}
-    <div class="row g-3 mb-3">
-        {{-- 1. Modal Bahan Baku & Produksi --}}
-        <div class="col-12 col-sm-6 col-xl-3">
-            <div class="kpi-card-modern kpi-accent-indigo">
-                <div class="d-flex align-items-center gap-3">
-                    <div class="kpi-icon-wrap" style="background: #eef2ff; color: #4f46e5;">
-                        <i class="fas fa-boxes-stacked"></i>
-                    </div>
-                    <div>
-                        <div class="kpi-label">Modal Bahan ({{ $periodeLabel }})</div>
-                        <div class="kpi-value text-dark">
-                            Rp {{ number_format($totalModalBahanBulanIni ?? 0, 0, ',', '.') }}
-                        </div>
-                        <div class="kpi-subtext">Akrilik, kain, silikon, cetak luar</div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        {{-- 2. Operasional & Ads Toko --}}
-        <div class="col-12 col-sm-6 col-xl-3">
-            <div class="kpi-card-modern kpi-accent-success">
-                <div class="d-flex align-items-center gap-3">
-                    <div class="kpi-icon-wrap" style="background: #ecfdf5; color: #10b981;">
-                        <i class="fas fa-briefcase"></i>
-                    </div>
-                    <div>
-                        <div class="kpi-label" style="color: #047857;">Operasional &amp; Ads ({{ $periodeLabel }})</div>
-                        <div class="kpi-value" style="color: #047857;">
-                            Rp {{ number_format($totalOperasionalBulanIni ?? 0, 0, ',', '.') }}
-                        </div>
-                        <div class="kpi-subtext">Gaji, ads, packing, makan, bensin</div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        {{-- 3. Kasbon & Prive --}}
-        <div class="col-12 col-sm-6 col-xl-3">
-            <div class="kpi-card-modern kpi-accent-warning">
-                <div class="d-flex align-items-center gap-3">
-                    <div class="kpi-icon-wrap" style="background: #fffbeb; color: #d97706;">
-                        <i class="fas fa-hand-holding-dollar"></i>
-                    </div>
-                    <div>
-                        <div class="kpi-label" style="color: #d97706;">Kasbon &amp; Prive ({{ $periodeLabel }})</div>
-                        <div class="kpi-value" style="color: #d97706;">
-                            Rp {{ number_format(($totalKasbonBulanIni ?? 0) + ($totalPribadiBulanIni ?? 0), 0, ',', '.') }}
-                        </div>
-                        <div class="kpi-subtext">Kasbon: Rp {{ number_format($totalKasbonBulanIni ?? 0, 0, ',', '.') }} | Prive: Rp {{ number_format($totalPribadiBulanIni ?? 0, 0, ',', '.') }}</div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        {{-- 4. Total Semua Pengeluaran --}}
-        <div class="col-12 col-sm-6 col-xl-3">
-            <div class="kpi-card-modern kpi-accent-info">
-                <div class="d-flex align-items-center gap-3">
-                    <div class="kpi-icon-wrap" style="background: #e0f2fe; color: #0284c7;">
-                        <i class="fas fa-wallet"></i>
-                    </div>
-                    <div>
-                        <div class="kpi-label">Total Pengeluaran ({{ $periodeLabel }})</div>
-                        <div class="kpi-value text-primary">
-                            Rp {{ number_format($totalBulanIni ?? 0, 0, ',', '.') }}
-                        </div>
-                        <div class="kpi-subtext">{{ number_format($totalTransaksi ?? $pengeluarans->total()) }} transaksi | Akumulasi: Rp {{ number_format($totalAkumulasiPengeluaran ?? 0, 0, ',', '.') }}</div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
     {{-- FILTER & SEARCH TOOLBAR (STRUKTUR PERSIS KATALOG SOUVENIR) --}}
     @php
         $activeFilterCount = 0;
@@ -749,12 +674,25 @@
                         </tr>
                         @endforelse
                     </tbody>
+                    @if($pengeluarans->total() > 0)
+                        <tfoot>
+                            <tr class="table-light fw-bold">
+                                <td colspan="5" class="ps-4 py-2.5 text-uppercase">
+                                    Total Kas Keluar ({{ number_format($pengeluarans->total(), 0, ',', '.') }} transaksi)
+                                </td>
+                                <td class="text-end py-2.5 font-monospace text-danger">
+                                    Rp {{ number_format($totalFiltered ?? 0, 0, ',', '.') }}
+                                </td>
+                                <td class="pe-4"></td>
+                            </tr>
+                        </tfoot>
+                    @endif
                 </table>
             </div>
         </div>
 
         {{-- PAGINATION --}}
-        @if($pengeluarans->hasPages())
+        @if($pengeluarans->total() > 0)
             <x-pagination :paginator="$pengeluarans" label="pengeluaran" />
         @endif
     </div>

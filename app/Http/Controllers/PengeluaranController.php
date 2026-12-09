@@ -57,6 +57,7 @@ class PengeluaranController extends Controller
             default => $query->latest('tanggal')->latest('id'),
         };
 
+        $totalFiltered = (float) (clone $query)->sum('jumlah');
         $pengeluarans = $query->paginate(10)->withQueryString();
 
         $hasDateFilter = $request->filled('dari_tanggal') || $request->filled('sampai_tanggal') || $request->filled('bulan') || $request->filled('tahun');
@@ -125,6 +126,7 @@ class PengeluaranController extends Controller
 
         return view('pengeluaran.index', compact(
             'pengeluarans',
+            'totalFiltered',
             'periodeLabel',
             'totalBulanIni',
             'totalBisnisBulanIni',
