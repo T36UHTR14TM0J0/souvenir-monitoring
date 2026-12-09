@@ -153,6 +153,18 @@ class DashboardController extends Controller
             ->where('tipe', 'modal_pemilik')
             ->sum('jumlah');
 
+        $totalKasMasukBulanIni = (float) KasMasuk::whereMonth('tanggal', $bulanIni)
+            ->whereYear('tanggal', $tahunIni)
+            ->sum('jumlah');
+
+        $totalPemasukanBulanIni = $pendapatanEfektif + $totalKasMasukBulanIni;
+
+        $totalKasKeluarBulanIni = (float) Pengeluaran::whereMonth('tanggal', $bulanIni)
+            ->whereYear('tanggal', $tahunIni)
+            ->sum('jumlah');
+
+        $sisaKasBulanIni = $totalPemasukanBulanIni - $totalKasKeluarBulanIni;
+
         // Pengeluaran dipisahkan sesuai akuntansi: Bisnis (Operasional & Ads), Pribadi (Prive), Kasbon Tim
         $pengeluaranBisnisQuery = Pengeluaran::whereMonth('tanggal', $bulanIni)
             ->whereYear('tanggal', $tahunIni)
@@ -777,6 +789,7 @@ class DashboardController extends Controller
             'totalPembelian', 'totalOngkirPembelian', 'jumlahPembelian',
             'totalPengeluaran', 'totalBiayaIklan',
             'totalPendapatanLain', 'totalModalDisetor',
+            'totalKasMasukBulanIni', 'totalPemasukanBulanIni', 'totalKasKeluarBulanIni', 'sisaKasBulanIni',
             'totalPriveBulanIni', 'totalKasbonBulanIni', 'totalKasbonAktif',
             'omzetShopee', 'omzetLazada', 'omzetTiktok', 'channelStats',
             'labaKotor', 'labaBersih', 'marginBersih',

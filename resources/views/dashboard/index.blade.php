@@ -574,11 +574,11 @@
         }
     }
 
-    /* Marketplace Card Metrics Grid */
+    /* Marketplace Card Metrics List (Anti Terpotong / Ellipsis) */
     .mp-metrics-grid {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 10px;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
         background: #f8fafc;
         border: 1px solid #e2e8f0;
         border-radius: 0.5rem;
@@ -586,22 +586,26 @@
         margin-top: 12px;
     }
     .mp-metric-box {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
         min-width: 0;
     }
     .mp-metric-label {
-        font-size: 0.66rem;
+        font-size: 0.7rem;
         font-weight: 600;
         text-transform: uppercase;
         color: #64748b;
-        margin-bottom: 2px;
+        margin-bottom: 0;
+        white-space: nowrap;
     }
     .mp-metric-val {
-        font-size: 0.8rem;
+        font-size: 0.82rem;
         font-weight: 800;
         font-variant-numeric: tabular-nums;
         white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
+        text-align: right;
     }
 
     /* =========================================================================
@@ -774,64 +778,63 @@
         </div>
     </div>
 
-    {{-- 3. EMPAT KPI UTAMA (DESAIN EKSEKUTIF, RAPIH, MENGIKUTI PERIODE FILTER DI ATAS) --}}
+    {{-- 3. EMPAT KPI UTAMA (SELARAS DENGAN LAPORAN KEUANGAN: PEMASUKAN, KAS KELUAR, SISA KAS, FORECAST) --}}
     <div class="row g-3 mb-3">
-        {{-- KPI 1: Penghasilan Bersih Penjualan MP --}}
+        {{-- KPI 1: Total Pemasukan (Penjualan Bersih + Kas Masuk Modal/Lain) --}}
         <div class="col-12 col-sm-6 col-xl-3">
             <div class="kpi-card-modern kpi-accent-success">
                 <div class="kpi-top-row">
                     <div class="min-w-0">
-                        <div class="kpi-label" style="color: #059669;">Penghasilan Bersih MP</div>
-                        <div class="kpi-value text-success">Rp {{ number_format($pendapatanEfektif, 0, ',', '.') }}</div>
+                        <div class="kpi-label" style="color: #059669;">Total Pemasukan ({{ $namaBulanIni }})</div>
+                        <div class="kpi-value text-success">Rp {{ number_format($totalPemasukanBulanIni, 0, ',', '.') }}</div>
                     </div>
                     <div class="kpi-icon-wrap" style="background: #ecfdf5; color: #059669;">
                         <i class="fas fa-sack-dollar"></i>
                     </div>
                 </div>
                 <div class="kpi-footer-row">
-                    <span>Omzet: <strong>Rp {{ number_format($totalPenjualan, 0, ',', '.') }}</strong></span>
-                    <span class="kpi-pill kpi-pill-success">{{ $jumlahTransaksi }} Pesanan</span>
+                    <span>Pesanan: <strong>Rp {{ number_format($pendapatanEfektif, 0, ',', '.') }}</strong></span>
+                    <span class="kpi-pill kpi-pill-success">Kas Masuk: Rp {{ number_format($totalKasMasukBulanIni, 0, ',', '.') }}</span>
                 </div>
             </div>
         </div>
 
-        {{-- KPI 2: Total Belanja Bahan (HPP) & Biaya Bisnis --}}
+        {{-- KPI 2: Total Kas Keluar (Bahan & Biaya Operasional + Kasbon) --}}
         <div class="col-12 col-sm-6 col-xl-3">
-            <div class="kpi-card-modern kpi-accent-info">
+            <div class="kpi-card-modern kpi-accent-danger">
                 <div class="kpi-top-row">
                     <div class="min-w-0">
-                        <div class="kpi-label" style="color: #0284c7;">Belanja Bahan &amp; Biaya</div>
-                        <div class="kpi-value text-primary">Rp {{ number_format($totalPembelian + $totalPengeluaran, 0, ',', '.') }}</div>
+                        <div class="kpi-label" style="color: #dc2626;">Total Kas Keluar ({{ $namaBulanIni }})</div>
+                        <div class="kpi-value text-danger">Rp {{ number_format($totalKasKeluarBulanIni, 0, ',', '.') }}</div>
                     </div>
-                    <div class="kpi-icon-wrap" style="background: #e0f2fe; color: #0284c7;">
-                        <i class="fas fa-truck-ramp-box"></i>
+                    <div class="kpi-icon-wrap" style="background: #fef2f2; color: #dc2626;">
+                        <i class="fas fa-wallet"></i>
                     </div>
                 </div>
                 <div class="kpi-footer-row">
-                    <span>HPP: <strong>Rp {{ number_format($totalPembelian, 0, ',', '.') }}</strong></span>
-                    <span class="kpi-pill kpi-pill-info">Ads/Ops: Rp {{ number_format($totalPengeluaran / 1000, 0, ',', '.') }}rb</span>
+                    <span>Bahan/Jasa: <strong>Rp {{ number_format($totalPembelian, 0, ',', '.') }}</strong></span>
+                    <span class="kpi-pill kpi-pill-danger">Ops/Kasbon: Rp {{ number_format(max(0, $totalKasKeluarBulanIni - $totalPembelian), 0, ',', '.') }}</span>
                 </div>
             </div>
         </div>
 
-        {{-- KPI 3: Laba Bersih Bisnis --}}
+        {{-- KPI 3: Sisa Kas / Selisih (Total Pemasukan - Total Kas Keluar) --}}
         <div class="col-12 col-sm-6 col-xl-3">
-            <div class="kpi-card-modern {{ $labaBersih >= 0 ? 'kpi-accent-indigo' : 'kpi-accent-danger' }}">
+            <div class="kpi-card-modern {{ $sisaKasBulanIni >= 0 ? 'kpi-accent-indigo' : 'kpi-accent-danger' }}">
                 <div class="kpi-top-row">
                     <div class="min-w-0">
-                        <div class="kpi-label">Laba Bersih ({{ $namaBulanIni }})</div>
-                        <div class="kpi-value {{ $labaBersih >= 0 ? 'text-success' : 'text-danger' }}">
-                            Rp {{ number_format($labaBersih, 0, ',', '.') }}
+                        <div class="kpi-label">Sisa Kas / Selisih ({{ $namaBulanIni }})</div>
+                        <div class="kpi-value {{ $sisaKasBulanIni >= 0 ? 'text-success' : 'text-danger' }}">
+                            {{ $sisaKasBulanIni >= 0 ? '' : '-' }}Rp {{ number_format(abs($sisaKasBulanIni), 0, ',', '.') }}
                         </div>
                     </div>
-                    <div class="kpi-icon-wrap" style="background: {{ $labaBersih >= 0 ? '#eef2ff' : '#fef2f2' }}; color: {{ $labaBersih >= 0 ? '#4f46e5' : '#dc2626' }};">
-                        <i class="fas fa-{{ $labaBersih >= 0 ? 'chart-line' : 'arrow-trend-down' }}"></i>
+                    <div class="kpi-icon-wrap" style="background: {{ $sisaKasBulanIni >= 0 ? '#eef2ff' : '#fef2f2' }}; color: {{ $sisaKasBulanIni >= 0 ? '#4f46e5' : '#dc2626' }};">
+                        <i class="fas fa-scale-balanced"></i>
                     </div>
                 </div>
                 <div class="kpi-footer-row">
-                    <span>Margin Bersih: <strong>{{ $marginBersih }}%</strong></span>
+                    <span>{{ $jumlahTransaksi }} Pesanan &bull; Omzet Rp {{ number_format($totalPenjualan, 0, ',', '.') }}</span>
                     <span class="kpi-pill {{ $persenLaba >= 0 ? 'kpi-pill-success' : 'kpi-pill-danger' }}">
-                        <i class="fas fa-caret-{{ $persenLaba >= 0 ? 'up' : 'down' }}"></i>
                         {{ $persenLaba >= 0 ? '+' : '' }}{{ number_format($persenLaba, 1) }}% MoM
                     </span>
                 </div>
@@ -862,19 +865,11 @@
     <div class="card card-modern bg-white mb-2.5">
         <div class="card-body" style="padding: 10px 14px;">
             <div class="dash-toolbar-row">
-                {{-- Kiri: 5 Tab Button Navigasi Utama --}}
+                {{-- Kiri: 3 Tab Utama Dashboard (Fokus Monitoring & Forecasting) --}}
                 <div class="dash-tabs-group" role="tablist">
                     <button type="button" class="dash-tab-btn {{ $activeTab === 'pane-forecast' ? 'active' : '' }}" data-dash-target="pane-forecast">
                         <i class="fas fa-wand-magic-sparkles"></i>
-                        <span>Tren &amp; Forecasting</span>
-                    </button>
-                    <button type="button" class="dash-tab-btn {{ $activeTab === 'pane-marketplace' ? 'active' : '' }}" data-dash-target="pane-marketplace">
-                        <i class="fas fa-store"></i>
-                        <span>3 Marketplace &amp; Produk</span>
-                    </button>
-                    <button type="button" class="dash-tab-btn {{ $activeTab === 'pane-operasional' ? 'active' : '' }}" data-dash-target="pane-operasional">
-                        <i class="fas fa-cash-register"></i>
-                        <span>Biaya, Kas &amp; Stok</span>
+                        <span>Forecasting Keuangan</span>
                     </button>
                     <button type="button" class="dash-tab-btn {{ $activeTab === 'pane-peramalan-stok' ? 'active' : '' }}" data-dash-target="pane-peramalan-stok">
                         <i class="fas fa-boxes-stacked"></i>
@@ -883,9 +878,9 @@
                             <span class="badge bg-danger text-white rounded-pill ms-1" style="font-size: 0.6rem; padding: 0.15rem 0.35rem;">{{ $stokForecastingSummary['kritis_count'] }}</span>
                         @endif
                     </button>
-                    <button type="button" class="dash-tab-btn {{ $activeTab === 'pane-aktivitas' ? 'active' : '' }}" data-dash-target="pane-aktivitas">
-                        <i class="fas fa-clock-rotate-left"></i>
-                        <span>Transaksi Terbaru</span>
+                    <button type="button" class="dash-tab-btn {{ $activeTab === 'pane-marketplace' ? 'active' : '' }}" data-dash-target="pane-marketplace">
+                        <i class="fas fa-store"></i>
+                        <span>Marketplace &amp; Produk</span>
                     </button>
                 </div>
             </div>
@@ -1015,32 +1010,6 @@
                     <button type="button" class="btn btn-sm btn-outline-primary rounded-pill px-2.5 py-1" style="font-size: 0.72rem;" data-bs-toggle="modal" data-bs-target="#modalRumusForecastKeuangan">
                         <i class="fas fa-circle-info me-1"></i>Info Rumus
                     </button>
-                </div>
-            </div>
-
-            {{-- Executive Summary Strip di Bawah Header Grafik --}}
-            <div class="chart-summary-strip">
-                <div class="chart-summary-item">
-                    <div class="chart-summary-label">Metode Forecasting</div>
-                    <div class="chart-summary-value" style="font-size: 0.85rem; color: #26476f;">Holt’s Double Exponential</div>
-                    <div class="chart-summary-sub">Parameter &alpha;=0.45, &beta;=0.25, &phi;=0.90</div>
-                </div>
-                <div class="chart-summary-item">
-                    <div class="chart-summary-label">Target Omzet ({{ $forecastSummary['next_month_label'] }})</div>
-                    <div class="chart-summary-value text-success">Rp {{ number_format($forecastSummary['next_omzet'], 0, ',', '.') }}</div>
-                    <div class="chart-summary-sub">Bersih: Rp {{ number_format($forecastSummary['next_bersih'], 0, ',', '.') }}</div>
-                </div>
-                <div class="chart-summary-item">
-                    <div class="chart-summary-label">Proyeksi Laba ({{ $forecastSummary['next_month_label'] }})</div>
-                    <div class="chart-summary-value" style="color: #4f46e5;">Rp {{ number_format($forecastSummary['next_laba'], 0, ',', '.') }}</div>
-                    <div class="chart-summary-sub">Momentum: {{ ucfirst($forecastSummary['trend_direction']) }} ({{ $forecastSummary['growth_rate'] >= 0 ? '+' : '' }}{{ $forecastSummary['growth_rate'] }}%/bln)</div>
-                </div>
-                <div class="chart-summary-item">
-                    <div class="chart-summary-label">Rentang Kepercayaan 90% CI</div>
-                    <div class="chart-summary-value" style="font-size: 0.85rem; color: #0f172a;">
-                        Rp {{ number_format(($forecastTable[0]['omzet_min'] ?? 0) / 1000000, 1, ',', '.') }}jt &ndash; Rp {{ number_format(($forecastTable[0]['omzet_max'] ?? 0) / 1000000, 1, ',', '.') }}jt
-                    </div>
-                    <div class="chart-summary-sub">Akurasi Model Historis: <strong>{{ number_format($forecastSummary['accuracy'], 1) }}%</strong></div>
                 </div>
             </div>
 
@@ -1213,10 +1182,10 @@
             @endforeach
         </div>
 
-        <div class="row g-3">
-            {{-- Grafik Komparasi 3 Marketplace --}}
-            <div class="col-12 col-xl-5">
-                <div class="card card-modern bg-white h-100">
+        <div class="row g-3 mb-3">
+            {{-- Grafik Komparasi 3 Marketplace (Full Width Row) --}}
+            <div class="col-12">
+                <div class="card card-modern bg-white">
                     <div class="card-header-clean">
                         <div class="card-header-title-wrap">
                             <span class="header-icon-badge" style="background: #fff7ed; color: #ea580c;">
@@ -1235,17 +1204,19 @@
                     </div>
                 </div>
             </div>
+        </div>
 
-            {{-- Tabel Top 5 Produk Terlaris & Demand Forecasting --}}
-            <div class="col-12 col-xl-7">
-                <div class="card card-modern bg-white h-100">
+        <div class="row g-3">
+            {{-- Tabel Top 10 Produk Terlaris & Demand Forecasting (Full Width Row) --}}
+            <div class="col-12">
+                <div class="card card-modern bg-white">
                     <div class="card-header-clean">
                         <div class="card-header-title-wrap">
                             <span class="header-icon-badge" style="background: #fef9c3; color: #ca8a04;">
                                 <i class="fas fa-trophy"></i>
                             </span>
                             <div>
-                                <h6 class="mb-0 fw-bold text-dark" style="font-size: 0.9rem;">Top 5 Souvenir Terlaris &amp; Demand Forecasting</h6>
+                                <h6 class="mb-0 fw-bold text-dark" style="font-size: 0.9rem;">Top 10 Souvenir Terlaris &amp; Demand Forecasting</h6>
                                 <div class="text-muted" style="font-size: 0.73rem; margin-top: 2px;">Prediksi permintaan &amp; estimasi restock produk bulan depan</div>
                             </div>
                         </div>
