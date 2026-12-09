@@ -29,6 +29,11 @@ class DashboardController extends Controller
         $rawSampai = (string) $request->get('sampai_bulan', '');
         $rawDari = (string) $request->get('dari_bulan', '');
 
+        $hasExplicitAnchor = $request->filled('sampai_bulan')
+            || $request->filled('sampai_tahun')
+            || $request->filled('tahun')
+            || $request->filled('bulan');
+
         if ($request->filled('sampai_bulan') && str_contains($rawSampai, '-')) {
             $parts = explode('-', $rawSampai);
             $reqTahun = (int) ($parts[0] ?? now()->year);
@@ -50,6 +55,20 @@ class DashboardController extends Controller
         }
         $anchorDate = Carbon::createFromDate($reqTahun, $reqBulan, 1);
 
+        // Jika tidak ada filter eksplisit dan bulan kalender saat ini kosong,
+        // arahkan ke bulan transaksi terakhir agar dashboard & forecasting langsung tampil
+        if (! $hasExplicitAnchor) {
+            $hasCurrentMonthData = Transaksi::whereMonth('tanggal', $anchorDate->month)
+                ->whereYear('tanggal', $anchorDate->year)
+                ->exists();
+            if (! $hasCurrentMonthData) {
+                $latestTanggal = Transaksi::max('tanggal');
+                if ($latestTanggal) {
+                    $anchorDate = Carbon::parse($latestTanggal)->startOfMonth();
+                }
+            }
+        }
+
         $bulanIni = (int) $anchorDate->month;
         $tahunIni = (int) $anchorDate->year;
         $namaBulanIni = $anchorDate->translatedFormat('F Y');
@@ -58,6 +77,15 @@ class DashboardController extends Controller
         $sampaiTahun = $tahunIni;
 
         $defaultDariDate = $anchorDate->copy()->subMonths(11);
+        if (! $request->filled('dari_bulan') && ! $request->filled('dari_tahun')) {
+            $earliestTanggal = Transaksi::min('tanggal');
+            if ($earliestTanggal) {
+                $earliestMonth = Carbon::parse($earliestTanggal)->startOfMonth();
+                if ($earliestMonth->greaterThan($defaultDariDate) && $earliestMonth->lessThanOrEqualTo($anchorDate)) {
+                    $defaultDariDate = $earliestMonth;
+                }
+            }
+        }
 
         if ($request->filled('dari_bulan') && str_contains($rawDari, '-')) {
             $dParts = explode('-', $rawDari);
@@ -512,15 +540,53 @@ class DashboardController extends Controller
             ->groupBy('produk_id')
             ->pluck('total_qty', 'produk_id');
 
+        $salesActiveMonth = TransaksiDetail::select(
+            'produk_id',
+            DB::raw('SUM(qty) as total_qty'),
+            DB::raw('SUM(subtotal) as total_nilai')
+        )
+            ->whereHas('transaksi', function ($q) use ($bulanIni, $tahunIni) {
+                $q->whereMonth('tanggal', $bulanIni)
+                    ->whereYear('tanggal', $tahunIni)
+                    ->whereNotIn('status_pesanan', ['batal', 'retur']);
+            })
+            ->groupBy('produk_id')
+            ->get()
+            ->keyBy('produk_id');
+
+        $stokSnapshotMap = [];
+        $stokJsonPath = database_path('data/import_stok_barang_2025.json');
+        if (file_exists($stokJsonPath)) {
+            $stokJson = json_decode((string) file_get_contents($stokJsonPath), true);
+            $ymKey = sprintf('%04d-%02d', $tahunIni, $bulanIni);
+            foreach ($stokJson['monthly'][$ymKey] ?? [] as $row) {
+                if (! empty($row['kode_produk'])) {
+                    $stokSnapshotMap[$row['kode_produk']] = $row;
+                }
+            }
+        }
+
         $stokForecasting = Produk::with(['kategori', 'satuan'])
             ->souvenirJadi()
+            ->orderBy('kode_produk')
             ->get()
-            ->map(function ($p) use ($sales30Days) {
+            ->values()
+            ->map(function ($p, $index) use ($sales30Days, $salesActiveMonth, $stokSnapshotMap) {
                 $qty30 = (float) ($sales30Days[$p->id] ?? 0);
                 $lajuHarian = round($qty30 / 30, 2);
                 $prediksiKebutuhan = (int) ceil(max($qty30, $lajuHarian * 30) * 1.05);
 
-                if ($p->stok <= 0) {
+                $snapshot = $stokSnapshotMap[$p->kode_produk] ?? null;
+                $monthSales = $salesActiveMonth->get($p->id);
+                $barangKeluar = (int) ($monthSales->total_qty ?? 0);
+                $nilaiPenjualan = (float) ($monthSales->total_nilai ?? ($barangKeluar * (float) $p->harga_jual));
+                $stokAkhir = $snapshot ? (int) $snapshot['stok_akhir'] : (int) $p->stok;
+                $stokAwal = $snapshot ? (int) $snapshot['stok_awal'] : ($stokAkhir + $barangKeluar);
+                $hargaJual = (float) $p->harga_jual;
+                $hargaBeli = (float) $p->harga_beli;
+                $nilaiStokAkhir = $stokAkhir * $hargaBeli;
+
+                if ($stokAkhir <= 0) {
                     $runwayDays = 0;
                     $statusKey = 'kritis';
                     $statusLabel = 'Habis / Kritis';
@@ -531,12 +597,12 @@ class DashboardController extends Controller
                     $statusLabel = 'Stok Aman';
                     $statusBadge = 'success';
                 } else {
-                    $runwayDays = (int) floor($p->stok / $lajuHarian);
+                    $runwayDays = (int) floor($stokAkhir / $lajuHarian);
                     if ($runwayDays <= 7) {
                         $statusKey = 'kritis';
                         $statusLabel = 'Kritis (< 7 Hari)';
                         $statusBadge = 'danger';
-                    } elseif ($runwayDays <= 14 || $p->stok <= $p->stok_minimal) {
+                    } elseif ($runwayDays <= 14 || $stokAkhir <= $p->stok_minimal) {
                         $statusKey = 'restock';
                         $statusLabel = 'Perlu Restock';
                         $statusBadge = 'warning';
@@ -552,15 +618,23 @@ class DashboardController extends Controller
                 }
 
                 $targetStock = max((int) $p->stok_minimal, $prediksiKebutuhan);
-                $rekomendasiRestock = max(0, $targetStock - (int) $p->stok);
+                $rekomendasiRestock = max(0, $targetStock - $stokAkhir);
 
                 return (object) [
+                    'no' => $index + 1,
                     'id' => $p->id,
                     'kode_produk' => $p->kode_produk,
                     'nama_produk' => $p->nama_produk,
                     'kategori' => $p->kategori->nama_kategori ?? '-',
                     'satuan' => $p->satuan->singkatan ?? 'pcs',
-                    'stok' => (int) $p->stok,
+                    'harga_jual' => $hargaJual,
+                    'harga_beli' => $hargaBeli,
+                    'stok_awal' => $stokAwal,
+                    'barang_keluar' => $barangKeluar,
+                    'stok_akhir' => $stokAkhir,
+                    'nilai_stok_akhir' => $nilaiStokAkhir,
+                    'nilai_penjualan' => $nilaiPenjualan,
+                    'stok' => $stokAkhir,
                     'stok_minimal' => (int) $p->stok_minimal,
                     'qty_terjual_30d' => (int) $qty30,
                     'laju_harian' => $lajuHarian,
@@ -571,18 +645,7 @@ class DashboardController extends Controller
                     'status_badge' => $statusBadge,
                     'rekomendasi_restock' => $rekomendasiRestock,
                 ];
-            })
-            ->sortBy(function ($item) {
-                $priority = match ($item->status_key) {
-                    'kritis' => 1,
-                    'restock' => 2,
-                    'surplus' => 3,
-                    default => 4,
-                };
-
-                return [$priority, $item->runway_days, $item->stok];
-            })
-            ->values();
+            });
 
         $stokForecastingSummary = [
             'total_sku' => $stokForecasting->count(),
@@ -591,6 +654,67 @@ class DashboardController extends Controller
             'aman_count' => $stokForecasting->where('status_key', 'aman')->count(),
             'surplus_count' => $stokForecasting->where('status_key', 'surplus')->count(),
             'total_rekomendasi_unit' => (int) $stokForecasting->sum('rekomendasi_restock'),
+            'total_prediksi_kebutuhan' => (int) $stokForecasting->sum('prediksi_kebutuhan'),
+            'total_stok_awal' => (int) $stokForecasting->sum('stok_awal'),
+            'total_barang_keluar' => (int) $stokForecasting->sum('barang_keluar'),
+            'total_stok_akhir' => (int) $stokForecasting->sum('stok_akhir'),
+            'total_nilai_stok_akhir' => (float) $stokForecasting->sum('nilai_stok_akhir'),
+            'total_nilai_penjualan' => (float) $stokForecasting->sum('nilai_penjualan'),
+        ];
+
+        // Time-Series Peramalan Stok (Barang Keluar & Stok Akhir per Bulan + Holt's DES)
+        $stokJsonData = file_exists($stokJsonPath)
+            ? (json_decode((string) file_get_contents($stokJsonPath), true) ?? [])
+            : [];
+        $currentTotalStok = (int) Produk::souvenirJadi()->sum('stok');
+
+        $dataBarangKeluar = [];
+        $dataStokAkhirSeries = [];
+        foreach ($historyDates as $mDate) {
+            $m = (int) $mDate->month;
+            $y = (int) $mDate->year;
+            $ymKey = sprintf('%04d-%02d', $y, $m);
+
+            $qtyKeluarM = (int) TransaksiDetail::whereHas('transaksi', function ($q) use ($m, $y) {
+                $q->whereMonth('tanggal', $m)
+                    ->whereYear('tanggal', $y)
+                    ->whereNotIn('status_pesanan', ['batal', 'retur']);
+            })->sum('qty');
+            $dataBarangKeluar[] = $qtyKeluarM;
+
+            if (! empty($stokJsonData['monthly'][$ymKey])) {
+                $dataStokAkhirSeries[] = (int) array_sum(array_column($stokJsonData['monthly'][$ymKey], 'stok_akhir'));
+            } else {
+                $dataStokAkhirSeries[] = ($m === $bulanIni && $y === $tahunIni) ? $currentTotalStok : 0;
+            }
+        }
+
+        $fcBarangKeluar = $this->runHoltForecast($dataBarangKeluar, $forecastHorizon, 0.45, 0.25);
+        $fcStokAkhir = $this->runHoltForecast($dataStokAkhirSeries, $forecastHorizon, 0.45, 0.25);
+
+        $chartStokForecastData = [
+            'labels' => $combinedChartLabels,
+            'hist_count' => $histCount,
+            'actual_keluar' => array_merge($dataBarangKeluar, array_fill(0, $forecastHorizon, null)),
+            'actual_stok_akhir' => array_merge($dataStokAkhirSeries, array_fill(0, $forecastHorizon, null)),
+            'pred_keluar' => array_merge($nullPaddingHist, [end($dataBarangKeluar)], $fcBarangKeluar['predictions']),
+            'pred_stok_akhir' => array_merge($nullPaddingHist, [end($dataStokAkhirSeries)], $fcStokAkhir['predictions']),
+            'accuracy' => $fcBarangKeluar['accuracy'],
+            'mape' => $fcBarangKeluar['mape'],
+            'growth_rate' => $fcBarangKeluar['growth_rate'],
+            'next_keluar' => (int) ($fcBarangKeluar['predictions'][0] ?? 0),
+        ];
+
+        $topRestockItems = $stokForecasting
+            ->sortByDesc('rekomendasi_restock')
+            ->take(10)
+            ->values();
+
+        $topRestockChartData = [
+            'labels' => $topRestockItems->map(fn ($i) => $i->kode_produk.' - '.mb_strimwidth($i->nama_produk, 0, 22, '…'))->toArray(),
+            'stok_akhir' => $topRestockItems->pluck('stok_akhir')->toArray(),
+            'prediksi_kebutuhan' => $topRestockItems->pluck('prediksi_kebutuhan')->toArray(),
+            'rekomendasi_restock' => $topRestockItems->pluck('rekomendasi_restock')->toArray(),
         ];
 
         // ============================================
@@ -671,7 +795,7 @@ class DashboardController extends Controller
             'transaksiTerbaru', 'pembelianTerbaru', 'pengeluaranTerbaru',
             'pengeluaranPerKategori',
             'totalProduk', 'totalSouvenirJadi', 'totalBahanBaku', 'totalKategori',
-            'totalSaldoSekarang', 'stokForecasting', 'stokForecastingSummary'
+            'totalSaldoSekarang', 'stokForecasting', 'stokForecastingSummary', 'chartStokForecastData', 'topRestockChartData'
         ));
     }
 

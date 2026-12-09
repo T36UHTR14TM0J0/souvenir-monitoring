@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Pengeluaran Toko & Bahan')
+@section('title', 'Kas Keluar')
 
 @push('styles')
 <style>
@@ -380,7 +380,7 @@
     {{-- HEADER (SAMA PERSIS KONSEP KATALOG SOUVENIR) --}}
     <x-page-header
         icon="fas fa-wallet"
-        title="Pengeluaran Toko & Bahan"
+        title="Kas Keluar"
         subtitle="Kelola pembelian bahan baku souvenir, operasional workshop, biaya iklan marketplace (Ads), dan kasbon/prive."
     />
 
@@ -768,7 +768,7 @@
             <div class="modal-header border-bottom py-3 px-4" style="background: linear-gradient(135deg, #26476f 0%, #1f3a5c 100%); color: #ffffff;">
                 <div class="d-flex align-items-center gap-2">
                     <i class="fas fa-filter fa-lg"></i>
-                    <h5 class="modal-title fw-bold fs-6 mb-0 text-white" id="modalFilterPengeluaranLabel">Filter Pengeluaran Toko &amp; Bahan</h5>
+                    <h5 class="modal-title fw-bold fs-6 mb-0 text-white" id="modalFilterPengeluaranLabel">Filter Kas Keluar</h5>
                 </div>
                 <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>

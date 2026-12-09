@@ -13,80 +13,35 @@ class SatuanSeeder extends Seeder
             [
                 'nama_satuan' => 'Pieces',
                 'singkatan' => 'pcs',
-                'deskripsi' => 'Satuan per buah atau biji tunggal',
-            ],
-            [
-                'nama_satuan' => 'Box',
-                'singkatan' => 'box',
-                'deskripsi' => 'Satuan kotak atau kardus kemasan',
-            ],
-            [
-                'nama_satuan' => 'Lusin',
-                'singkatan' => 'lsn',
-                'deskripsi' => 'Paket berjumlah 12 buah item',
-            ],
-            [
-                'nama_satuan' => 'Pack',
-                'singkatan' => 'pck',
-                'deskripsi' => 'Satuan paket atau kantong bungkus',
+                'deskripsi' => 'Satuan Pieces (pcs)',
             ],
             [
                 'nama_satuan' => 'Lembar',
-                'singkatan' => 'lbr',
-                'deskripsi' => 'Satuan helai atau lembaran poster dan stiker',
+                'singkatan' => 'lembar',
+                'deskripsi' => 'Satuan Lembar (lembar)',
             ],
             [
-                'nama_satuan' => 'Rim',
-                'singkatan' => 'rim',
-                'deskripsi' => 'Satuan cetak kertas 500 lembar',
+                'nama_satuan' => 'Paket',
+                'singkatan' => 'paket',
+                'deskripsi' => 'Satuan Paket (paket)',
             ],
             [
-                'nama_satuan' => 'Set',
-                'singkatan' => 'set',
-                'deskripsi' => 'Paket beberapa item dalam satu kesatuan',
-            ],
-            [
-                'nama_satuan' => 'Botol',
-                'singkatan' => 'btl',
-                'deskripsi' => 'Satuan kemasan botol atau tumbler',
-            ],
-            [
-                'nama_satuan' => 'Roll',
-                'singkatan' => 'roll',
-                'deskripsi' => 'Satuan gulungan pita, kain, atau stiker rol',
-            ],
-            [
-                'nama_satuan' => 'Meter',
-                'singkatan' => 'm',
-                'deskripsi' => 'Satuan panjang tali lanyard, mika plastik, atau kain kanvas',
-            ],
-            [
-                'nama_satuan' => 'Kilogram',
-                'singkatan' => 'kg',
-                'deskripsi' => 'Satuan berat bahan mentah, resin, atau dakron',
-            ],
-            [
-                'nama_satuan' => 'Kodi',
-                'singkatan' => 'kodi',
-                'deskripsi' => 'Paket berisi 20 buah tekstil, totebag, atau kaos',
-            ],
-            [
-                'nama_satuan' => 'Gross',
-                'singkatan' => 'grs',
-                'deskripsi' => 'Paket berjumlah 144 buah pin peniti atau gantungan kunci',
+                'nama_satuan' => 'Pak',
+                'singkatan' => 'pak',
+                'deskripsi' => 'Satuan Pak (pak)',
             ],
         ];
 
         foreach ($satuans as $item) {
-            Satuan::firstOrCreate(
-                ['nama_satuan' => $item['nama_satuan']],
+            Satuan::updateOrCreate(
+                ['singkatan' => $item['singkatan']],
                 [
-                    'singkatan' => $item['singkatan'],
+                    'nama_satuan' => $item['nama_satuan'],
                     'deskripsi' => $item['deskripsi'],
                 ]
             );
         }
 
-        $this->command->info('SatuanSeeder: '.count($satuans).' Satuan berhasil dibuat/disinkronkan.');
+        $this->command->info('SatuanSeeder: '.count($satuans).' Satuan sesuai DATA_STOK_BARANG_2025 berhasil disinkronkan.');
     }
 }

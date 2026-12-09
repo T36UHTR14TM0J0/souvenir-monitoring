@@ -56,7 +56,7 @@
                     <li class="sidebar-item {{ request()->routeIs('kas-masuk.*') ? 'active' : '' }}">
                         <a class="sidebar-link" href="{{ route('kas-masuk.index') }}">
                             <span class="sidebar-link-icon"><i class="fas fa-hand-holding-dollar"></i></span>
-                            <span>Pencairan Saldo &amp; Modal</span>
+                            <span>Kas Masuk</span>
                         </a>
                     </li>
                 @endcan
@@ -65,7 +65,7 @@
                     <li class="sidebar-item {{ request()->routeIs('pengeluaran.*') ? 'active' : '' }}">
                         <a class="sidebar-link" href="{{ route('pengeluaran.index') }}">
                             <span class="sidebar-link-icon"><i class="fas fa-wallet"></i></span>
-                            <span>Pengeluaran Toko &amp; Bahan</span>
+                            <span>Kas Keluar</span>
                         </a>
                     </li>
                 @endcan

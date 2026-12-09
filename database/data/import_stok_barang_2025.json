@@ -1,0 +1,2773 @@
+{
+    "source": "DATA_STOK_BARANG_2025 (1).xlsx",
+    "products": [
+        {
+            "kode_produk": "JBR-001",
+            "nama_produk": "Notebook KPOP Cortis",
+            "kategori": "Notebook",
+            "satuan": "pcs",
+            "harga_jual": 5000,
+            "harga_beli": 3000
+        },
+        {
+            "kode_produk": "JBR-002",
+            "nama_produk": "Cetak Name Tag ID Card Custom PVC",
+            "kategori": "Cetak Custom",
+            "satuan": "pcs",
+            "harga_jual": 4500,
+            "harga_beli": 2700
+        },
+        {
+            "kode_produk": "JBR-003",
+            "nama_produk": "Mousepad Custom Anime Anti-Slip 22x",
+            "kategori": "Mousepad",
+            "satuan": "pcs",
+            "harga_jual": 16250,
+            "harga_beli": 9750
+        },
+        {
+            "kode_produk": "JBR-004",
+            "nama_produk": "Tali Medali 3cm Siap Pakai Ring O",
+            "kategori": "Lanyard & Tali",
+            "satuan": "pcs",
+            "harga_jual": 2000,
+            "harga_beli": 1200
+        },
+        {
+            "kode_produk": "JBR-005",
+            "nama_produk": "Pin Button Aesthetic Black",
+            "kategori": "Pin & Aksesori",
+            "satuan": "pcs",
+            "harga_jual": 12000,
+            "harga_beli": 7200
+        },
+        {
+            "kode_produk": "JBR-006",
+            "nama_produk": "Ikat Kepala Jepang Hachimaki Merah Putih",
+            "kategori": "Aksesori Jepang",
+            "satuan": "pcs",
+            "harga_jual": 18750,
+            "harga_beli": 11250
+        },
+        {
+            "kode_produk": "JBR-007",
+            "nama_produk": "Notebook Custom A7 (7x10 cm)",
+            "kategori": "Notebook",
+            "satuan": "pcs",
+            "harga_jual": 5000,
+            "harga_beli": 3000
+        },
+        {
+            "kode_produk": "JBR-008",
+            "nama_produk": "Pin Button KPOP Cortis \/ Pin Y2K",
+            "kategori": "Pin & Aksesori",
+            "satuan": "pcs",
+            "harga_jual": 12000,
+            "harga_beli": 7200
+        },
+        {
+            "kode_produk": "JBR-009",
+            "nama_produk": "Pocket Book Notebook Anime Death Note",
+            "kategori": "Notebook",
+            "satuan": "pcs",
+            "harga_jual": 7000,
+            "harga_beli": 4200
+        },
+        {
+            "kode_produk": "JBR-010",
+            "nama_produk": "Kaki Kalender Meja \/ Kalender Duduk",
+            "kategori": "Kalender",
+            "satuan": "pcs",
+            "harga_jual": 7000,
+            "harga_beli": 4200
+        },
+        {
+            "kode_produk": "JBR-011",
+            "nama_produk": "Print Mug Custom Anime \/ KPOP \/ Foto",
+            "kategori": "Cetak Custom",
+            "satuan": "pcs",
+            "harga_jual": 15000,
+            "harga_beli": 9000
+        },
+        {
+            "kode_produk": "JBR-012",
+            "nama_produk": "Poster A5 A6 Anime KPOP Foto Sendiri",
+            "kategori": "Poster",
+            "satuan": "lembar",
+            "harga_jual": 1500,
+            "harga_beli": 900
+        },
+        {
+            "kode_produk": "JBR-013",
+            "nama_produk": "Pin Peniti Custom \/ Ganci Pin",
+            "kategori": "Pin & Aksesori",
+            "satuan": "pcs",
+            "harga_jual": 2000,
+            "harga_beli": 1200
+        },
+        {
+            "kode_produk": "JBR-014",
+            "nama_produk": "Roblox Keychain Gantungan Kunci Akrilik",
+            "kategori": "Gantungan Kunci",
+            "satuan": "pcs",
+            "harga_jual": 10390,
+            "harga_beli": 6234
+        },
+        {
+            "kode_produk": "JBR-015",
+            "nama_produk": "Boneka Plushie Mini Anime Bungo Stray Dogs",
+            "kategori": "Plushie & Dakimakura",
+            "satuan": "pcs",
+            "harga_jual": 19500,
+            "harga_beli": 11700
+        },
+        {
+            "kode_produk": "JBR-016",
+            "nama_produk": "Mouse Pad Anime Luffy One Piece (7 Desain)",
+            "kategori": "Mousepad",
+            "satuan": "pcs",
+            "harga_jual": 15000,
+            "harga_beli": 9000
+        },
+        {
+            "kode_produk": "JBR-017",
+            "nama_produk": "Notebook Gojo Jujutsu Kaisen",
+            "kategori": "Notebook",
+            "satuan": "pcs",
+            "harga_jual": 5000,
+            "harga_beli": 3000
+        },
+        {
+            "kode_produk": "JBR-018",
+            "nama_produk": "Notebook KPOP Baby Monster",
+            "kategori": "Notebook",
+            "satuan": "pcs",
+            "harga_jual": 5000,
+            "harga_beli": 3000
+        },
+        {
+            "kode_produk": "JBR-019",
+            "nama_produk": "Boneka Plushie Mini Dandadan 20cm",
+            "kategori": "Plushie & Dakimakura",
+            "satuan": "pcs",
+            "harga_jual": 19500,
+            "harga_beli": 11700
+        },
+        {
+            "kode_produk": "JBR-020",
+            "nama_produk": "Pin Button Aesthetic Pink",
+            "kategori": "Pin & Aksesori",
+            "satuan": "pcs",
+            "harga_jual": 15000,
+            "harga_beli": 9000
+        },
+        {
+            "kode_produk": "JBR-021",
+            "nama_produk": "Lanyard Panjang 2 Sisi Custom",
+            "kategori": "Lanyard & Tali",
+            "satuan": "pcs",
+            "harga_jual": 6900,
+            "harga_beli": 4140
+        },
+        {
+            "kode_produk": "JBR-022",
+            "nama_produk": "Paket Merchandise Anime \/ Hampers Box",
+            "kategori": "Paket Hampers",
+            "satuan": "paket",
+            "harga_jual": 15000,
+            "harga_beli": 9000
+        },
+        {
+            "kode_produk": "JBR-023",
+            "nama_produk": "Pin Y2K Aesthetic \/ Pin Peniti Skena",
+            "kategori": "Pin & Aksesori",
+            "satuan": "pcs",
+            "harga_jual": 15000,
+            "harga_beli": 9000
+        },
+        {
+            "kode_produk": "JBR-024",
+            "nama_produk": "Pin Button Aesthetic Blue",
+            "kategori": "Pin & Aksesori",
+            "satuan": "pcs",
+            "harga_jual": 10000,
+            "harga_beli": 6000
+        },
+        {
+            "kode_produk": "JBR-025",
+            "nama_produk": "Boneka Plushie Mini Jujutsu Kaisen 16-20cm",
+            "kategori": "Plushie & Dakimakura",
+            "satuan": "pcs",
+            "harga_jual": 19500,
+            "harga_beli": 11700
+        },
+        {
+            "kode_produk": "JBR-026",
+            "nama_produk": "Amplop Edisi Emas isi 8 \/ Amplop Lebaran",
+            "kategori": "Lainnya",
+            "satuan": "pak",
+            "harga_jual": 12000,
+            "harga_beli": 7200
+        },
+        {
+            "kode_produk": "JBR-027",
+            "nama_produk": "Dakimakura \/ Guling Muichiro Kimetsu no Yaiba",
+            "kategori": "Plushie & Dakimakura",
+            "satuan": "pcs",
+            "harga_jual": 45600,
+            "harga_beli": 27360
+        },
+        {
+            "kode_produk": "JBR-028",
+            "nama_produk": "Pencil Case KPOP Cortis (Kotak Pensil)",
+            "kategori": "Alat Tulis",
+            "satuan": "pcs",
+            "harga_jual": 21500,
+            "harga_beli": 12900
+        },
+        {
+            "kode_produk": "JBR-029",
+            "nama_produk": "Mini Bendera One Piece",
+            "kategori": "Lainnya",
+            "satuan": "pcs",
+            "harga_jual": 7000,
+            "harga_beli": 4200
+        },
+        {
+            "kode_produk": "JBR-030",
+            "nama_produk": "Pin Spiderman \/ Spider Girl \/ Pin Couple",
+            "kategori": "Pin & Aksesori",
+            "satuan": "pcs",
+            "harga_jual": 15000,
+            "harga_beli": 9000
+        },
+        {
+            "kode_produk": "JBR-031",
+            "nama_produk": "Notebook Ren Wind Breaker",
+            "kategori": "Notebook",
+            "satuan": "pcs",
+            "harga_jual": 5000,
+            "harga_beli": 3000
+        },
+        {
+            "kode_produk": "JBR-032",
+            "nama_produk": "Notebook Anime \/ Buku Catatan Anime",
+            "kategori": "Notebook",
+            "satuan": "pcs",
+            "harga_jual": 5000,
+            "harga_beli": 3000
+        },
+        {
+            "kode_produk": "JBR-033",
+            "nama_produk": "Gantungan Kunci Akrilik Jujutsu Kaisen Gojo Kiko",
+            "kategori": "Gantungan Kunci",
+            "satuan": "pcs",
+            "harga_jual": 15000,
+            "harga_beli": 9000
+        },
+        {
+            "kode_produk": "JBR-034",
+            "nama_produk": "Notebook Doraemon \/ Note Book Custom",
+            "kategori": "Notebook",
+            "satuan": "pcs",
+            "harga_jual": 6000,
+            "harga_beli": 3600
+        },
+        {
+            "kode_produk": "JBR-035",
+            "nama_produk": "Plushie Mini Boneka Anime Tokyo Revengers",
+            "kategori": "Plushie & Dakimakura",
+            "satuan": "pcs",
+            "harga_jual": 19500,
+            "harga_beli": 11700
+        },
+        {
+            "kode_produk": "JBR-036",
+            "nama_produk": "Notebook Spy x Family \/ Anya Forger",
+            "kategori": "Notebook",
+            "satuan": "pcs",
+            "harga_jual": 5000,
+            "harga_beli": 3000
+        },
+        {
+            "kode_produk": "JBR-037",
+            "nama_produk": "Notes Custom A6 \/ Notebook Spiral A6",
+            "kategori": "Notebook",
+            "satuan": "pcs",
+            "harga_jual": 10000,
+            "harga_beli": 6000
+        },
+        {
+            "kode_produk": "JBR-038",
+            "nama_produk": "Paket Hampers Merchandise Anime PART 3",
+            "kategori": "Paket Hampers",
+            "satuan": "paket",
+            "harga_jual": 15000,
+            "harga_beli": 9000
+        },
+        {
+            "kode_produk": "JBR-039",
+            "nama_produk": "Notebook Shiroko Blue Archive",
+            "kategori": "Notebook",
+            "satuan": "pcs",
+            "harga_jual": 5000,
+            "harga_beli": 3000
+        },
+        {
+            "kode_produk": "JBR-040",
+            "nama_produk": "Keychain \/ Gantungan Akrilik Alya",
+            "kategori": "Gantungan Kunci",
+            "satuan": "pcs",
+            "harga_jual": 10000,
+            "harga_beli": 6000
+        },
+        {
+            "kode_produk": "JBR-041",
+            "nama_produk": "Notebook \/ Buku Catatan BTS A5-A7",
+            "kategori": "Notebook",
+            "satuan": "pcs",
+            "harga_jual": 5000,
+            "harga_beli": 3000
+        },
+        {
+            "kode_produk": "JBR-042",
+            "nama_produk": "Notebook Custom A5 \/ Notes Custom A5 21x15cm",
+            "kategori": "Notebook",
+            "satuan": "pcs",
+            "harga_jual": 15000,
+            "harga_beli": 9000
+        },
+        {
+            "kode_produk": "JBR-043",
+            "nama_produk": "Notebook Rumi Huntrix KPOP Demon Hunters",
+            "kategori": "Notebook",
+            "satuan": "pcs",
+            "harga_jual": 5000,
+            "harga_beli": 3000
+        },
+        {
+            "kode_produk": "JBR-044",
+            "nama_produk": "Calendar Anime \/ Kalender Anime Conan",
+            "kategori": "Kalender",
+            "satuan": "pcs",
+            "harga_jual": 13000,
+            "harga_beli": 7800
+        },
+        {
+            "kode_produk": "JBR-045",
+            "nama_produk": "Notebook KPOP Illit \/ Buku Catatan",
+            "kategori": "Notebook",
+            "satuan": "pcs",
+            "harga_jual": 5000,
+            "harga_beli": 3000
+        },
+        {
+            "kode_produk": "JBR-046",
+            "nama_produk": "Notebook \/ Buku Catatan Anime Black Clover",
+            "kategori": "Notebook",
+            "satuan": "pcs",
+            "harga_jual": 5000,
+            "harga_beli": 3000
+        },
+        {
+            "kode_produk": "JBR-047",
+            "nama_produk": "Notebook Megumi Jujutsu Kaisen",
+            "kategori": "Notebook",
+            "satuan": "pcs",
+            "harga_jual": 5000,
+            "harga_beli": 3000
+        },
+        {
+            "kode_produk": "JBR-048",
+            "nama_produk": "Boneka Plushie Mini Muichiro Kimetsu no Yaiba",
+            "kategori": "Plushie & Dakimakura",
+            "satuan": "pcs",
+            "harga_jual": 19500,
+            "harga_beli": 11700
+        },
+        {
+            "kode_produk": "JBR-049",
+            "nama_produk": "Notebook Shinobu Kimetsu no Yaiba",
+            "kategori": "Notebook",
+            "satuan": "pcs",
+            "harga_jual": 5000,
+            "harga_beli": 3000
+        },
+        {
+            "kode_produk": "JBR-050",
+            "nama_produk": "Pin Button Aesthetic Red",
+            "kategori": "Pin & Aksesori",
+            "satuan": "pcs",
+            "harga_jual": 10000,
+            "harga_beli": 6000
+        },
+        {
+            "kode_produk": "JBR-051",
+            "nama_produk": "Dakimakura Mini Anime 28x8 cm",
+            "kategori": "Plushie & Dakimakura",
+            "satuan": "pcs",
+            "harga_jual": 19000,
+            "harga_beli": 11400
+        },
+        {
+            "kode_produk": "JBR-052",
+            "nama_produk": "Notebook Blue Lock Nagi",
+            "kategori": "Notebook",
+            "satuan": "pcs",
+            "harga_jual": 5000,
+            "harga_beli": 3000
+        }
+    ],
+    "monthly": {
+        "2025-08": [
+            {
+                "kode_produk": "JBR-001",
+                "stok_awal": 130,
+                "barang_masuk": 0,
+                "barang_keluar": 76,
+                "stok_akhir": 54,
+                "nilai_stok_akhir": 162000,
+                "nilai_penjualan": 380000
+            },
+            {
+                "kode_produk": "JBR-002",
+                "stok_awal": 650,
+                "barang_masuk": 240,
+                "barang_keluar": 414,
+                "stok_akhir": 476,
+                "nilai_stok_akhir": 1285200,
+                "nilai_penjualan": 1863000
+            },
+            {
+                "kode_produk": "JBR-003",
+                "stok_awal": 620,
+                "barang_masuk": 240,
+                "barang_keluar": 472,
+                "stok_akhir": 388,
+                "nilai_stok_akhir": 3783000,
+                "nilai_penjualan": 7670000
+            },
+            {
+                "kode_produk": "JBR-004",
+                "stok_awal": 555,
+                "barang_masuk": 0,
+                "barang_keluar": 408,
+                "stok_akhir": 147,
+                "nilai_stok_akhir": 176400,
+                "nilai_penjualan": 816000
+            },
+            {
+                "kode_produk": "JBR-005",
+                "stok_awal": 55,
+                "barang_masuk": 25,
+                "barang_keluar": 37,
+                "stok_akhir": 43,
+                "nilai_stok_akhir": 309600,
+                "nilai_penjualan": 444000
+            },
+            {
+                "kode_produk": "JBR-006",
+                "stok_awal": 290,
+                "barang_masuk": 0,
+                "barang_keluar": 131,
+                "stok_akhir": 159,
+                "nilai_stok_akhir": 1788750,
+                "nilai_penjualan": 2456250
+            },
+            {
+                "kode_produk": "JBR-007",
+                "stok_awal": 320,
+                "barang_masuk": 0,
+                "barang_keluar": 234,
+                "stok_akhir": 86,
+                "nilai_stok_akhir": 258000,
+                "nilai_penjualan": 1170000
+            },
+            {
+                "kode_produk": "JBR-008",
+                "stok_awal": 55,
+                "barang_masuk": 0,
+                "barang_keluar": 41,
+                "stok_akhir": 14,
+                "nilai_stok_akhir": 100800,
+                "nilai_penjualan": 492000
+            },
+            {
+                "kode_produk": "JBR-009",
+                "stok_awal": 125,
+                "barang_masuk": 0,
+                "barang_keluar": 70,
+                "stok_akhir": 55,
+                "nilai_stok_akhir": 231000,
+                "nilai_penjualan": 490000
+            },
+            {
+                "kode_produk": "JBR-010",
+                "stok_awal": 55,
+                "barang_masuk": 0,
+                "barang_keluar": 45,
+                "stok_akhir": 10,
+                "nilai_stok_akhir": 42000,
+                "nilai_penjualan": 315000
+            },
+            {
+                "kode_produk": "JBR-011",
+                "stok_awal": 20,
+                "barang_masuk": 10,
+                "barang_keluar": 10,
+                "stok_akhir": 20,
+                "nilai_stok_akhir": 180000,
+                "nilai_penjualan": 150000
+            },
+            {
+                "kode_produk": "JBR-012",
+                "stok_awal": 145,
+                "barang_masuk": 50,
+                "barang_keluar": 77,
+                "stok_akhir": 118,
+                "nilai_stok_akhir": 106200,
+                "nilai_penjualan": 115500
+            },
+            {
+                "kode_produk": "JBR-013",
+                "stok_awal": 540,
+                "barang_masuk": 240,
+                "barang_keluar": 357,
+                "stok_akhir": 423,
+                "nilai_stok_akhir": 507600,
+                "nilai_penjualan": 714000
+            },
+            {
+                "kode_produk": "JBR-014",
+                "stok_awal": 55,
+                "barang_masuk": 0,
+                "barang_keluar": 45,
+                "stok_akhir": 10,
+                "nilai_stok_akhir": 62340,
+                "nilai_penjualan": 467550
+            },
+            {
+                "kode_produk": "JBR-015",
+                "stok_awal": 50,
+                "barang_masuk": 0,
+                "barang_keluar": 31,
+                "stok_akhir": 19,
+                "nilai_stok_akhir": 222300,
+                "nilai_penjualan": 604500
+            },
+            {
+                "kode_produk": "JBR-016",
+                "stok_awal": 125,
+                "barang_masuk": 0,
+                "barang_keluar": 68,
+                "stok_akhir": 57,
+                "nilai_stok_akhir": 513000,
+                "nilai_penjualan": 1020000
+            },
+            {
+                "kode_produk": "JBR-017",
+                "stok_awal": 65,
+                "barang_masuk": 0,
+                "barang_keluar": 44,
+                "stok_akhir": 21,
+                "nilai_stok_akhir": 63000,
+                "nilai_penjualan": 220000
+            },
+            {
+                "kode_produk": "JBR-018",
+                "stok_awal": 10,
+                "barang_masuk": 5,
+                "barang_keluar": 6,
+                "stok_akhir": 9,
+                "nilai_stok_akhir": 27000,
+                "nilai_penjualan": 30000
+            },
+            {
+                "kode_produk": "JBR-019",
+                "stok_awal": 35,
+                "barang_masuk": 0,
+                "barang_keluar": 23,
+                "stok_akhir": 12,
+                "nilai_stok_akhir": 140400,
+                "nilai_penjualan": 448500
+            },
+            {
+                "kode_produk": "JBR-020",
+                "stok_awal": 45,
+                "barang_masuk": 0,
+                "barang_keluar": 23,
+                "stok_akhir": 22,
+                "nilai_stok_akhir": 198000,
+                "nilai_penjualan": 345000
+            },
+            {
+                "kode_produk": "JBR-021",
+                "stok_awal": 75,
+                "barang_masuk": 25,
+                "barang_keluar": 43,
+                "stok_akhir": 57,
+                "nilai_stok_akhir": 235980,
+                "nilai_penjualan": 296700
+            },
+            {
+                "kode_produk": "JBR-022",
+                "stok_awal": 145,
+                "barang_masuk": 0,
+                "barang_keluar": 83,
+                "stok_akhir": 62,
+                "nilai_stok_akhir": 558000,
+                "nilai_penjualan": 1245000
+            },
+            {
+                "kode_produk": "JBR-023",
+                "stok_awal": 65,
+                "barang_masuk": 0,
+                "barang_keluar": 35,
+                "stok_akhir": 30,
+                "nilai_stok_akhir": 270000,
+                "nilai_penjualan": 525000
+            },
+            {
+                "kode_produk": "JBR-024",
+                "stok_awal": 30,
+                "barang_masuk": 0,
+                "barang_keluar": 15,
+                "stok_akhir": 15,
+                "nilai_stok_akhir": 90000,
+                "nilai_penjualan": 150000
+            },
+            {
+                "kode_produk": "JBR-025",
+                "stok_awal": 120,
+                "barang_masuk": 0,
+                "barang_keluar": 75,
+                "stok_akhir": 45,
+                "nilai_stok_akhir": 526500,
+                "nilai_penjualan": 1462500
+            },
+            {
+                "kode_produk": "JBR-026",
+                "stok_awal": 55,
+                "barang_masuk": 0,
+                "barang_keluar": 34,
+                "stok_akhir": 21,
+                "nilai_stok_akhir": 151200,
+                "nilai_penjualan": 408000
+            },
+            {
+                "kode_produk": "JBR-027",
+                "stok_awal": 65,
+                "barang_masuk": 25,
+                "barang_keluar": 41,
+                "stok_akhir": 49,
+                "nilai_stok_akhir": 1340640,
+                "nilai_penjualan": 1869600
+            },
+            {
+                "kode_produk": "JBR-028",
+                "stok_awal": 15,
+                "barang_masuk": 0,
+                "barang_keluar": 10,
+                "stok_akhir": 5,
+                "nilai_stok_akhir": 64500,
+                "nilai_penjualan": 215000
+            },
+            {
+                "kode_produk": "JBR-029",
+                "stok_awal": 170,
+                "barang_masuk": 0,
+                "barang_keluar": 114,
+                "stok_akhir": 56,
+                "nilai_stok_akhir": 235200,
+                "nilai_penjualan": 798000
+            },
+            {
+                "kode_produk": "JBR-030",
+                "stok_awal": 60,
+                "barang_masuk": 0,
+                "barang_keluar": 37,
+                "stok_akhir": 23,
+                "nilai_stok_akhir": 207000,
+                "nilai_penjualan": 555000
+            },
+            {
+                "kode_produk": "JBR-031",
+                "stok_awal": 15,
+                "barang_masuk": 10,
+                "barang_keluar": 13,
+                "stok_akhir": 12,
+                "nilai_stok_akhir": 36000,
+                "nilai_penjualan": 65000
+            },
+            {
+                "kode_produk": "JBR-032",
+                "stok_awal": 50,
+                "barang_masuk": 0,
+                "barang_keluar": 27,
+                "stok_akhir": 23,
+                "nilai_stok_akhir": 69000,
+                "nilai_penjualan": 135000
+            },
+            {
+                "kode_produk": "JBR-033",
+                "stok_awal": 65,
+                "barang_masuk": 0,
+                "barang_keluar": 42,
+                "stok_akhir": 23,
+                "nilai_stok_akhir": 207000,
+                "nilai_penjualan": 630000
+            },
+            {
+                "kode_produk": "JBR-034",
+                "stok_awal": 10,
+                "barang_masuk": 0,
+                "barang_keluar": 4,
+                "stok_akhir": 6,
+                "nilai_stok_akhir": 21600,
+                "nilai_penjualan": 24000
+            },
+            {
+                "kode_produk": "JBR-035",
+                "stok_awal": 60,
+                "barang_masuk": 0,
+                "barang_keluar": 36,
+                "stok_akhir": 24,
+                "nilai_stok_akhir": 280800,
+                "nilai_penjualan": 702000
+            },
+            {
+                "kode_produk": "JBR-036",
+                "stok_awal": 65,
+                "barang_masuk": 25,
+                "barang_keluar": 46,
+                "stok_akhir": 44,
+                "nilai_stok_akhir": 132000,
+                "nilai_penjualan": 230000
+            },
+            {
+                "kode_produk": "JBR-037",
+                "stok_awal": 120,
+                "barang_masuk": 0,
+                "barang_keluar": 75,
+                "stok_akhir": 45,
+                "nilai_stok_akhir": 270000,
+                "nilai_penjualan": 750000
+            },
+            {
+                "kode_produk": "JBR-038",
+                "stok_awal": 55,
+                "barang_masuk": 20,
+                "barang_keluar": 31,
+                "stok_akhir": 44,
+                "nilai_stok_akhir": 396000,
+                "nilai_penjualan": 465000
+            },
+            {
+                "kode_produk": "JBR-039",
+                "stok_awal": 10,
+                "barang_masuk": 5,
+                "barang_keluar": 4,
+                "stok_akhir": 11,
+                "nilai_stok_akhir": 33000,
+                "nilai_penjualan": 20000
+            },
+            {
+                "kode_produk": "JBR-040",
+                "stok_awal": 35,
+                "barang_masuk": 0,
+                "barang_keluar": 17,
+                "stok_akhir": 18,
+                "nilai_stok_akhir": 108000,
+                "nilai_penjualan": 170000
+            },
+            {
+                "kode_produk": "JBR-041",
+                "stok_awal": 60,
+                "barang_masuk": 25,
+                "barang_keluar": 45,
+                "stok_akhir": 40,
+                "nilai_stok_akhir": 120000,
+                "nilai_penjualan": 225000
+            },
+            {
+                "kode_produk": "JBR-042",
+                "stok_awal": 185,
+                "barang_masuk": 80,
+                "barang_keluar": 131,
+                "stok_akhir": 134,
+                "nilai_stok_akhir": 1206000,
+                "nilai_penjualan": 1965000
+            },
+            {
+                "kode_produk": "JBR-043",
+                "stok_awal": 45,
+                "barang_masuk": 15,
+                "barang_keluar": 26,
+                "stok_akhir": 34,
+                "nilai_stok_akhir": 102000,
+                "nilai_penjualan": 130000
+            },
+            {
+                "kode_produk": "JBR-044",
+                "stok_awal": 30,
+                "barang_masuk": 0,
+                "barang_keluar": 20,
+                "stok_akhir": 10,
+                "nilai_stok_akhir": 78000,
+                "nilai_penjualan": 260000
+            },
+            {
+                "kode_produk": "JBR-045",
+                "stok_awal": 10,
+                "barang_masuk": 0,
+                "barang_keluar": 4,
+                "stok_akhir": 6,
+                "nilai_stok_akhir": 18000,
+                "nilai_penjualan": 20000
+            },
+            {
+                "kode_produk": "JBR-046",
+                "stok_awal": 15,
+                "barang_masuk": 0,
+                "barang_keluar": 8,
+                "stok_akhir": 7,
+                "nilai_stok_akhir": 21000,
+                "nilai_penjualan": 40000
+            },
+            {
+                "kode_produk": "JBR-047",
+                "stok_awal": 10,
+                "barang_masuk": 5,
+                "barang_keluar": 4,
+                "stok_akhir": 11,
+                "nilai_stok_akhir": 33000,
+                "nilai_penjualan": 20000
+            },
+            {
+                "kode_produk": "JBR-048",
+                "stok_awal": 45,
+                "barang_masuk": 0,
+                "barang_keluar": 31,
+                "stok_akhir": 14,
+                "nilai_stok_akhir": 163800,
+                "nilai_penjualan": 604500
+            },
+            {
+                "kode_produk": "JBR-049",
+                "stok_awal": 10,
+                "barang_masuk": 5,
+                "barang_keluar": 3,
+                "stok_akhir": 12,
+                "nilai_stok_akhir": 36000,
+                "nilai_penjualan": 15000
+            },
+            {
+                "kode_produk": "JBR-050",
+                "stok_awal": 15,
+                "barang_masuk": 0,
+                "barang_keluar": 9,
+                "stok_akhir": 6,
+                "nilai_stok_akhir": 36000,
+                "nilai_penjualan": 90000
+            },
+            {
+                "kode_produk": "JBR-051",
+                "stok_awal": 55,
+                "barang_masuk": 0,
+                "barang_keluar": 30,
+                "stok_akhir": 25,
+                "nilai_stok_akhir": 285000,
+                "nilai_penjualan": 570000
+            },
+            {
+                "kode_produk": "JBR-052",
+                "stok_awal": 60,
+                "barang_masuk": 0,
+                "barang_keluar": 35,
+                "stok_akhir": 25,
+                "nilai_stok_akhir": 75000,
+                "nilai_penjualan": 175000
+            }
+        ],
+        "2025-09": [
+            {
+                "kode_produk": "JBR-001",
+                "stok_awal": 54,
+                "barang_masuk": 70,
+                "barang_keluar": 65,
+                "stok_akhir": 59,
+                "nilai_stok_akhir": 177000,
+                "nilai_penjualan": 325000
+            },
+            {
+                "kode_produk": "JBR-002",
+                "stok_awal": 476,
+                "barang_masuk": 80,
+                "barang_keluar": 366,
+                "stok_akhir": 190,
+                "nilai_stok_akhir": 513000,
+                "nilai_penjualan": 1647000
+            },
+            {
+                "kode_produk": "JBR-003",
+                "stok_awal": 388,
+                "barang_masuk": 180,
+                "barang_keluar": 440,
+                "stok_akhir": 128,
+                "nilai_stok_akhir": 1248000,
+                "nilai_penjualan": 7150000
+            },
+            {
+                "kode_produk": "JBR-004",
+                "stok_awal": 147,
+                "barang_masuk": 440,
+                "barang_keluar": 324,
+                "stok_akhir": 263,
+                "nilai_stok_akhir": 315600,
+                "nilai_penjualan": 648000
+            },
+            {
+                "kode_produk": "JBR-005",
+                "stok_awal": 43,
+                "barang_masuk": 15,
+                "barang_keluar": 37,
+                "stok_akhir": 21,
+                "nilai_stok_akhir": 151200,
+                "nilai_penjualan": 444000
+            },
+            {
+                "kode_produk": "JBR-006",
+                "stok_awal": 159,
+                "barang_masuk": 80,
+                "barang_keluar": 139,
+                "stok_akhir": 100,
+                "nilai_stok_akhir": 1125000,
+                "nilai_penjualan": 2606250
+            },
+            {
+                "kode_produk": "JBR-007",
+                "stok_awal": 86,
+                "barang_masuk": 200,
+                "barang_keluar": 219,
+                "stok_akhir": 67,
+                "nilai_stok_akhir": 201000,
+                "nilai_penjualan": 1095000
+            },
+            {
+                "kode_produk": "JBR-008",
+                "stok_awal": 14,
+                "barang_masuk": 45,
+                "barang_keluar": 39,
+                "stok_akhir": 20,
+                "nilai_stok_akhir": 144000,
+                "nilai_penjualan": 468000
+            },
+            {
+                "kode_produk": "JBR-009",
+                "stok_awal": 55,
+                "barang_masuk": 60,
+                "barang_keluar": 65,
+                "stok_akhir": 50,
+                "nilai_stok_akhir": 210000,
+                "nilai_penjualan": 455000
+            },
+            {
+                "kode_produk": "JBR-010",
+                "stok_awal": 10,
+                "barang_masuk": 50,
+                "barang_keluar": 40,
+                "stok_akhir": 20,
+                "nilai_stok_akhir": 84000,
+                "nilai_penjualan": 280000
+            },
+            {
+                "kode_produk": "JBR-011",
+                "stok_awal": 20,
+                "barang_masuk": 10,
+                "barang_keluar": 11,
+                "stok_akhir": 19,
+                "nilai_stok_akhir": 171000,
+                "nilai_penjualan": 165000
+            },
+            {
+                "kode_produk": "JBR-012",
+                "stok_awal": 118,
+                "barang_masuk": 0,
+                "barang_keluar": 64,
+                "stok_akhir": 54,
+                "nilai_stok_akhir": 48600,
+                "nilai_penjualan": 96000
+            },
+            {
+                "kode_produk": "JBR-013",
+                "stok_awal": 423,
+                "barang_masuk": 150,
+                "barang_keluar": 444,
+                "stok_akhir": 129,
+                "nilai_stok_akhir": 154800,
+                "nilai_penjualan": 888000
+            },
+            {
+                "kode_produk": "JBR-014",
+                "stok_awal": 10,
+                "barang_masuk": 50,
+                "barang_keluar": 32,
+                "stok_akhir": 28,
+                "nilai_stok_akhir": 174552,
+                "nilai_penjualan": 332480
+            },
+            {
+                "kode_produk": "JBR-015",
+                "stok_awal": 19,
+                "barang_masuk": 35,
+                "barang_keluar": 39,
+                "stok_akhir": 15,
+                "nilai_stok_akhir": 175500,
+                "nilai_penjualan": 760500
+            },
+            {
+                "kode_produk": "JBR-016",
+                "stok_awal": 57,
+                "barang_masuk": 60,
+                "barang_keluar": 80,
+                "stok_akhir": 37,
+                "nilai_stok_akhir": 333000,
+                "nilai_penjualan": 1200000
+            },
+            {
+                "kode_produk": "JBR-017",
+                "stok_awal": 21,
+                "barang_masuk": 35,
+                "barang_keluar": 38,
+                "stok_akhir": 18,
+                "nilai_stok_akhir": 54000,
+                "nilai_penjualan": 190000
+            },
+            {
+                "kode_produk": "JBR-018",
+                "stok_awal": 9,
+                "barang_masuk": 0,
+                "barang_keluar": 5,
+                "stok_akhir": 4,
+                "nilai_stok_akhir": 12000,
+                "nilai_penjualan": 25000
+            },
+            {
+                "kode_produk": "JBR-019",
+                "stok_awal": 12,
+                "barang_masuk": 25,
+                "barang_keluar": 23,
+                "stok_akhir": 14,
+                "nilai_stok_akhir": 163800,
+                "nilai_penjualan": 448500
+            },
+            {
+                "kode_produk": "JBR-020",
+                "stok_awal": 22,
+                "barang_masuk": 20,
+                "barang_keluar": 27,
+                "stok_akhir": 15,
+                "nilai_stok_akhir": 135000,
+                "nilai_penjualan": 405000
+            },
+            {
+                "kode_produk": "JBR-021",
+                "stok_awal": 57,
+                "barang_masuk": 25,
+                "barang_keluar": 41,
+                "stok_akhir": 41,
+                "nilai_stok_akhir": 169740,
+                "nilai_penjualan": 282900
+            },
+            {
+                "kode_produk": "JBR-022",
+                "stok_awal": 62,
+                "barang_masuk": 60,
+                "barang_keluar": 81,
+                "stok_akhir": 41,
+                "nilai_stok_akhir": 369000,
+                "nilai_penjualan": 1215000
+            },
+            {
+                "kode_produk": "JBR-023",
+                "stok_awal": 30,
+                "barang_masuk": 30,
+                "barang_keluar": 32,
+                "stok_akhir": 28,
+                "nilai_stok_akhir": 252000,
+                "nilai_penjualan": 480000
+            },
+            {
+                "kode_produk": "JBR-024",
+                "stok_awal": 15,
+                "barang_masuk": 15,
+                "barang_keluar": 14,
+                "stok_akhir": 16,
+                "nilai_stok_akhir": 96000,
+                "nilai_penjualan": 140000
+            },
+            {
+                "kode_produk": "JBR-025",
+                "stok_awal": 45,
+                "barang_masuk": 70,
+                "barang_keluar": 68,
+                "stok_akhir": 47,
+                "nilai_stok_akhir": 549900,
+                "nilai_penjualan": 1326000
+            },
+            {
+                "kode_produk": "JBR-026",
+                "stok_awal": 21,
+                "barang_masuk": 25,
+                "barang_keluar": 27,
+                "stok_akhir": 19,
+                "nilai_stok_akhir": 136800,
+                "nilai_penjualan": 324000
+            },
+            {
+                "kode_produk": "JBR-027",
+                "stok_awal": 49,
+                "barang_masuk": 10,
+                "barang_keluar": 31,
+                "stok_akhir": 28,
+                "nilai_stok_akhir": 766080,
+                "nilai_penjualan": 1413600
+            },
+            {
+                "kode_produk": "JBR-028",
+                "stok_awal": 5,
+                "barang_masuk": 10,
+                "barang_keluar": 7,
+                "stok_akhir": 8,
+                "nilai_stok_akhir": 103200,
+                "nilai_penjualan": 150500
+            },
+            {
+                "kode_produk": "JBR-029",
+                "stok_awal": 56,
+                "barang_masuk": 120,
+                "barang_keluar": 104,
+                "stok_akhir": 72,
+                "nilai_stok_akhir": 302400,
+                "nilai_penjualan": 728000
+            },
+            {
+                "kode_produk": "JBR-030",
+                "stok_awal": 23,
+                "barang_masuk": 35,
+                "barang_keluar": 31,
+                "stok_akhir": 27,
+                "nilai_stok_akhir": 243000,
+                "nilai_penjualan": 465000
+            },
+            {
+                "kode_produk": "JBR-031",
+                "stok_awal": 12,
+                "barang_masuk": 10,
+                "barang_keluar": 11,
+                "stok_akhir": 11,
+                "nilai_stok_akhir": 33000,
+                "nilai_penjualan": 55000
+            },
+            {
+                "kode_produk": "JBR-032",
+                "stok_awal": 23,
+                "barang_masuk": 20,
+                "barang_keluar": 26,
+                "stok_akhir": 17,
+                "nilai_stok_akhir": 51000,
+                "nilai_penjualan": 130000
+            },
+            {
+                "kode_produk": "JBR-033",
+                "stok_awal": 23,
+                "barang_masuk": 35,
+                "barang_keluar": 44,
+                "stok_akhir": 14,
+                "nilai_stok_akhir": 126000,
+                "nilai_penjualan": 660000
+            },
+            {
+                "kode_produk": "JBR-034",
+                "stok_awal": 6,
+                "barang_masuk": 0,
+                "barang_keluar": 3,
+                "stok_akhir": 3,
+                "nilai_stok_akhir": 10800,
+                "nilai_penjualan": 18000
+            },
+            {
+                "kode_produk": "JBR-035",
+                "stok_awal": 24,
+                "barang_masuk": 20,
+                "barang_keluar": 30,
+                "stok_akhir": 14,
+                "nilai_stok_akhir": 163800,
+                "nilai_penjualan": 585000
+            },
+            {
+                "kode_produk": "JBR-036",
+                "stok_awal": 44,
+                "barang_masuk": 25,
+                "barang_keluar": 42,
+                "stok_akhir": 27,
+                "nilai_stok_akhir": 81000,
+                "nilai_penjualan": 210000
+            },
+            {
+                "kode_produk": "JBR-037",
+                "stok_awal": 45,
+                "barang_masuk": 80,
+                "barang_keluar": 66,
+                "stok_akhir": 59,
+                "nilai_stok_akhir": 354000,
+                "nilai_penjualan": 660000
+            },
+            {
+                "kode_produk": "JBR-038",
+                "stok_awal": 44,
+                "barang_masuk": 20,
+                "barang_keluar": 29,
+                "stok_akhir": 35,
+                "nilai_stok_akhir": 315000,
+                "nilai_penjualan": 435000
+            },
+            {
+                "kode_produk": "JBR-039",
+                "stok_awal": 11,
+                "barang_masuk": 0,
+                "barang_keluar": 5,
+                "stok_akhir": 6,
+                "nilai_stok_akhir": 18000,
+                "nilai_penjualan": 25000
+            },
+            {
+                "kode_produk": "JBR-040",
+                "stok_awal": 18,
+                "barang_masuk": 15,
+                "barang_keluar": 17,
+                "stok_akhir": 16,
+                "nilai_stok_akhir": 96000,
+                "nilai_penjualan": 170000
+            },
+            {
+                "kode_produk": "JBR-041",
+                "stok_awal": 40,
+                "barang_masuk": 20,
+                "barang_keluar": 32,
+                "stok_akhir": 28,
+                "nilai_stok_akhir": 84000,
+                "nilai_penjualan": 160000
+            },
+            {
+                "kode_produk": "JBR-042",
+                "stok_awal": 134,
+                "barang_masuk": 40,
+                "barang_keluar": 111,
+                "stok_akhir": 63,
+                "nilai_stok_akhir": 567000,
+                "nilai_penjualan": 1665000
+            },
+            {
+                "kode_produk": "JBR-043",
+                "stok_awal": 34,
+                "barang_masuk": 15,
+                "barang_keluar": 21,
+                "stok_akhir": 28,
+                "nilai_stok_akhir": 84000,
+                "nilai_penjualan": 105000
+            },
+            {
+                "kode_produk": "JBR-044",
+                "stok_awal": 10,
+                "barang_masuk": 20,
+                "barang_keluar": 21,
+                "stok_akhir": 9,
+                "nilai_stok_akhir": 70200,
+                "nilai_penjualan": 273000
+            },
+            {
+                "kode_produk": "JBR-045",
+                "stok_awal": 6,
+                "barang_masuk": 0,
+                "barang_keluar": 4,
+                "stok_akhir": 2,
+                "nilai_stok_akhir": 6000,
+                "nilai_penjualan": 20000
+            },
+            {
+                "kode_produk": "JBR-046",
+                "stok_awal": 7,
+                "barang_masuk": 5,
+                "barang_keluar": 8,
+                "stok_akhir": 4,
+                "nilai_stok_akhir": 12000,
+                "nilai_penjualan": 40000
+            },
+            {
+                "kode_produk": "JBR-047",
+                "stok_awal": 11,
+                "barang_masuk": 0,
+                "barang_keluar": 5,
+                "stok_akhir": 6,
+                "nilai_stok_akhir": 18000,
+                "nilai_penjualan": 25000
+            },
+            {
+                "kode_produk": "JBR-048",
+                "stok_awal": 14,
+                "barang_masuk": 25,
+                "barang_keluar": 27,
+                "stok_akhir": 12,
+                "nilai_stok_akhir": 140400,
+                "nilai_penjualan": 526500
+            },
+            {
+                "kode_produk": "JBR-049",
+                "stok_awal": 12,
+                "barang_masuk": 0,
+                "barang_keluar": 4,
+                "stok_akhir": 8,
+                "nilai_stok_akhir": 24000,
+                "nilai_penjualan": 20000
+            },
+            {
+                "kode_produk": "JBR-050",
+                "stok_awal": 6,
+                "barang_masuk": 5,
+                "barang_keluar": 7,
+                "stok_akhir": 4,
+                "nilai_stok_akhir": 24000,
+                "nilai_penjualan": 70000
+            },
+            {
+                "kode_produk": "JBR-051",
+                "stok_awal": 25,
+                "barang_masuk": 15,
+                "barang_keluar": 29,
+                "stok_akhir": 11,
+                "nilai_stok_akhir": 125400,
+                "nilai_penjualan": 551000
+            },
+            {
+                "kode_produk": "JBR-052",
+                "stok_awal": 25,
+                "barang_masuk": 25,
+                "barang_keluar": 32,
+                "stok_akhir": 18,
+                "nilai_stok_akhir": 54000,
+                "nilai_penjualan": 160000
+            }
+        ],
+        "2025-10": [
+            {
+                "kode_produk": "JBR-001",
+                "stok_awal": 59,
+                "barang_masuk": 80,
+                "barang_keluar": 71,
+                "stok_akhir": 68,
+                "nilai_stok_akhir": 204000,
+                "nilai_penjualan": 355000
+            },
+            {
+                "kode_produk": "JBR-002",
+                "stok_awal": 190,
+                "barang_masuk": 480,
+                "barang_keluar": 448,
+                "stok_akhir": 222,
+                "nilai_stok_akhir": 599400,
+                "nilai_penjualan": 2016000
+            },
+            {
+                "kode_produk": "JBR-003",
+                "stok_awal": 128,
+                "barang_masuk": 560,
+                "barang_keluar": 392,
+                "stok_akhir": 296,
+                "nilai_stok_akhir": 2886000,
+                "nilai_penjualan": 6370000
+            },
+            {
+                "kode_produk": "JBR-004",
+                "stok_awal": 263,
+                "barang_masuk": 400,
+                "barang_keluar": 422,
+                "stok_akhir": 241,
+                "nilai_stok_akhir": 289200,
+                "nilai_penjualan": 844000
+            },
+            {
+                "kode_produk": "JBR-005",
+                "stok_awal": 21,
+                "barang_masuk": 45,
+                "barang_keluar": 45,
+                "stok_akhir": 21,
+                "nilai_stok_akhir": 151200,
+                "nilai_penjualan": 540000
+            },
+            {
+                "kode_produk": "JBR-006",
+                "stok_awal": 100,
+                "barang_masuk": 180,
+                "barang_keluar": 158,
+                "stok_akhir": 122,
+                "nilai_stok_akhir": 1372500,
+                "nilai_penjualan": 2962500
+            },
+            {
+                "kode_produk": "JBR-007",
+                "stok_awal": 67,
+                "barang_masuk": 280,
+                "barang_keluar": 199,
+                "stok_akhir": 148,
+                "nilai_stok_akhir": 444000,
+                "nilai_penjualan": 995000
+            },
+            {
+                "kode_produk": "JBR-008",
+                "stok_awal": 20,
+                "barang_masuk": 50,
+                "barang_keluar": 48,
+                "stok_akhir": 22,
+                "nilai_stok_akhir": 158400,
+                "nilai_penjualan": 576000
+            },
+            {
+                "kode_produk": "JBR-009",
+                "stok_awal": 50,
+                "barang_masuk": 90,
+                "barang_keluar": 75,
+                "stok_akhir": 65,
+                "nilai_stok_akhir": 273000,
+                "nilai_penjualan": 525000
+            },
+            {
+                "kode_produk": "JBR-010",
+                "stok_awal": 20,
+                "barang_masuk": 50,
+                "barang_keluar": 49,
+                "stok_akhir": 21,
+                "nilai_stok_akhir": 88200,
+                "nilai_penjualan": 343000
+            },
+            {
+                "kode_produk": "JBR-011",
+                "stok_awal": 19,
+                "barang_masuk": 0,
+                "barang_keluar": 14,
+                "stok_akhir": 5,
+                "nilai_stok_akhir": 45000,
+                "nilai_penjualan": 210000
+            },
+            {
+                "kode_produk": "JBR-012",
+                "stok_awal": 54,
+                "barang_masuk": 80,
+                "barang_keluar": 78,
+                "stok_akhir": 56,
+                "nilai_stok_akhir": 50400,
+                "nilai_penjualan": 117000
+            },
+            {
+                "kode_produk": "JBR-013",
+                "stok_awal": 129,
+                "barang_masuk": 550,
+                "barang_keluar": 366,
+                "stok_akhir": 313,
+                "nilai_stok_akhir": 375600,
+                "nilai_penjualan": 732000
+            },
+            {
+                "kode_produk": "JBR-014",
+                "stok_awal": 28,
+                "barang_masuk": 40,
+                "barang_keluar": 37,
+                "stok_akhir": 31,
+                "nilai_stok_akhir": 193254,
+                "nilai_penjualan": 384430
+            },
+            {
+                "kode_produk": "JBR-015",
+                "stok_awal": 15,
+                "barang_masuk": 45,
+                "barang_keluar": 36,
+                "stok_akhir": 24,
+                "nilai_stok_akhir": 280800,
+                "nilai_penjualan": 702000
+            },
+            {
+                "kode_produk": "JBR-016",
+                "stok_awal": 37,
+                "barang_masuk": 100,
+                "barang_keluar": 99,
+                "stok_akhir": 38,
+                "nilai_stok_akhir": 342000,
+                "nilai_penjualan": 1485000
+            },
+            {
+                "kode_produk": "JBR-017",
+                "stok_awal": 18,
+                "barang_masuk": 45,
+                "barang_keluar": 39,
+                "stok_akhir": 24,
+                "nilai_stok_akhir": 72000,
+                "nilai_penjualan": 195000
+            },
+            {
+                "kode_produk": "JBR-018",
+                "stok_awal": 4,
+                "barang_masuk": 5,
+                "barang_keluar": 6,
+                "stok_akhir": 3,
+                "nilai_stok_akhir": 9000,
+                "nilai_penjualan": 30000
+            },
+            {
+                "kode_produk": "JBR-019",
+                "stok_awal": 14,
+                "barang_masuk": 30,
+                "barang_keluar": 25,
+                "stok_akhir": 19,
+                "nilai_stok_akhir": 222300,
+                "nilai_penjualan": 487500
+            },
+            {
+                "kode_produk": "JBR-020",
+                "stok_awal": 15,
+                "barang_masuk": 30,
+                "barang_keluar": 28,
+                "stok_akhir": 17,
+                "nilai_stok_akhir": 153000,
+                "nilai_penjualan": 420000
+            },
+            {
+                "kode_produk": "JBR-021",
+                "stok_awal": 41,
+                "barang_masuk": 30,
+                "barang_keluar": 39,
+                "stok_akhir": 32,
+                "nilai_stok_akhir": 132480,
+                "nilai_penjualan": 269100
+            },
+            {
+                "kode_produk": "JBR-022",
+                "stok_awal": 41,
+                "barang_masuk": 90,
+                "barang_keluar": 71,
+                "stok_akhir": 60,
+                "nilai_stok_akhir": 540000,
+                "nilai_penjualan": 1065000
+            },
+            {
+                "kode_produk": "JBR-023",
+                "stok_awal": 28,
+                "barang_masuk": 40,
+                "barang_keluar": 40,
+                "stok_akhir": 28,
+                "nilai_stok_akhir": 252000,
+                "nilai_penjualan": 600000
+            },
+            {
+                "kode_produk": "JBR-024",
+                "stok_awal": 16,
+                "barang_masuk": 15,
+                "barang_keluar": 17,
+                "stok_akhir": 14,
+                "nilai_stok_akhir": 84000,
+                "nilai_penjualan": 170000
+            },
+            {
+                "kode_produk": "JBR-025",
+                "stok_awal": 47,
+                "barang_masuk": 90,
+                "barang_keluar": 96,
+                "stok_akhir": 41,
+                "nilai_stok_akhir": 479700,
+                "nilai_penjualan": 1872000
+            },
+            {
+                "kode_produk": "JBR-026",
+                "stok_awal": 19,
+                "barang_masuk": 35,
+                "barang_keluar": 33,
+                "stok_akhir": 21,
+                "nilai_stok_akhir": 151200,
+                "nilai_penjualan": 396000
+            },
+            {
+                "kode_produk": "JBR-027",
+                "stok_awal": 28,
+                "barang_masuk": 40,
+                "barang_keluar": 35,
+                "stok_akhir": 33,
+                "nilai_stok_akhir": 902880,
+                "nilai_penjualan": 1596000
+            },
+            {
+                "kode_produk": "JBR-028",
+                "stok_awal": 8,
+                "barang_masuk": 10,
+                "barang_keluar": 8,
+                "stok_akhir": 10,
+                "nilai_stok_akhir": 129000,
+                "nilai_penjualan": 172000
+            },
+            {
+                "kode_produk": "JBR-029",
+                "stok_awal": 72,
+                "barang_masuk": 130,
+                "barang_keluar": 122,
+                "stok_akhir": 80,
+                "nilai_stok_akhir": 336000,
+                "nilai_penjualan": 854000
+            },
+            {
+                "kode_produk": "JBR-030",
+                "stok_awal": 27,
+                "barang_masuk": 40,
+                "barang_keluar": 36,
+                "stok_akhir": 31,
+                "nilai_stok_akhir": 279000,
+                "nilai_penjualan": 540000
+            },
+            {
+                "kode_produk": "JBR-031",
+                "stok_awal": 11,
+                "barang_masuk": 10,
+                "barang_keluar": 11,
+                "stok_akhir": 10,
+                "nilai_stok_akhir": 30000,
+                "nilai_penjualan": 55000
+            },
+            {
+                "kode_produk": "JBR-032",
+                "stok_awal": 17,
+                "barang_masuk": 30,
+                "barang_keluar": 32,
+                "stok_akhir": 15,
+                "nilai_stok_akhir": 45000,
+                "nilai_penjualan": 160000
+            },
+            {
+                "kode_produk": "JBR-033",
+                "stok_awal": 14,
+                "barang_masuk": 55,
+                "barang_keluar": 42,
+                "stok_akhir": 27,
+                "nilai_stok_akhir": 243000,
+                "nilai_penjualan": 630000
+            },
+            {
+                "kode_produk": "JBR-034",
+                "stok_awal": 3,
+                "barang_masuk": 10,
+                "barang_keluar": 4,
+                "stok_akhir": 9,
+                "nilai_stok_akhir": 32400,
+                "nilai_penjualan": 24000
+            },
+            {
+                "kode_produk": "JBR-035",
+                "stok_awal": 14,
+                "barang_masuk": 40,
+                "barang_keluar": 33,
+                "stok_akhir": 21,
+                "nilai_stok_akhir": 245700,
+                "nilai_penjualan": 643500
+            },
+            {
+                "kode_produk": "JBR-036",
+                "stok_awal": 27,
+                "barang_masuk": 40,
+                "barang_keluar": 49,
+                "stok_akhir": 18,
+                "nilai_stok_akhir": 54000,
+                "nilai_penjualan": 245000
+            },
+            {
+                "kode_produk": "JBR-037",
+                "stok_awal": 59,
+                "barang_masuk": 80,
+                "barang_keluar": 74,
+                "stok_akhir": 65,
+                "nilai_stok_akhir": 390000,
+                "nilai_penjualan": 740000
+            },
+            {
+                "kode_produk": "JBR-038",
+                "stok_awal": 35,
+                "barang_masuk": 20,
+                "barang_keluar": 36,
+                "stok_akhir": 19,
+                "nilai_stok_akhir": 171000,
+                "nilai_penjualan": 540000
+            },
+            {
+                "kode_produk": "JBR-039",
+                "stok_awal": 6,
+                "barang_masuk": 5,
+                "barang_keluar": 5,
+                "stok_akhir": 6,
+                "nilai_stok_akhir": 18000,
+                "nilai_penjualan": 25000
+            },
+            {
+                "kode_produk": "JBR-040",
+                "stok_awal": 16,
+                "barang_masuk": 20,
+                "barang_keluar": 22,
+                "stok_akhir": 14,
+                "nilai_stok_akhir": 84000,
+                "nilai_penjualan": 220000
+            },
+            {
+                "kode_produk": "JBR-041",
+                "stok_awal": 28,
+                "barang_masuk": 40,
+                "barang_keluar": 44,
+                "stok_akhir": 24,
+                "nilai_stok_akhir": 72000,
+                "nilai_penjualan": 220000
+            },
+            {
+                "kode_produk": "JBR-042",
+                "stok_awal": 63,
+                "barang_masuk": 150,
+                "barang_keluar": 133,
+                "stok_akhir": 80,
+                "nilai_stok_akhir": 720000,
+                "nilai_penjualan": 1995000
+            },
+            {
+                "kode_produk": "JBR-043",
+                "stok_awal": 28,
+                "barang_masuk": 15,
+                "barang_keluar": 26,
+                "stok_akhir": 17,
+                "nilai_stok_akhir": 51000,
+                "nilai_penjualan": 130000
+            },
+            {
+                "kode_produk": "JBR-044",
+                "stok_awal": 9,
+                "barang_masuk": 25,
+                "barang_keluar": 23,
+                "stok_akhir": 11,
+                "nilai_stok_akhir": 85800,
+                "nilai_penjualan": 299000
+            },
+            {
+                "kode_produk": "JBR-045",
+                "stok_awal": 2,
+                "barang_masuk": 10,
+                "barang_keluar": 4,
+                "stok_akhir": 8,
+                "nilai_stok_akhir": 24000,
+                "nilai_penjualan": 20000
+            },
+            {
+                "kode_produk": "JBR-046",
+                "stok_awal": 4,
+                "barang_masuk": 10,
+                "barang_keluar": 9,
+                "stok_akhir": 5,
+                "nilai_stok_akhir": 15000,
+                "nilai_penjualan": 45000
+            },
+            {
+                "kode_produk": "JBR-047",
+                "stok_awal": 6,
+                "barang_masuk": 5,
+                "barang_keluar": 5,
+                "stok_akhir": 6,
+                "nilai_stok_akhir": 18000,
+                "nilai_penjualan": 25000
+            },
+            {
+                "kode_produk": "JBR-048",
+                "stok_awal": 12,
+                "barang_masuk": 35,
+                "barang_keluar": 24,
+                "stok_akhir": 23,
+                "nilai_stok_akhir": 269100,
+                "nilai_penjualan": 468000
+            },
+            {
+                "kode_produk": "JBR-049",
+                "stok_awal": 8,
+                "barang_masuk": 0,
+                "barang_keluar": 4,
+                "stok_akhir": 4,
+                "nilai_stok_akhir": 12000,
+                "nilai_penjualan": 20000
+            },
+            {
+                "kode_produk": "JBR-050",
+                "stok_awal": 4,
+                "barang_masuk": 15,
+                "barang_keluar": 10,
+                "stok_akhir": 9,
+                "nilai_stok_akhir": 54000,
+                "nilai_penjualan": 100000
+            },
+            {
+                "kode_produk": "JBR-051",
+                "stok_awal": 11,
+                "barang_masuk": 40,
+                "barang_keluar": 26,
+                "stok_akhir": 25,
+                "nilai_stok_akhir": 285000,
+                "nilai_penjualan": 494000
+            },
+            {
+                "kode_produk": "JBR-052",
+                "stok_awal": 18,
+                "barang_masuk": 40,
+                "barang_keluar": 32,
+                "stok_akhir": 26,
+                "nilai_stok_akhir": 78000,
+                "nilai_penjualan": 160000
+            }
+        ],
+        "2025-11": [
+            {
+                "kode_produk": "JBR-001",
+                "stok_awal": 68,
+                "barang_masuk": 110,
+                "barang_keluar": 118,
+                "stok_akhir": 60,
+                "nilai_stok_akhir": 180000,
+                "nilai_penjualan": 590000
+            },
+            {
+                "kode_produk": "JBR-002",
+                "stok_awal": 222,
+                "barang_masuk": 620,
+                "barang_keluar": 587,
+                "stok_akhir": 255,
+                "nilai_stok_akhir": 688500,
+                "nilai_penjualan": 2641500
+            },
+            {
+                "kode_produk": "JBR-003",
+                "stok_awal": 296,
+                "barang_masuk": 550,
+                "barang_keluar": 486,
+                "stok_akhir": 360,
+                "nilai_stok_akhir": 3510000,
+                "nilai_penjualan": 7897500
+            },
+            {
+                "kode_produk": "JBR-004",
+                "stok_awal": 241,
+                "barang_masuk": 600,
+                "barang_keluar": 576,
+                "stok_akhir": 265,
+                "nilai_stok_akhir": 318000,
+                "nilai_penjualan": 1152000
+            },
+            {
+                "kode_produk": "JBR-005",
+                "stok_awal": 21,
+                "barang_masuk": 65,
+                "barang_keluar": 45,
+                "stok_akhir": 41,
+                "nilai_stok_akhir": 295200,
+                "nilai_penjualan": 540000
+            },
+            {
+                "kode_produk": "JBR-006",
+                "stok_awal": 122,
+                "barang_masuk": 210,
+                "barang_keluar": 194,
+                "stok_akhir": 138,
+                "nilai_stok_akhir": 1552500,
+                "nilai_penjualan": 3637500
+            },
+            {
+                "kode_produk": "JBR-007",
+                "stok_awal": 148,
+                "barang_masuk": 270,
+                "barang_keluar": 241,
+                "stok_akhir": 177,
+                "nilai_stok_akhir": 531000,
+                "nilai_penjualan": 1205000
+            },
+            {
+                "kode_produk": "JBR-008",
+                "stok_awal": 22,
+                "barang_masuk": 60,
+                "barang_keluar": 44,
+                "stok_akhir": 38,
+                "nilai_stok_akhir": 273600,
+                "nilai_penjualan": 528000
+            },
+            {
+                "kode_produk": "JBR-009",
+                "stok_awal": 65,
+                "barang_masuk": 110,
+                "barang_keluar": 89,
+                "stok_akhir": 86,
+                "nilai_stok_akhir": 361200,
+                "nilai_penjualan": 623000
+            },
+            {
+                "kode_produk": "JBR-010",
+                "stok_awal": 21,
+                "barang_masuk": 60,
+                "barang_keluar": 43,
+                "stok_akhir": 38,
+                "nilai_stok_akhir": 159600,
+                "nilai_penjualan": 301000
+            },
+            {
+                "kode_produk": "JBR-011",
+                "stok_awal": 5,
+                "barang_masuk": 20,
+                "barang_keluar": 12,
+                "stok_akhir": 13,
+                "nilai_stok_akhir": 117000,
+                "nilai_penjualan": 180000
+            },
+            {
+                "kode_produk": "JBR-012",
+                "stok_awal": 56,
+                "barang_masuk": 110,
+                "barang_keluar": 100,
+                "stok_akhir": 66,
+                "nilai_stok_akhir": 59400,
+                "nilai_penjualan": 150000
+            },
+            {
+                "kode_produk": "JBR-013",
+                "stok_awal": 313,
+                "barang_masuk": 520,
+                "barang_keluar": 470,
+                "stok_akhir": 363,
+                "nilai_stok_akhir": 435600,
+                "nilai_penjualan": 940000
+            },
+            {
+                "kode_produk": "JBR-014",
+                "stok_awal": 31,
+                "barang_masuk": 50,
+                "barang_keluar": 52,
+                "stok_akhir": 29,
+                "nilai_stok_akhir": 180786,
+                "nilai_penjualan": 540280
+            },
+            {
+                "kode_produk": "JBR-015",
+                "stok_awal": 24,
+                "barang_masuk": 55,
+                "barang_keluar": 46,
+                "stok_akhir": 33,
+                "nilai_stok_akhir": 386100,
+                "nilai_penjualan": 897000
+            },
+            {
+                "kode_produk": "JBR-016",
+                "stok_awal": 38,
+                "barang_masuk": 130,
+                "barang_keluar": 103,
+                "stok_akhir": 65,
+                "nilai_stok_akhir": 585000,
+                "nilai_penjualan": 1545000
+            },
+            {
+                "kode_produk": "JBR-017",
+                "stok_awal": 24,
+                "barang_masuk": 60,
+                "barang_keluar": 42,
+                "stok_akhir": 42,
+                "nilai_stok_akhir": 126000,
+                "nilai_penjualan": 210000
+            },
+            {
+                "kode_produk": "JBR-018",
+                "stok_awal": 3,
+                "barang_masuk": 10,
+                "barang_keluar": 7,
+                "stok_akhir": 6,
+                "nilai_stok_akhir": 18000,
+                "nilai_penjualan": 35000
+            },
+            {
+                "kode_produk": "JBR-019",
+                "stok_awal": 19,
+                "barang_masuk": 35,
+                "barang_keluar": 33,
+                "stok_akhir": 21,
+                "nilai_stok_akhir": 245700,
+                "nilai_penjualan": 643500
+            },
+            {
+                "kode_produk": "JBR-020",
+                "stok_awal": 17,
+                "barang_masuk": 40,
+                "barang_keluar": 33,
+                "stok_akhir": 24,
+                "nilai_stok_akhir": 216000,
+                "nilai_penjualan": 495000
+            },
+            {
+                "kode_produk": "JBR-021",
+                "stok_awal": 32,
+                "barang_masuk": 50,
+                "barang_keluar": 47,
+                "stok_akhir": 35,
+                "nilai_stok_akhir": 144900,
+                "nilai_penjualan": 324300
+            },
+            {
+                "kode_produk": "JBR-022",
+                "stok_awal": 60,
+                "barang_masuk": 110,
+                "barang_keluar": 116,
+                "stok_akhir": 54,
+                "nilai_stok_akhir": 486000,
+                "nilai_penjualan": 1740000
+            },
+            {
+                "kode_produk": "JBR-023",
+                "stok_awal": 28,
+                "barang_masuk": 55,
+                "barang_keluar": 52,
+                "stok_akhir": 31,
+                "nilai_stok_akhir": 279000,
+                "nilai_penjualan": 780000
+            },
+            {
+                "kode_produk": "JBR-024",
+                "stok_awal": 14,
+                "barang_masuk": 25,
+                "barang_keluar": 24,
+                "stok_akhir": 15,
+                "nilai_stok_akhir": 90000,
+                "nilai_penjualan": 240000
+            },
+            {
+                "kode_produk": "JBR-025",
+                "stok_awal": 41,
+                "barang_masuk": 130,
+                "barang_keluar": 84,
+                "stok_akhir": 87,
+                "nilai_stok_akhir": 1017900,
+                "nilai_penjualan": 1638000
+            },
+            {
+                "kode_produk": "JBR-026",
+                "stok_awal": 21,
+                "barang_masuk": 40,
+                "barang_keluar": 32,
+                "stok_akhir": 29,
+                "nilai_stok_akhir": 208800,
+                "nilai_penjualan": 384000
+            },
+            {
+                "kode_produk": "JBR-027",
+                "stok_awal": 33,
+                "barang_masuk": 55,
+                "barang_keluar": 52,
+                "stok_akhir": 36,
+                "nilai_stok_akhir": 984960,
+                "nilai_penjualan": 2371200
+            },
+            {
+                "kode_produk": "JBR-028",
+                "stok_awal": 10,
+                "barang_masuk": 10,
+                "barang_keluar": 10,
+                "stok_akhir": 10,
+                "nilai_stok_akhir": 129000,
+                "nilai_penjualan": 215000
+            },
+            {
+                "kode_produk": "JBR-029",
+                "stok_awal": 80,
+                "barang_masuk": 180,
+                "barang_keluar": 149,
+                "stok_akhir": 111,
+                "nilai_stok_akhir": 466200,
+                "nilai_penjualan": 1043000
+            },
+            {
+                "kode_produk": "JBR-030",
+                "stok_awal": 31,
+                "barang_masuk": 55,
+                "barang_keluar": 47,
+                "stok_akhir": 39,
+                "nilai_stok_akhir": 351000,
+                "nilai_penjualan": 705000
+            },
+            {
+                "kode_produk": "JBR-031",
+                "stok_awal": 10,
+                "barang_masuk": 15,
+                "barang_keluar": 13,
+                "stok_akhir": 12,
+                "nilai_stok_akhir": 36000,
+                "nilai_penjualan": 65000
+            },
+            {
+                "kode_produk": "JBR-032",
+                "stok_awal": 15,
+                "barang_masuk": 45,
+                "barang_keluar": 33,
+                "stok_akhir": 27,
+                "nilai_stok_akhir": 81000,
+                "nilai_penjualan": 165000
+            },
+            {
+                "kode_produk": "JBR-033",
+                "stok_awal": 27,
+                "barang_masuk": 60,
+                "barang_keluar": 43,
+                "stok_akhir": 44,
+                "nilai_stok_akhir": 396000,
+                "nilai_penjualan": 645000
+            },
+            {
+                "kode_produk": "JBR-034",
+                "stok_awal": 9,
+                "barang_masuk": 0,
+                "barang_keluar": 5,
+                "stok_akhir": 4,
+                "nilai_stok_akhir": 14400,
+                "nilai_penjualan": 30000
+            },
+            {
+                "kode_produk": "JBR-035",
+                "stok_awal": 21,
+                "barang_masuk": 45,
+                "barang_keluar": 40,
+                "stok_akhir": 26,
+                "nilai_stok_akhir": 304200,
+                "nilai_penjualan": 780000
+            },
+            {
+                "kode_produk": "JBR-036",
+                "stok_awal": 18,
+                "barang_masuk": 70,
+                "barang_keluar": 46,
+                "stok_akhir": 42,
+                "nilai_stok_akhir": 126000,
+                "nilai_penjualan": 230000
+            },
+            {
+                "kode_produk": "JBR-037",
+                "stok_awal": 65,
+                "barang_masuk": 110,
+                "barang_keluar": 114,
+                "stok_akhir": 61,
+                "nilai_stok_akhir": 366000,
+                "nilai_penjualan": 1140000
+            },
+            {
+                "kode_produk": "JBR-038",
+                "stok_awal": 19,
+                "barang_masuk": 50,
+                "barang_keluar": 33,
+                "stok_akhir": 36,
+                "nilai_stok_akhir": 324000,
+                "nilai_penjualan": 495000
+            },
+            {
+                "kode_produk": "JBR-039",
+                "stok_awal": 6,
+                "barang_masuk": 10,
+                "barang_keluar": 6,
+                "stok_akhir": 10,
+                "nilai_stok_akhir": 30000,
+                "nilai_penjualan": 30000
+            },
+            {
+                "kode_produk": "JBR-040",
+                "stok_awal": 14,
+                "barang_masuk": 30,
+                "barang_keluar": 22,
+                "stok_akhir": 22,
+                "nilai_stok_akhir": 132000,
+                "nilai_penjualan": 220000
+            },
+            {
+                "kode_produk": "JBR-041",
+                "stok_awal": 24,
+                "barang_masuk": 55,
+                "barang_keluar": 49,
+                "stok_akhir": 30,
+                "nilai_stok_akhir": 90000,
+                "nilai_penjualan": 245000
+            },
+            {
+                "kode_produk": "JBR-042",
+                "stok_awal": 80,
+                "barang_masuk": 170,
+                "barang_keluar": 163,
+                "stok_akhir": 87,
+                "nilai_stok_akhir": 783000,
+                "nilai_penjualan": 2445000
+            },
+            {
+                "kode_produk": "JBR-043",
+                "stok_awal": 17,
+                "barang_masuk": 35,
+                "barang_keluar": 32,
+                "stok_akhir": 20,
+                "nilai_stok_akhir": 60000,
+                "nilai_penjualan": 160000
+            },
+            {
+                "kode_produk": "JBR-044",
+                "stok_awal": 11,
+                "barang_masuk": 30,
+                "barang_keluar": 21,
+                "stok_akhir": 20,
+                "nilai_stok_akhir": 156000,
+                "nilai_penjualan": 273000
+            },
+            {
+                "kode_produk": "JBR-045",
+                "stok_awal": 8,
+                "barang_masuk": 5,
+                "barang_keluar": 5,
+                "stok_akhir": 8,
+                "nilai_stok_akhir": 24000,
+                "nilai_penjualan": 25000
+            },
+            {
+                "kode_produk": "JBR-046",
+                "stok_awal": 5,
+                "barang_masuk": 15,
+                "barang_keluar": 11,
+                "stok_akhir": 9,
+                "nilai_stok_akhir": 27000,
+                "nilai_penjualan": 55000
+            },
+            {
+                "kode_produk": "JBR-047",
+                "stok_awal": 6,
+                "barang_masuk": 10,
+                "barang_keluar": 5,
+                "stok_akhir": 11,
+                "nilai_stok_akhir": 33000,
+                "nilai_penjualan": 25000
+            },
+            {
+                "kode_produk": "JBR-048",
+                "stok_awal": 23,
+                "barang_masuk": 35,
+                "barang_keluar": 34,
+                "stok_akhir": 24,
+                "nilai_stok_akhir": 280800,
+                "nilai_penjualan": 663000
+            },
+            {
+                "kode_produk": "JBR-049",
+                "stok_awal": 4,
+                "barang_masuk": 10,
+                "barang_keluar": 5,
+                "stok_akhir": 9,
+                "nilai_stok_akhir": 27000,
+                "nilai_penjualan": 25000
+            },
+            {
+                "kode_produk": "JBR-050",
+                "stok_awal": 9,
+                "barang_masuk": 10,
+                "barang_keluar": 11,
+                "stok_akhir": 8,
+                "nilai_stok_akhir": 48000,
+                "nilai_penjualan": 110000
+            },
+            {
+                "kode_produk": "JBR-051",
+                "stok_awal": 25,
+                "barang_masuk": 40,
+                "barang_keluar": 33,
+                "stok_akhir": 32,
+                "nilai_stok_akhir": 364800,
+                "nilai_penjualan": 627000
+            },
+            {
+                "kode_produk": "JBR-052",
+                "stok_awal": 26,
+                "barang_masuk": 45,
+                "barang_keluar": 36,
+                "stok_akhir": 35,
+                "nilai_stok_akhir": 105000,
+                "nilai_penjualan": 180000
+            }
+        ],
+        "2025-12": [
+            {
+                "kode_produk": "JBR-001",
+                "stok_awal": 60,
+                "barang_masuk": 110,
+                "barang_keluar": 118,
+                "stok_akhir": 52,
+                "nilai_stok_akhir": 156000,
+                "nilai_penjualan": 590000
+            },
+            {
+                "kode_produk": "JBR-002",
+                "stok_awal": 255,
+                "barang_masuk": 560,
+                "barang_keluar": 702,
+                "stok_akhir": 113,
+                "nilai_stok_akhir": 305100,
+                "nilai_penjualan": 3159000
+            },
+            {
+                "kode_produk": "JBR-003",
+                "stok_awal": 360,
+                "barang_masuk": 450,
+                "barang_keluar": 616,
+                "stok_akhir": 194,
+                "nilai_stok_akhir": 1891500,
+                "nilai_penjualan": 10010000
+            },
+            {
+                "kode_produk": "JBR-004",
+                "stok_awal": 265,
+                "barang_masuk": 550,
+                "barang_keluar": 726,
+                "stok_akhir": 89,
+                "nilai_stok_akhir": 106800,
+                "nilai_penjualan": 1452000
+            },
+            {
+                "kode_produk": "JBR-005",
+                "stok_awal": 41,
+                "barang_masuk": 45,
+                "barang_keluar": 73,
+                "stok_akhir": 13,
+                "nilai_stok_akhir": 93600,
+                "nilai_penjualan": 876000
+            },
+            {
+                "kode_produk": "JBR-006",
+                "stok_awal": 138,
+                "barang_masuk": 190,
+                "barang_keluar": 269,
+                "stok_akhir": 59,
+                "nilai_stok_akhir": 663750,
+                "nilai_penjualan": 5043750
+            },
+            {
+                "kode_produk": "JBR-007",
+                "stok_awal": 177,
+                "barang_masuk": 230,
+                "barang_keluar": 308,
+                "stok_akhir": 99,
+                "nilai_stok_akhir": 297000,
+                "nilai_penjualan": 1540000
+            },
+            {
+                "kode_produk": "JBR-008",
+                "stok_awal": 38,
+                "barang_masuk": 45,
+                "barang_keluar": 56,
+                "stok_akhir": 27,
+                "nilai_stok_akhir": 194400,
+                "nilai_penjualan": 672000
+            },
+            {
+                "kode_produk": "JBR-009",
+                "stok_awal": 86,
+                "barang_masuk": 80,
+                "barang_keluar": 144,
+                "stok_akhir": 22,
+                "nilai_stok_akhir": 92400,
+                "nilai_penjualan": 1008000
+            },
+            {
+                "kode_produk": "JBR-010",
+                "stok_awal": 38,
+                "barang_masuk": 45,
+                "barang_keluar": 59,
+                "stok_akhir": 24,
+                "nilai_stok_akhir": 100800,
+                "nilai_penjualan": 413000
+            },
+            {
+                "kode_produk": "JBR-011",
+                "stok_awal": 13,
+                "barang_masuk": 10,
+                "barang_keluar": 18,
+                "stok_akhir": 5,
+                "nilai_stok_akhir": 45000,
+                "nilai_penjualan": 270000
+            },
+            {
+                "kode_produk": "JBR-012",
+                "stok_awal": 66,
+                "barang_masuk": 100,
+                "barang_keluar": 110,
+                "stok_akhir": 56,
+                "nilai_stok_akhir": 50400,
+                "nilai_penjualan": 165000
+            },
+            {
+                "kode_produk": "JBR-013",
+                "stok_awal": 363,
+                "barang_masuk": 450,
+                "barang_keluar": 565,
+                "stok_akhir": 248,
+                "nilai_stok_akhir": 297600,
+                "nilai_penjualan": 1130000
+            },
+            {
+                "kode_produk": "JBR-014",
+                "stok_awal": 29,
+                "barang_masuk": 55,
+                "barang_keluar": 56,
+                "stok_akhir": 28,
+                "nilai_stok_akhir": 174552,
+                "nilai_penjualan": 581840
+            },
+            {
+                "kode_produk": "JBR-015",
+                "stok_awal": 33,
+                "barang_masuk": 45,
+                "barang_keluar": 54,
+                "stok_akhir": 24,
+                "nilai_stok_akhir": 280800,
+                "nilai_penjualan": 1053000
+            },
+            {
+                "kode_produk": "JBR-016",
+                "stok_awal": 65,
+                "barang_masuk": 110,
+                "barang_keluar": 129,
+                "stok_akhir": 46,
+                "nilai_stok_akhir": 414000,
+                "nilai_penjualan": 1935000
+            },
+            {
+                "kode_produk": "JBR-017",
+                "stok_awal": 42,
+                "barang_masuk": 40,
+                "barang_keluar": 49,
+                "stok_akhir": 33,
+                "nilai_stok_akhir": 99000,
+                "nilai_penjualan": 245000
+            },
+            {
+                "kode_produk": "JBR-018",
+                "stok_awal": 6,
+                "barang_masuk": 10,
+                "barang_keluar": 7,
+                "stok_akhir": 9,
+                "nilai_stok_akhir": 27000,
+                "nilai_penjualan": 35000
+            },
+            {
+                "kode_produk": "JBR-019",
+                "stok_awal": 21,
+                "barang_masuk": 35,
+                "barang_keluar": 38,
+                "stok_akhir": 18,
+                "nilai_stok_akhir": 210600,
+                "nilai_penjualan": 741000
+            },
+            {
+                "kode_produk": "JBR-020",
+                "stok_awal": 24,
+                "barang_masuk": 35,
+                "barang_keluar": 49,
+                "stok_akhir": 10,
+                "nilai_stok_akhir": 90000,
+                "nilai_penjualan": 735000
+            },
+            {
+                "kode_produk": "JBR-021",
+                "stok_awal": 35,
+                "barang_masuk": 50,
+                "barang_keluar": 65,
+                "stok_akhir": 20,
+                "nilai_stok_akhir": 82800,
+                "nilai_penjualan": 448500
+            },
+            {
+                "kode_produk": "JBR-022",
+                "stok_awal": 54,
+                "barang_masuk": 120,
+                "barang_keluar": 136,
+                "stok_akhir": 38,
+                "nilai_stok_akhir": 342000,
+                "nilai_penjualan": 2040000
+            },
+            {
+                "kode_produk": "JBR-023",
+                "stok_awal": 31,
+                "barang_masuk": 55,
+                "barang_keluar": 53,
+                "stok_akhir": 33,
+                "nilai_stok_akhir": 297000,
+                "nilai_penjualan": 795000
+            },
+            {
+                "kode_produk": "JBR-024",
+                "stok_awal": 15,
+                "barang_masuk": 25,
+                "barang_keluar": 30,
+                "stok_akhir": 10,
+                "nilai_stok_akhir": 60000,
+                "nilai_penjualan": 300000
+            },
+            {
+                "kode_produk": "JBR-025",
+                "stok_awal": 87,
+                "barang_masuk": 80,
+                "barang_keluar": 133,
+                "stok_akhir": 34,
+                "nilai_stok_akhir": 397800,
+                "nilai_penjualan": 2593500
+            },
+            {
+                "kode_produk": "JBR-026",
+                "stok_awal": 29,
+                "barang_masuk": 35,
+                "barang_keluar": 50,
+                "stok_akhir": 14,
+                "nilai_stok_akhir": 100800,
+                "nilai_penjualan": 600000
+            },
+            {
+                "kode_produk": "JBR-027",
+                "stok_awal": 36,
+                "barang_masuk": 50,
+                "barang_keluar": 60,
+                "stok_akhir": 26,
+                "nilai_stok_akhir": 711360,
+                "nilai_penjualan": 2736000
+            },
+            {
+                "kode_produk": "JBR-028",
+                "stok_awal": 10,
+                "barang_masuk": 10,
+                "barang_keluar": 12,
+                "stok_akhir": 8,
+                "nilai_stok_akhir": 103200,
+                "nilai_penjualan": 258000
+            },
+            {
+                "kode_produk": "JBR-029",
+                "stok_awal": 111,
+                "barang_masuk": 140,
+                "barang_keluar": 199,
+                "stok_akhir": 52,
+                "nilai_stok_akhir": 218400,
+                "nilai_penjualan": 1393000
+            },
+            {
+                "kode_produk": "JBR-030",
+                "stok_awal": 39,
+                "barang_masuk": 45,
+                "barang_keluar": 52,
+                "stok_akhir": 32,
+                "nilai_stok_akhir": 288000,
+                "nilai_penjualan": 780000
+            },
+            {
+                "kode_produk": "JBR-031",
+                "stok_awal": 12,
+                "barang_masuk": 15,
+                "barang_keluar": 14,
+                "stok_akhir": 13,
+                "nilai_stok_akhir": 39000,
+                "nilai_penjualan": 70000
+            },
+            {
+                "kode_produk": "JBR-032",
+                "stok_awal": 27,
+                "barang_masuk": 30,
+                "barang_keluar": 39,
+                "stok_akhir": 18,
+                "nilai_stok_akhir": 54000,
+                "nilai_penjualan": 195000
+            },
+            {
+                "kode_produk": "JBR-033",
+                "stok_awal": 44,
+                "barang_masuk": 40,
+                "barang_keluar": 55,
+                "stok_akhir": 29,
+                "nilai_stok_akhir": 261000,
+                "nilai_penjualan": 825000
+            },
+            {
+                "kode_produk": "JBR-034",
+                "stok_awal": 4,
+                "barang_masuk": 10,
+                "barang_keluar": 7,
+                "stok_akhir": 7,
+                "nilai_stok_akhir": 25200,
+                "nilai_penjualan": 42000
+            },
+            {
+                "kode_produk": "JBR-035",
+                "stok_awal": 26,
+                "barang_masuk": 40,
+                "barang_keluar": 47,
+                "stok_akhir": 19,
+                "nilai_stok_akhir": 222300,
+                "nilai_penjualan": 916500
+            },
+            {
+                "kode_produk": "JBR-036",
+                "stok_awal": 42,
+                "barang_masuk": 40,
+                "barang_keluar": 62,
+                "stok_akhir": 20,
+                "nilai_stok_akhir": 60000,
+                "nilai_penjualan": 310000
+            },
+            {
+                "kode_produk": "JBR-037",
+                "stok_awal": 61,
+                "barang_masuk": 110,
+                "barang_keluar": 129,
+                "stok_akhir": 42,
+                "nilai_stok_akhir": 252000,
+                "nilai_penjualan": 1290000
+            },
+            {
+                "kode_produk": "JBR-038",
+                "stok_awal": 36,
+                "barang_masuk": 30,
+                "barang_keluar": 48,
+                "stok_akhir": 18,
+                "nilai_stok_akhir": 162000,
+                "nilai_penjualan": 720000
+            },
+            {
+                "kode_produk": "JBR-039",
+                "stok_awal": 10,
+                "barang_masuk": 5,
+                "barang_keluar": 8,
+                "stok_akhir": 7,
+                "nilai_stok_akhir": 21000,
+                "nilai_penjualan": 40000
+            },
+            {
+                "kode_produk": "JBR-040",
+                "stok_awal": 22,
+                "barang_masuk": 20,
+                "barang_keluar": 28,
+                "stok_akhir": 14,
+                "nilai_stok_akhir": 84000,
+                "nilai_penjualan": 280000
+            },
+            {
+                "kode_produk": "JBR-041",
+                "stok_awal": 30,
+                "barang_masuk": 55,
+                "barang_keluar": 66,
+                "stok_akhir": 19,
+                "nilai_stok_akhir": 57000,
+                "nilai_penjualan": 330000
+            },
+            {
+                "kode_produk": "JBR-042",
+                "stok_awal": 87,
+                "barang_masuk": 160,
+                "barang_keluar": 215,
+                "stok_akhir": 32,
+                "nilai_stok_akhir": 288000,
+                "nilai_penjualan": 3225000
+            },
+            {
+                "kode_produk": "JBR-043",
+                "stok_awal": 20,
+                "barang_masuk": 35,
+                "barang_keluar": 36,
+                "stok_akhir": 19,
+                "nilai_stok_akhir": 57000,
+                "nilai_penjualan": 180000
+            },
+            {
+                "kode_produk": "JBR-044",
+                "stok_awal": 20,
+                "barang_masuk": 20,
+                "barang_keluar": 33,
+                "stok_akhir": 7,
+                "nilai_stok_akhir": 54600,
+                "nilai_penjualan": 429000
+            },
+            {
+                "kode_produk": "JBR-045",
+                "stok_awal": 8,
+                "barang_masuk": 5,
+                "barang_keluar": 7,
+                "stok_akhir": 6,
+                "nilai_stok_akhir": 18000,
+                "nilai_penjualan": 35000
+            },
+            {
+                "kode_produk": "JBR-046",
+                "stok_awal": 9,
+                "barang_masuk": 10,
+                "barang_keluar": 13,
+                "stok_akhir": 6,
+                "nilai_stok_akhir": 18000,
+                "nilai_penjualan": 65000
+            },
+            {
+                "kode_produk": "JBR-047",
+                "stok_awal": 11,
+                "barang_masuk": 0,
+                "barang_keluar": 8,
+                "stok_akhir": 3,
+                "nilai_stok_akhir": 9000,
+                "nilai_penjualan": 40000
+            },
+            {
+                "kode_produk": "JBR-048",
+                "stok_awal": 24,
+                "barang_masuk": 35,
+                "barang_keluar": 48,
+                "stok_akhir": 11,
+                "nilai_stok_akhir": 128700,
+                "nilai_penjualan": 936000
+            },
+            {
+                "kode_produk": "JBR-049",
+                "stok_awal": 9,
+                "barang_masuk": 0,
+                "barang_keluar": 7,
+                "stok_akhir": 2,
+                "nilai_stok_akhir": 6000,
+                "nilai_penjualan": 35000
+            },
+            {
+                "kode_produk": "JBR-050",
+                "stok_awal": 8,
+                "barang_masuk": 10,
+                "barang_keluar": 12,
+                "stok_akhir": 6,
+                "nilai_stok_akhir": 36000,
+                "nilai_penjualan": 120000
+            },
+            {
+                "kode_produk": "JBR-051",
+                "stok_awal": 32,
+                "barang_masuk": 30,
+                "barang_keluar": 41,
+                "stok_akhir": 21,
+                "nilai_stok_akhir": 239400,
+                "nilai_penjualan": 779000
+            },
+            {
+                "kode_produk": "JBR-052",
+                "stok_awal": 35,
+                "barang_masuk": 35,
+                "barang_keluar": 44,
+                "stok_akhir": 26,
+                "nilai_stok_akhir": 78000,
+                "nilai_penjualan": 220000
+            }
+        ]
+    }
+}

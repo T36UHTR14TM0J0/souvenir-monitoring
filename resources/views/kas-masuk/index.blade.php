@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Pencairan Saldo & Modal')
+@section('title', 'Kas Masuk')
 
 @push('styles')
 <style>
@@ -415,7 +415,7 @@
     {{-- HEADER (SAMA PERSIS KONSEP KATALOG SOUVENIR) --}}
     <x-page-header
         icon="fas fa-hand-holding-dollar"
-        title="Pencairan Saldo & Modal"
+        title="Kas Masuk"
         subtitle="Pencatatan pencairan saldo marketplace, setoran modal harian (Debit), dan pemasukan kas toko lainnya."
     />
 
@@ -784,7 +784,7 @@
             <div class="modal-header border-bottom py-3 px-4" style="background: linear-gradient(135deg, #26476f 0%, #1f3a5c 100%); color: #ffffff;">
                 <div class="d-flex align-items-center gap-2">
                     <i class="fas fa-filter fa-lg"></i>
-                    <h5 class="modal-title fw-bold fs-6 mb-0 text-white" id="modalFilterKasMasukLabel">Filter Pencairan Saldo &amp; Modal</h5>
+                    <h5 class="modal-title fw-bold fs-6 mb-0 text-white" id="modalFilterKasMasukLabel">Filter Kas Masuk</h5>
                 </div>
                 <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>

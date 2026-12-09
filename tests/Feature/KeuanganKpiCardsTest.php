@@ -153,7 +153,7 @@ class KeuanganKpiCardsTest extends TestCase
         $response->assertViewHas('totalKasbonBulanIni', 500000.0);
         $response->assertViewHas('totalBulanIni', 10000000.0);
 
-        $response->assertSeeText('Pengeluaran Toko & Bahan');
+        $response->assertSeeText('Kas Keluar');
         $response->assertSee('Modal Bahan (Oktober 2026)');
         $response->assertSee('4.500.000');
         $response->assertSee('2.000.000');

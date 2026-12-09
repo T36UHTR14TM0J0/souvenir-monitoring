@@ -11,6 +11,7 @@ use Barryvdh\DomPDF\Facade\Pdf;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 use Maatwebsite\Excel\Facades\Excel;
 use Spatie\Permission\Models\Permission;
@@ -31,11 +32,11 @@ class LaporanKeuanganController extends Controller
     {
         $tab = $this->resolveAuthorizedTab($request);
         $bulan = $request->get('bulan', 'all');   // 1-12 atau 'all'
-        $tahun = (int) $request->get('tahun', now()->year);
+        $tahunList = $this->getTahunList();
+        $tahun = $this->resolveDefaultYear($request, $tahunList);
 
         $data = $this->resolveTabData($tab, $bulan, $tahun);
 
-        $tahunList = $this->getTahunList();
         $bulanList = $this->getBulanList();
 
         return view('laporan.keuangan', array_merge($data, compact(
@@ -50,7 +51,7 @@ class LaporanKeuanganController extends Controller
     {
         $tab = $this->resolveAuthorizedTab($request);
         $bulan = $request->get('bulan', 'all');
-        $tahun = (int) $request->get('tahun', now()->year);
+        $tahun = $this->resolveDefaultYear($request, $this->getTahunList());
 
         $data = $this->resolveTabData($tab, $bulan, $tahun);
         $bulanList = $this->getBulanList();
@@ -74,7 +75,7 @@ class LaporanKeuanganController extends Controller
     {
         $tab = $this->resolveAuthorizedTab($request);
         $bulan = $request->get('bulan', 'all');
-        $tahun = (int) $request->get('tahun', now()->year);
+        $tahun = $this->resolveDefaultYear($request, $this->getTahunList());
 
         $data = $this->resolveTabData($tab, $bulan, $tahun);
         $rows = $this->transformToExcelRows($tab, $data);
@@ -99,7 +100,7 @@ class LaporanKeuanganController extends Controller
     public function exportExcelFormatKlien(Request $request)
     {
         $bulan = $request->get('bulan', 'all');
-        $tahun = (int) $request->get('tahun', now()->year);
+        $tahun = $this->resolveDefaultYear($request, $this->getTahunList());
         $bulanList = $this->getBulanList();
 
         $labelPeriode = $bulan === 'all'
@@ -576,6 +577,23 @@ class LaporanKeuanganController extends Controller
             'kasbon' => 'Kasbon-Tim',
             default => 'Laba-Rugi',
         };
+    }
+
+    /**
+     * Tentukan tahun default: gunakan tahun dari request jika ada,
+     * atau tahun berjalan jika tersedia datanya, jika tidak gunakan tahun terbaru di database.
+     */
+    private function resolveDefaultYear(Request $request, Collection $tahunList): int
+    {
+        if ($request->filled('tahun')) {
+            return (int) $request->get('tahun');
+        }
+
+        if ($tahunList->contains((int) now()->year)) {
+            return (int) now()->year;
+        }
+
+        return (int) ($tahunList->first() ?? now()->year);
     }
 
     private function getTahunList()

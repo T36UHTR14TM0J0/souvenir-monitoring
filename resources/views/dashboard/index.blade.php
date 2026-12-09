@@ -996,19 +996,24 @@
                     </div>
                 </div>
 
-                {{-- Segmented Control Mode Grafik --}}
-                <div class="chart-mode-group">
-                    <button type="button" class="chart-mode-btn active" data-chart-mode="utama">
-                        <i class="fas fa-layer-group"></i>
-                        <span>Omzet &amp; Laba</span>
-                    </button>
-                    <button type="button" class="chart-mode-btn" data-chart-mode="omzet">
-                        <i class="fas fa-bullseye"></i>
-                        <span>Fokus Omzet (90% CI)</span>
-                    </button>
-                    <button type="button" class="chart-mode-btn" data-chart-mode="lengkap">
-                        <i class="fas fa-sliders"></i>
-                        <span>Semua Metrik</span>
+                {{-- Segmented Control Mode Grafik + Info Rumus --}}
+                <div class="d-flex flex-wrap align-items-center gap-2">
+                    <div class="chart-mode-group">
+                        <button type="button" class="chart-mode-btn active" data-chart-mode="utama">
+                            <i class="fas fa-layer-group"></i>
+                            <span>Omzet &amp; Laba</span>
+                        </button>
+                        <button type="button" class="chart-mode-btn" data-chart-mode="omzet">
+                            <i class="fas fa-bullseye"></i>
+                            <span>Fokus Omzet (90% CI)</span>
+                        </button>
+                        <button type="button" class="chart-mode-btn" data-chart-mode="lengkap">
+                            <i class="fas fa-sliders"></i>
+                            <span>Semua Metrik</span>
+                        </button>
+                    </div>
+                    <button type="button" class="btn btn-sm btn-outline-primary rounded-pill px-2.5 py-1" style="font-size: 0.72rem;" data-bs-toggle="modal" data-bs-target="#modalRumusForecastKeuangan">
+                        <i class="fas fa-circle-info me-1"></i>Info Rumus
                     </button>
                 </div>
             </div>
@@ -1062,6 +1067,10 @@
                         </div>
                     </div>
                 </div>
+                <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill px-3" data-bs-toggle="modal" data-bs-target="#modalRumusForecastKeuangan">
+                    <i class="fas fa-square-root-variable me-1 text-primary"></i>
+                    <span>Info Rumus Forecasting</span>
+                </button>
             </div>
 
             <div class="card-body p-0">
@@ -1612,6 +1621,54 @@
             </div>
         </div>
 
+        {{-- Row 1.5: Grafik Peramalan Stok & Top 10 Prioritas Restock --}}
+        <div class="row g-3 mb-3">
+            <div class="col-12 col-lg-7">
+                <div class="card card-modern h-100">
+                    <div class="card-header border-bottom py-2.5 px-3 d-flex flex-wrap justify-content-between align-items-center gap-2">
+                        <div>
+                            <h6 class="mb-0 fw-bold text-dark" style="font-size: 0.88rem;">
+                                <i class="fas fa-chart-line me-2 text-primary"></i>Grafik Peramalan Permintaan &amp; Stok Akhir (Holt's DES)
+                            </h6>
+                            <div class="text-muted" style="font-size: 0.71rem; margin-top: 1px;">
+                                Akurasi Model: <strong class="text-success">{{ number_format($chartStokForecastData['accuracy'], 1) }}%</strong>
+                                (MAPE {{ number_format($chartStokForecastData['mape'], 1) }}%) &bull;
+                                Prediksi Keluar Bulan Depan: <strong class="text-primary">{{ number_format($chartStokForecastData['next_keluar'], 0, ',', '.') }} unit</strong>
+                            </div>
+                        </div>
+                        <div class="d-flex align-items-center gap-2">
+                            <span class="badge bg-primary-subtle text-primary rounded-pill px-2.5 py-1" style="font-size: 0.7rem;">
+                                Horizon {{ $forecastHorizon }} Bulan
+                            </span>
+                            <button type="button" class="btn btn-sm btn-outline-primary rounded-pill px-2.5 py-1" style="font-size: 0.72rem;" data-bs-toggle="modal" data-bs-target="#modalRumusPeramalanStok">
+                                <i class="fas fa-circle-info me-1"></i>Info Rumus
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card-body p-3">
+                        <div style="position: relative; height: 270px; width: 100%;">
+                            <canvas id="chartPeramalanStokTimeSeries"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-12 col-lg-5">
+                <div class="card card-modern h-100">
+                    <div class="card-header border-bottom py-2.5 px-3">
+                        <h6 class="mb-0 fw-bold text-dark" style="font-size: 0.88rem;">
+                            <i class="fas fa-boxes-stacked me-2 text-danger"></i>Top 10 SKU Prioritas Restock
+                        </h6>
+                        <div class="text-muted" style="font-size: 0.71rem; margin-top: 1px;">Perbandingan Stok Akhir vs Peramalan Kebutuhan Bulan Depan</div>
+                    </div>
+                    <div class="card-body p-3">
+                        <div style="position: relative; height: 270px; width: 100%;">
+                            <canvas id="chartTopRestockStok"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
         {{-- Row 2: Tabel Matriks Proyeksi Peramalan Stok Lengkap --}}
         <div class="card card-modern mb-3">
             <div class="card-header border-bottom py-2.5 px-3 d-flex flex-wrap justify-content-between align-items-center gap-2">
@@ -1620,6 +1677,10 @@
                     <div class="text-muted" style="font-size: 0.71rem; margin-top: 1px;">Estimasi hari habis (Runway Days) &amp; rekomendasi restock dihitung dari laju penjualan 30 hari terakhir.</div>
                 </div>
                 <div class="d-flex align-items-center gap-2">
+                    <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill px-3" data-bs-toggle="modal" data-bs-target="#modalRumusPeramalanStok">
+                        <i class="fas fa-square-root-variable me-1 text-primary"></i>
+                        <span>Info Rumus Peramalan</span>
+                    </button>
                     <a href="{{ route('produk.index') }}" class="btn-primary-custom">
                         <i class="fas fa-gift"></i>
                         <span>Katalog Souvenir</span>
@@ -1631,47 +1692,52 @@
                     <table class="table table-hover table-produk align-middle mb-0">
                         <thead>
                             <tr>
-                                <th class="ps-3 py-2">Produk Souvenir</th>
-                                <th class="text-center py-2">Sisa Stok</th>
-                                <th class="text-center py-2">Stok Min</th>
-                                <th class="text-center py-2">Terjual (30H)</th>
-                                <th class="text-center py-2">Laju/Hari</th>
-                                <th class="text-center py-2">Kebutuhan 30H</th>
+                                <th class="text-center ps-3 py-2">No</th>
+                                <th class="py-2">Kode Barang</th>
+                                <th class="py-2">Nama Barang</th>
+                                <th class="py-2">Kategori</th>
+                                <th class="text-center py-2">Satuan</th>
+                                <th class="text-end py-2">Harga Jual (Rp)</th>
+                                <th class="text-end py-2">Harga Beli Estimasi (Rp)</th>
+                                <th class="text-center py-2">Stok Awal</th>
+                                <th class="text-center py-2">Barang Keluar (Terjual)</th>
+                                <th class="text-center py-2">Stok Akhir</th>
+                                <th class="text-end py-2">Nilai Stok Akhir (Rp)</th>
+                                <th class="text-end py-2">Nilai Penjualan (Rp)</th>
+                                <th class="text-center py-2">Peramalan Kebutuhan</th>
                                 <th class="text-center py-2">Estimasi Habis</th>
                                 <th class="text-center py-2">Status Prediktif</th>
-                                <th class="text-end py-2">Rekomendasi Restock</th>
-                                <th class="text-center pe-3 py-2">Aksi</th>
+                                <th class="text-end pe-3 py-2">Rekomendasi Restock</th>
                             </tr>
                         </thead>
                         <tbody>
                             @forelse($stokForecasting as $sf)
                                 <tr class="stok-forecast-row" data-stok-status="{{ $sf->status_key }}" data-nama-produk="{{ strtolower($sf->nama_produk) }}" data-kode-produk="{{ strtolower($sf->kode_produk) }}">
-                                    <td class="ps-4">
-                                        <div class="fw-bold text-dark">{{ $sf->nama_produk }}</div>
-                                        <div class="text-muted" style="font-size: 0.72rem;">
-                                            <span class="badge-kode me-1">{{ $sf->kode_produk }}</span> &bull; {{ $sf->kategori }}
-                                        </div>
+                                    <td class="text-center ps-3 font-monospace text-muted">{{ $sf->no }}</td>
+                                    <td class="text-nowrap">
+                                        <span class="badge-kode">{{ $sf->kode_produk }}</span>
                                     </td>
-                                    <td class="text-center">
-                                        <span class="fw-bold fs-6 font-monospace {{ $sf->stok <= $sf->stok_minimal ? 'text-danger' : 'text-dark' }}">
-                                            {{ number_format($sf->stok) }}
-                                        </span>
-                                        <span class="text-muted" style="font-size: 0.72rem;">{{ $sf->satuan }}</span>
+                                    <td>
+                                        <a href="{{ route('produk.show', $sf->id) }}" class="fw-bold text-dark text-decoration-none">
+                                            {{ $sf->nama_produk }}
+                                        </a>
                                     </td>
-                                    <td class="text-center font-monospace text-muted">
-                                        {{ number_format($sf->stok_minimal) }} {{ $sf->satuan }}
+                                    <td class="text-muted">{{ $sf->kategori }}</td>
+                                    <td class="text-center text-muted">{{ $sf->satuan }}</td>
+                                    <td class="text-end font-monospace">{{ number_format($sf->harga_jual, 0, ',', '.') }}</td>
+                                    <td class="text-end font-monospace text-muted">{{ number_format($sf->harga_beli, 0, ',', '.') }}</td>
+                                    <td class="text-center font-monospace">{{ number_format($sf->stok_awal, 0, ',', '.') }}</td>
+                                    <td class="text-center fw-semibold font-monospace text-primary">{{ number_format($sf->barang_keluar, 0, ',', '.') }}</td>
+                                    <td class="text-center fw-bold font-monospace {{ $sf->stok_akhir <= $sf->stok_minimal ? 'text-danger' : 'text-dark' }}">
+                                        {{ number_format($sf->stok_akhir, 0, ',', '.') }}
                                     </td>
-                                    <td class="text-center fw-semibold font-monospace text-primary">
-                                        {{ number_format($sf->qty_terjual_30d) }} {{ $sf->satuan }}
-                                    </td>
-                                    <td class="text-center font-monospace">
-                                        {{ number_format($sf->laju_harian, 1) }} /hari
-                                    </td>
+                                    <td class="text-end font-monospace">{{ number_format($sf->nilai_stok_akhir, 0, ',', '.') }}</td>
+                                    <td class="text-end fw-semibold font-monospace text-success">{{ number_format($sf->nilai_penjualan, 0, ',', '.') }}</td>
                                     <td class="text-center font-monospace fw-semibold" style="color: #6d28d9;">
-                                        {{ number_format($sf->prediksi_kebutuhan) }} {{ $sf->satuan }}
+                                        {{ number_format($sf->prediksi_kebutuhan, 0, ',', '.') }} {{ $sf->satuan }}
                                     </td>
                                     <td class="text-center">
-                                        @if($sf->stok <= 0)
+                                        @if($sf->stok_akhir <= 0)
                                             <span class="badge bg-danger text-white rounded-pill px-2.5 py-1">Habis</span>
                                         @elseif($sf->runway_days >= 999)
                                             <span class="badge bg-secondary-subtle text-secondary rounded-pill px-2.5 py-1">&infin; Aman</span>
@@ -1686,31 +1752,41 @@
                                             {{ $sf->status_label }}
                                         </span>
                                     </td>
-                                    <td class="text-end font-monospace">
+                                    <td class="text-end pe-3 font-monospace">
                                         @if($sf->rekomendasi_restock > 0)
-                                            <span class="fw-bold text-danger fs-6">+{{ number_format($sf->rekomendasi_restock) }}</span>
+                                            <span class="fw-bold text-danger">+{{ number_format($sf->rekomendasi_restock, 0, ',', '.') }}</span>
                                             <span class="text-muted" style="font-size: 0.72rem;">{{ $sf->satuan }}</span>
                                         @else
                                             <span class="text-success fw-semibold"><i class="fas fa-check me-1"></i>Tercukupi</span>
                                         @endif
                                     </td>
-                                    <td class="text-center pe-4">
-                                        <a href="{{ route('produk.show', $sf->id) }}" class="btn-action-icon btn-action-view" title="Lihat Detail Produk">
-                                            <i class="fas fa-eye"></i>
-                                        </a>
-                                    </td>
                                 </tr>
                             @empty
                                 <tr>
-                                    <td colspan="10" class="text-center py-4 text-muted">Belum ada data produk souvenir.</td>
+                                    <td colspan="16" class="text-center py-4 text-muted">Belum ada data produk souvenir.</td>
                                 </tr>
                             @endforelse
                             <tr id="emptyStokRow" style="display: none;">
-                                <td colspan="10" class="text-center py-4 text-muted">
+                                <td colspan="16" class="text-center py-4 text-muted">
                                     <i class="fas fa-info-circle me-1"></i> Tidak ada data produk yang cocok dengan filter status / pencarian.
                                 </td>
                             </tr>
                         </tbody>
+                        @if($stokForecasting->isNotEmpty())
+                            <tfoot>
+                                <tr class="table-light fw-bold">
+                                    <td colspan="7" class="ps-3 py-2 text-uppercase">TOTAL</td>
+                                    <td class="text-center py-2 font-monospace">{{ number_format($stokForecastingSummary['total_stok_awal'], 0, ',', '.') }}</td>
+                                    <td class="text-center py-2 font-monospace text-primary">{{ number_format($stokForecastingSummary['total_barang_keluar'], 0, ',', '.') }}</td>
+                                    <td class="text-center py-2 font-monospace">{{ number_format($stokForecastingSummary['total_stok_akhir'], 0, ',', '.') }}</td>
+                                    <td class="text-end py-2 font-monospace">{{ number_format($stokForecastingSummary['total_nilai_stok_akhir'], 0, ',', '.') }}</td>
+                                    <td class="text-end py-2 font-monospace text-success">{{ number_format($stokForecastingSummary['total_nilai_penjualan'], 0, ',', '.') }}</td>
+                                    <td class="text-center py-2 font-monospace" style="color: #6d28d9;">{{ number_format($stokForecastingSummary['total_prediksi_kebutuhan'], 0, ',', '.') }}</td>
+                                    <td colspan="2"></td>
+                                    <td class="text-end pe-3 py-2 font-monospace text-danger">+{{ number_format($stokForecastingSummary['total_rekomendasi_unit'], 0, ',', '.') }}</td>
+                                </tr>
+                            </tfoot>
+                        @endif
                     </table>
                 </div>
             </div>
@@ -1884,6 +1960,266 @@
         </div>
     </div>
 
+</div>
+
+{{-- MODAL INFO RUMUS PERAMALAN STOK (DINAMIS SESUAI FILTER) --}}
+@php
+    $sampleSku = $stokForecasting->sortByDesc('barang_keluar')->first();
+    $histActualKeluar = array_slice($chartStokForecastData['actual_keluar'] ?? [], 0, count($labels));
+@endphp
+<div class="modal fade" id="modalRumusPeramalanStok" tabindex="-1" aria-labelledby="modalRumusPeramalanStokLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content border-0 shadow" style="border-radius: 0.875rem;">
+            <div class="modal-header border-bottom py-3 px-4" style="background: linear-gradient(135deg, #26476f 0%, #1f3a5c 100%); color: #ffffff;">
+                <div class="d-flex align-items-center gap-2">
+                    <i class="fas fa-square-root-variable fa-lg"></i>
+                    <div>
+                        <h5 class="modal-title fw-bold fs-6 mb-0 text-white" id="modalRumusPeramalanStokLabel">Info Rumus Peramalan Stok</h5>
+                        <div style="font-size: 0.72rem; opacity: 0.85;">
+                            Periode Aktif: <strong>{{ $namaBulanIni }}</strong> &bull; Rentang: <strong>{{ $dariMonthValue }} s.d. {{ $sampaiMonthValue }}</strong> &bull; Horizon: <strong>{{ $forecastHorizon }} Bulan</strong>
+                        </div>
+                    </div>
+                </div>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+
+            <div class="modal-body p-4">
+                {{-- Ringkasan Dinamis Filter --}}
+                <div class="row g-2 mb-3">
+                    <div class="col-6 col-md-3">
+                        <div class="p-2.5 rounded-3 bg-light border text-center">
+                            <div class="text-muted" style="font-size: 0.68rem;">Total SKU Aktif</div>
+                            <div class="fw-bold text-dark fs-6">{{ number_format($stokForecastingSummary['total_sku']) }} SKU</div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <div class="p-2.5 rounded-3 bg-light border text-center">
+                            <div class="text-muted" style="font-size: 0.68rem;">Barang Keluar ({{ $namaBulanIni }})</div>
+                            <div class="fw-bold text-primary fs-6">{{ number_format($stokForecastingSummary['total_barang_keluar'], 0, ',', '.') }} unit</div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <div class="p-2.5 rounded-3 bg-light border text-center">
+                            <div class="text-muted" style="font-size: 0.68rem;">Peramalan Kebutuhan</div>
+                            <div class="fw-bold fs-6" style="color: #6d28d9;">{{ number_format($stokForecastingSummary['total_prediksi_kebutuhan'], 0, ',', '.') }} unit</div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <div class="p-2.5 rounded-3 bg-light border text-center">
+                            <div class="text-muted" style="font-size: 0.68rem;">Rekomendasi Restock</div>
+                            <div class="fw-bold text-danger fs-6">+{{ number_format($stokForecastingSummary['total_rekomendasi_unit'], 0, ',', '.') }} unit</div>
+                        </div>
+                    </div>
+                </div>
+
+                {{-- Bagian 1: Rumus Per Produk (SKU) --}}
+                <div class="mb-4">
+                    <h6 class="fw-bold text-dark mb-2">
+                        <span class="badge bg-primary me-1">1</span> Rumus Peramalan Stok Per Produk (Tabel Matriks)
+                    </h6>
+                    <div class="p-3 rounded-3 border bg-light-subtle" style="font-size: 0.82rem;">
+                        <ul class="mb-2 ps-3">
+                            <li class="mb-1">
+                                <strong>Laju Harian</strong> = <code>Qty Terjual 30 Hari / 30</code>
+                            </li>
+                            <li class="mb-1">
+                                <strong>Peramalan Kebutuhan (30H + Buffer 5%)</strong> = <code>ceil(max(Qty 30H, Laju Harian &times; 30) &times; 1,05)</code>
+                            </li>
+                            <li class="mb-1">
+                                <strong>Estimasi Habis (Runway Days)</strong> = <code>floor(Stok Akhir / Laju Harian)</code>
+                                <span class="text-muted">(0 jika stok &le; 0; &infin; jika laju = 0)</span>
+                            </li>
+                            <li class="mb-1">
+                                <strong>Status Prediktif</strong>:
+                                <span class="badge bg-danger-subtle text-danger">Kritis (&le; 7 hari)</span>
+                                <span class="badge bg-warning-subtle text-warning-emphasis">Perlu Restock (8&ndash;14 hari / &le; Stok Min)</span>
+                                <span class="badge bg-success-subtle text-success">Aman (15&ndash;45 hari)</span>
+                                <span class="badge bg-info-subtle text-info">Surplus (&gt; 45 hari)</span>
+                            </li>
+                            <li>
+                                <strong>Rekomendasi Restock</strong> = <code>max(0, max(Stok Minimal, Peramalan Kebutuhan) - Stok Akhir)</code>
+                            </li>
+                        </ul>
+
+                        @if($sampleSku)
+                            <div class="mt-2 p-2.5 rounded-2 bg-white border">
+                                <div class="fw-semibold text-primary mb-1" style="font-size: 0.78rem;">
+                                    <i class="fas fa-calculator me-1"></i>Simulasi Data Filter Aktif &mdash; {{ $sampleSku->kode_produk }} ({{ $sampleSku->nama_produk }})
+                                </div>
+                                <div class="text-muted" style="font-size: 0.76rem;">
+                                    Data: Terjual 30H = <strong>{{ number_format($sampleSku->qty_terjual_30d, 0, ',', '.') }} {{ $sampleSku->satuan }}</strong>,
+                                    Stok Akhir = <strong>{{ number_format($sampleSku->stok_akhir, 0, ',', '.') }} {{ $sampleSku->satuan }}</strong>,
+                                    Stok Min = <strong>{{ number_format($sampleSku->stok_minimal, 0, ',', '.') }} {{ $sampleSku->satuan }}</strong>
+                                    <br>
+                                    &bull; Laju Harian = {{ number_format($sampleSku->qty_terjual_30d, 0, ',', '.') }} / 30 = <strong>{{ number_format($sampleSku->laju_harian, 2, ',', '.') }} /hari</strong><br>
+                                    &bull; Peramalan Kebutuhan = ceil({{ number_format($sampleSku->qty_terjual_30d, 0, ',', '.') }} &times; 1,05) = <strong style="color: #6d28d9;">{{ number_format($sampleSku->prediksi_kebutuhan, 0, ',', '.') }} {{ $sampleSku->satuan }}</strong><br>
+                                    &bull; Estimasi Habis = floor({{ number_format($sampleSku->stok_akhir, 0, ',', '.') }} / {{ number_format($sampleSku->laju_harian, 2, ',', '.') }}) = <strong>~{{ $sampleSku->runway_days }} Hari</strong> ({{ $sampleSku->status_label }})<br>
+                                    &bull; Rekomendasi Restock = max(0, {{ number_format(max($sampleSku->stok_minimal, $sampleSku->prediksi_kebutuhan), 0, ',', '.') }} - {{ number_format($sampleSku->stok_akhir, 0, ',', '.') }}) = <strong class="text-danger">+{{ number_format($sampleSku->rekomendasi_restock, 0, ',', '.') }} {{ $sampleSku->satuan }}</strong>
+                                </div>
+                            </div>
+                        @endif
+                    </div>
+                </div>
+
+                {{-- Bagian 2: Rumus Holt's DES --}}
+                <div>
+                    <h6 class="fw-bold text-dark mb-2">
+                        <span class="badge bg-primary me-1">2</span> Rumus Grafik Peramalan Agregat (Holt's Double Exponential Smoothing)
+                    </h6>
+                    <div class="p-3 rounded-3 border bg-light-subtle" style="font-size: 0.82rem;">
+                        <p class="mb-2">
+                            Digunakan untuk meramalkan tren bulanan <strong>Barang Keluar (Unit)</strong> &amp; <strong>Stok Akhir (Unit)</strong> dengan parameter
+                            <code>&alpha; = 0,45</code> (level), <code>&beta; = 0,25</code> (trend), dan <code>&phi; = 0,90</code> (<em>damping factor</em>):
+                        </p>
+                        <ul class="mb-2 ps-3">
+                            <li class="mb-1"><strong>Inisialisasi</strong>: <code>L<sub>0</sub> = Y<sub>0</sub></code>, <code>T<sub>0</sub> = (Y<sub>min(3, n-1)</sub> - Y<sub>0</sub>) / max(1, min(3, n-1))</code></li>
+                            <li class="mb-1"><strong>Pembaruan Level</strong>: <code>L<sub>t</sub> = &alpha;&middot;Y<sub>t</sub> + (1 - &alpha;)&middot;(L<sub>t-1</sub> + T<sub>t-1</sub>)</code></li>
+                            <li class="mb-1"><strong>Pembaruan Tren</strong>: <code>T<sub>t</sub> = &beta;&middot;(L<sub>t</sub> - L<sub>t-1</sub>) + (1 - &beta;)&middot;T<sub>t-1</sub></code></li>
+                            <li class="mb-1"><strong>Proyeksi h Bulan ke Depan</strong>: <code>&#374;<sub>n-1+h</sub> = max(0, L<sub>n-1</sub> + (&Sigma;<sub>i=1..h</sub> &phi;<sup>i</sup>)&middot;T<sub>n-1</sub>)</code></li>
+                            <li><strong>Akurasi</strong>: <code>Akurasi = max(50, min(99,5, 100 - MAPE))</code></li>
+                        </ul>
+
+                        <div class="mt-2 p-2.5 rounded-2 bg-white border" style="font-size: 0.76rem;">
+                            <div class="fw-semibold text-primary mb-1">
+                                <i class="fas fa-chart-line me-1"></i>Hasil Evaluasi Filter Aktif ({{ count($labels) }} Bulan: {{ implode(', ', $labels) }})
+                            </div>
+                            <div class="text-muted">
+                                &bull; Deret Aktual Barang Keluar: <strong>{{ implode(' → ', array_map(fn ($v) => number_format((int) $v, 0, ',', '.'), $histActualKeluar)) }} unit</strong><br>
+                                &bull; MAPE: <strong>{{ number_format($chartStokForecastData['mape'], 1) }}%</strong> &bull;
+                                Akurasi Model: <strong class="text-success">{{ number_format($chartStokForecastData['accuracy'], 1) }}%</strong><br>
+                                &bull; Proyeksi Bulan Depan ({{ $forecastSummary['next_month_label'] }}): <strong class="text-primary">{{ number_format($chartStokForecastData['next_keluar'], 0, ',', '.') }} unit</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-footer border-top py-2.5 px-4">
+                <button type="button" class="btn btn-sm btn-secondary rounded-pill px-3" data-bs-dismiss="modal">Tutup</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+{{-- MODAL INFO RUMUS FORECASTING KEUANGAN (DINAMIS SESUAI FILTER) --}}
+<div class="modal fade" id="modalRumusForecastKeuangan" tabindex="-1" aria-labelledby="modalRumusForecastKeuanganLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content border-0 shadow" style="border-radius: 0.875rem;">
+            <div class="modal-header border-bottom py-3 px-4" style="background: linear-gradient(135deg, #26476f 0%, #1f3a5c 100%); color: #ffffff;">
+                <div class="d-flex align-items-center gap-2">
+                    <i class="fas fa-chart-line fa-lg"></i>
+                    <div>
+                        <h5 class="modal-title fw-bold fs-6 mb-0 text-white" id="modalRumusForecastKeuanganLabel">Info Rumus Forecasting Keuangan (Holt's DES)</h5>
+                        <div style="font-size: 0.72rem; opacity: 0.85;">
+                            Periode Aktif: <strong>{{ $namaBulanIni }}</strong> &bull; Historis: <strong>{{ $dariMonthValue }} s.d. {{ $sampaiMonthValue }} ({{ count($labels) }} bln)</strong> &bull; Horizon: <strong>+{{ $forecastHorizon }} Bulan</strong>
+                        </div>
+                    </div>
+                </div>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+
+            <div class="modal-body p-4">
+                {{-- Ringkasan Dinamis --}}
+                <div class="row g-2 mb-3">
+                    <div class="col-6 col-md-3">
+                        <div class="p-2.5 rounded-3 bg-light border text-center">
+                            <div class="text-muted" style="font-size: 0.68rem;">Akurasi Model</div>
+                            <div class="fw-bold text-success fs-6">{{ number_format($forecastSummary['accuracy'], 1) }}%</div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <div class="p-2.5 rounded-3 bg-light border text-center">
+                            <div class="text-muted" style="font-size: 0.68rem;">MAPE Historis</div>
+                            <div class="fw-bold text-dark fs-6">{{ number_format($forecastSummary['mape'], 1) }}%</div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <div class="p-2.5 rounded-3 bg-light border text-center">
+                            <div class="text-muted" style="font-size: 0.68rem;">Target Omzet ({{ $forecastSummary['next_month_label'] }})</div>
+                            <div class="fw-bold text-primary" style="font-size: 0.85rem;">Rp {{ number_format($forecastSummary['next_omzet'], 0, ',', '.') }}</div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <div class="p-2.5 rounded-3 bg-light border text-center">
+                            <div class="text-muted" style="font-size: 0.68rem;">Momentum Tren</div>
+                            <div class="fw-bold {{ $forecastSummary['growth_rate'] >= 0 ? 'text-success' : 'text-danger' }}" style="font-size: 0.85rem;">
+                                {{ ucfirst($forecastSummary['trend_direction']) }} ({{ $forecastSummary['growth_rate'] >= 0 ? '+' : '' }}{{ $forecastSummary['growth_rate'] }}%/bln)
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                {{-- Bagian 1: Holt's Double Exponential Smoothing --}}
+                <div class="mb-3">
+                    <h6 class="fw-bold text-dark mb-2">
+                        <span class="badge bg-primary me-1">1</span> Holt's Double Exponential Smoothing (Damped Trend)
+                    </h6>
+                    <div class="p-3 rounded-3 border bg-light-subtle" style="font-size: 0.82rem;">
+                        <p class="mb-2">
+                            Setiap metrik diproyeksikan secara independen dari deret waktu historis menggunakan parameter:
+                            <br>&bull; <strong>Omzet Kotor &amp; Penghasilan Bersih</strong>: <code>&alpha; = 0,45</code>, <code>&beta; = 0,25</code>, <code>&phi; = 0,90</code>
+                            <br>&bull; <strong>Belanja Bahan (HPP) &amp; Biaya Bisnis/Ads</strong>: <code>&alpha; = 0,40</code>, <code>&beta; = 0,20</code>, <code>&phi; = 0,90</code>
+                        </p>
+                        <ul class="mb-0 ps-3">
+                            <li class="mb-1"><strong>Inisialisasi</strong>: <code>L<sub>0</sub> = Y<sub>0</sub></code>, <code>T<sub>0</sub> = (Y<sub>min(3, n-1)</sub> - Y<sub>0</sub>) / max(1, min(3, n-1))</code></li>
+                            <li class="mb-1"><strong>Pembaruan Level</strong>: <code>L<sub>t</sub> = &alpha;&middot;Y<sub>t</sub> + (1 - &alpha;)&middot;(L<sub>t-1</sub> + T<sub>t-1</sub>)</code></li>
+                            <li class="mb-1"><strong>Pembaruan Tren</strong>: <code>T<sub>t</sub> = &beta;&middot;(L<sub>t</sub> - L<sub>t-1</sub>) + (1 - &beta;)&middot;T<sub>t-1</sub></code></li>
+                            <li><strong>Proyeksi h Bulan ke Depan</strong>: <code>&#374;<sub>n-1+h</sub> = max(0, L<sub>n-1</sub> + (&Sigma;<sub>i=1..h</sub> &phi;<sup>i</sup>)&middot;T<sub>n-1</sub>)</code></li>
+                        </ul>
+                    </div>
+                </div>
+
+                {{-- Bagian 2: 90% CI, Laba Bersih & Margin --}}
+                <div class="mb-3">
+                    <h6 class="fw-bold text-dark mb-2">
+                        <span class="badge bg-primary me-1">2</span> Confidence Interval 90%, Proyeksi Laba &amp; Margin
+                    </h6>
+                    <div class="p-3 rounded-3 border bg-light-subtle" style="font-size: 0.82rem;">
+                        <ul class="mb-0 ps-3">
+                            <li class="mb-1">
+                                <strong>Rentang Kepercayaan (90% CI)</strong>:
+                                <code>Margin<sub>h</sub> = min(0,25 &times; &#374;<sub>h</sub>, 1,645 &times; RMSE &times; &radic;h)</code>
+                                &rarr; <code>[max(0, &#374;<sub>h</sub> - Margin<sub>h</sub>), &#374;<sub>h</sub> + Margin<sub>h</sub>]</code>
+                            </li>
+                            <li class="mb-1">
+                                <strong>Prediksi Laba Bersih<sub>h</sub></strong> =
+                                <code>Prediksi Penghasilan Bersih<sub>h</sub> - Est. Belanja Bahan<sub>h</sub> - Est. Biaya Bisnis<sub>h</sub></code>
+                            </li>
+                            <li class="mb-1">
+                                <strong>Est. Margin<sub>h</sub></strong> =
+                                <code>(Prediksi Laba Bersih<sub>h</sub> / Prediksi Omzet Kotor<sub>h</sub>) &times; 100%</code>
+                            </li>
+                            <li>
+                                <strong>Akurasi Model</strong> = <code>max(50, min(99,5, 100 - MAPE))</code>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                {{-- Bagian 3: Simulasi Dinamis Filter Aktif --}}
+                <div class="p-3 rounded-3 bg-white border" style="font-size: 0.78rem;">
+                    <div class="fw-semibold text-primary mb-1">
+                        <i class="fas fa-calculator me-1"></i>Simulasi Data Filter Aktif ({{ count($labels) }} Bulan Historis &rarr; {{ $forecastSummary['next_month_label'] }})
+                    </div>
+                    <div class="text-muted">
+                        &bull; <strong>Deret Aktual Omzet</strong> ({{ implode(', ', $labels) }}):
+                        <br>&nbsp;&nbsp;<code>{{ implode(' → ', array_map(fn ($v) => 'Rp '.number_format((float) $v, 0, ',', '.'), $dataPenjualan)) }}</code>
+                        <br>&bull; <strong>Proyeksi {{ $forecastSummary['next_month_label'] }} (h=1)</strong>:
+                        <br>&nbsp;&nbsp;&ndash; Prediksi Omzet Kotor = <strong>Rp {{ number_format($forecastSummary['next_omzet'], 0, ',', '.') }}</strong>
+                        (90% CI: Rp {{ number_format($forecastTable[0]['omzet_min'] ?? 0, 0, ',', '.') }} &ndash; Rp {{ number_format($forecastTable[0]['omzet_max'] ?? 0, 0, ',', '.') }})
+                        <br>&nbsp;&nbsp;&ndash; Prediksi Laba Bersih = Rp {{ number_format($forecastSummary['next_bersih'], 0, ',', '.') }}
+                        &minus; Rp {{ number_format($forecastSummary['next_pembelian'], 0, ',', '.') }}
+                        &minus; Rp {{ number_format($forecastSummary['next_pengeluaran'], 0, ',', '.') }}
+                        = <strong class="{{ $forecastSummary['next_laba'] >= 0 ? 'text-success' : 'text-danger' }}">Rp {{ number_format($forecastSummary['next_laba'], 0, ',', '.') }}</strong>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-footer border-top py-2.5 px-4">
+                <button type="button" class="btn btn-sm btn-secondary rounded-pill px-3" data-bs-dismiss="modal">Tutup</button>
+            </div>
+        </div>
+    </div>
 </div>
 @endsection
 
@@ -2691,6 +3027,124 @@ document.addEventListener('DOMContentLoaded', function () {
                         ...commonTooltip,
                         callbacks: { label: ctx => (ctx.label || '') + ': ' + ctx.parsed + ' SKU' },
                     },
+                },
+            },
+        });
+    }
+
+    const STOK_FC_DATA    = @json($chartStokForecastData);
+    const TOP_RESTOCK     = @json($topRestockChartData);
+
+    // =========================================================================
+    // 5. CHART PERAMALAN STOK TIME-SERIES (BARANG KELUAR & STOK AKHIR + HOLT DES)
+    // =========================================================================
+    const elStokTs = document.getElementById('chartPeramalanStokTimeSeries');
+    if (elStokTs && window.Chart) {
+        chartInstances.stokTimeSeries = new Chart(elStokTs.getContext('2d'), {
+            type: 'line',
+            data: {
+                labels: STOK_FC_DATA.labels,
+                datasets: [
+                    {
+                        label: 'Barang Keluar Aktual (Unit)',
+                        data: STOK_FC_DATA.actual_keluar,
+                        borderColor: '#4f46e5',
+                        backgroundColor: 'rgba(79, 70, 229, 0.1)',
+                        borderWidth: 2.5,
+                        tension: 0.3,
+                        fill: true,
+                        pointRadius: 4,
+                    },
+                    {
+                        label: 'Prediksi Barang Keluar (Holt DES)',
+                        data: STOK_FC_DATA.pred_keluar,
+                        borderColor: '#7c3aed',
+                        borderDash: [6, 4],
+                        borderWidth: 2.5,
+                        tension: 0.3,
+                        fill: false,
+                        pointRadius: 4,
+                    },
+                    {
+                        label: 'Stok Akhir Aktual (Unit)',
+                        data: STOK_FC_DATA.actual_stok_akhir,
+                        borderColor: '#059669',
+                        backgroundColor: 'rgba(5, 150, 105, 0.08)',
+                        borderWidth: 2,
+                        tension: 0.3,
+                        fill: false,
+                        pointRadius: 3.5,
+                    },
+                    {
+                        label: 'Prediksi Stok Akhir (Holt DES)',
+                        data: STOK_FC_DATA.pred_stok_akhir,
+                        borderColor: '#10b981',
+                        borderDash: [4, 4],
+                        borderWidth: 2,
+                        tension: 0.3,
+                        fill: false,
+                        pointRadius: 3.5,
+                    },
+                ],
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                interaction: { mode: 'index', intersect: false },
+                plugins: {
+                    legend: { position: 'bottom', labels: { boxWidth: 10, padding: 12, font: { size: 11, weight: '600' } } },
+                    tooltip: {
+                        callbacks: {
+                            label: ctx => ctx.parsed.y !== null ? ctx.dataset.label + ': ' + ctx.parsed.y.toLocaleString('id-ID') + ' unit' : null,
+                        },
+                    },
+                },
+                scales: {
+                    y: { beginAtZero: true, ticks: { callback: v => v.toLocaleString('id-ID') } },
+                },
+            },
+        });
+    }
+
+    // =========================================================================
+    // 6. CHART TOP 10 PRIORITAS RESTOCK (STOK AKHIR VS PERAMALAN KEBUTUHAN)
+    // =========================================================================
+    const elTopRestock = document.getElementById('chartTopRestockStok');
+    if (elTopRestock && window.Chart) {
+        chartInstances.topRestock = new Chart(elTopRestock.getContext('2d'), {
+            type: 'bar',
+            data: {
+                labels: TOP_RESTOCK.labels,
+                datasets: [
+                    {
+                        label: 'Stok Akhir',
+                        data: TOP_RESTOCK.stok_akhir,
+                        backgroundColor: '#10b981',
+                        borderRadius: 4,
+                    },
+                    {
+                        label: 'Peramalan Kebutuhan',
+                        data: TOP_RESTOCK.prediksi_kebutuhan,
+                        backgroundColor: '#ef4444',
+                        borderRadius: 4,
+                    },
+                ],
+            },
+            options: {
+                indexAxis: 'y',
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { position: 'bottom', labels: { boxWidth: 10, padding: 12, font: { size: 11, weight: '600' } } },
+                    tooltip: {
+                        callbacks: {
+                            label: ctx => ctx.dataset.label + ': ' + ctx.parsed.x.toLocaleString('id-ID') + ' unit',
+                        },
+                    },
+                },
+                scales: {
+                    x: { beginAtZero: true, ticks: { callback: v => v.toLocaleString('id-ID') } },
+                    y: { ticks: { font: { size: 10 } } },
                 },
             },
         });

@@ -47,7 +47,7 @@ class RolePermissionSeeder extends Seeder
             'satuan-edit',
             'satuan-delete',
 
-            // [Keuangan & Kas] 6. Pencairan Saldo & Modal
+            // [Keuangan & Kas] 6. Kas Masuk
             'kas-masuk-list',
             'kas-masuk-create',
             'kas-masuk-edit',
@@ -115,7 +115,7 @@ class RolePermissionSeeder extends Seeder
             'kategori-list',
             'satuan-list',
 
-            // Keuangan & Kas (Full CRUD Pencairan Saldo & Modal + Biaya Operasional & Bahan)
+            // Keuangan & Kas (Full CRUD Kas Masuk + Biaya Operasional & Bahan)
             'kas-masuk-list',
             'kas-masuk-create',
             'kas-masuk-edit',

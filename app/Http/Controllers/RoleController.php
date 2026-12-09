@@ -33,7 +33,7 @@ class RoleController extends Controller
             'badge_border' => '#a7f3d0',
             'icon' => 'fas fa-vault',
             'label' => 'Keuangan, Kas & Belanja Bahan',
-            'desc' => 'Mengelola penuh Pencairan Saldo & Modal, Biaya Operasional/Modal Bahan/Prive/Kasbon, audit read-only Pesanan & Katalog, serta akses penuh 4 Laporan & Export PDF/Excel.',
+            'desc' => 'Mengelola penuh Kas Masuk, Biaya Operasional/Modal Bahan/Prive/Kasbon, audit read-only Pesanan & Katalog, serta akses penuh 4 Laporan & Export PDF/Excel.',
         ],
         'Admin' => [
             'badge_bg' => '#e0f2fe',
@@ -54,7 +54,7 @@ class RoleController extends Controller
         'produk' => ['label' => '3. Pesanan & Produk: Katalog Souvenir', 'icon' => 'fas fa-gift'],
         'kategori' => ['label' => '4. Master Data: Kategori', 'icon' => 'fas fa-tags'],
         'satuan' => ['label' => '5. Master Data: Satuan', 'icon' => 'fas fa-ruler-combined'],
-        'kas-masuk' => ['label' => '6. Keuangan & Kas: Pencairan Saldo & Modal', 'icon' => 'fas fa-hand-holding-dollar'],
+        'kas-masuk' => ['label' => '6. Keuangan & Kas: Kas Masuk', 'icon' => 'fas fa-hand-holding-dollar'],
         'pengeluaran' => ['label' => '7. Keuangan & Kas: Biaya Operasional & Bahan', 'icon' => 'fas fa-credit-card'],
         'laporan' => ['label' => '8. Laporan & Analitik (4 Menu Laporan & Export)', 'icon' => 'fas fa-chart-line'],
         'user' => ['label' => '9. Pengaturan Akses: Manajemen User', 'icon' => 'fas fa-users'],
@@ -93,8 +93,8 @@ class RoleController extends Controller
         'satuan-edit' => 'Edit Satuan',
         'satuan-delete' => 'Hapus Satuan',
 
-        // Pencairan Saldo & Modal
-        'kas-masuk-list' => 'Lihat Daftar Pencairan Saldo & Modal Masuk',
+        // Kas Masuk
+        'kas-masuk-list' => 'Lihat Daftar Kas Masuk Masuk',
         'kas-masuk-create' => 'Catat Setoran Modal / Pencairan Saldo Baru',
         'kas-masuk-edit' => 'Edit Data Kas Masuk',
         'kas-masuk-delete' => 'Hapus Data Kas Masuk',
