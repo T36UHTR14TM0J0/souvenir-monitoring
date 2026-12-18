@@ -111,10 +111,13 @@ class TransaksiPenjualanController extends Controller
             ];
         })->values()->toArray();
 
+        $buktiConfigByChannel = Transaksi::getBuktiPembayaranConfigs();
+
         return view('transaksi-penjualan.create', compact(
             'kodeTransaksi',
             'produks',
-            'produksJson'
+            'produksJson',
+            'buktiConfigByChannel'
         ));
     }
 
@@ -129,6 +132,7 @@ class TransaksiPenjualanController extends Controller
             'nama_pelanggan' => ['nullable', 'string', 'max:100'],
             'biaya_admin_marketplace' => ['nullable', 'numeric', 'min:0'],
             'status_pesanan' => ['nullable', 'string', 'in:'.implode(',', array_keys(Transaksi::STATUS_PESANAN))],
+            'bukti_transaksi' => ['required', 'file', 'mimes:jpeg,jpg,png,webp,pdf', 'max:5120'],
             'catatan' => ['nullable', 'string', 'max:500'],
 
             'items' => ['required', 'array', 'min:1'],
@@ -182,9 +186,14 @@ class TransaksiPenjualanController extends Controller
         $biayaAdmin = (float) ($validated['biaya_admin_marketplace'] ?? 0);
         $penghasilanBersih = max(0, $grandTotal - $biayaAdmin);
         $statusPesanan = $validated['status_pesanan'] ?? 'selesai';
+        $buktiPath = null;
 
         DB::beginTransaction();
         try {
+            if ($request->hasFile('bukti_transaksi')) {
+                $buktiPath = $request->file('bukti_transaksi')->store("bukti-transaksi/penjualan/{$channel}", 'public');
+            }
+
             $transaksi = Transaksi::create([
                 'channel' => $channel,
                 'kode_transaksi' => Transaksi::generateKodeTransaksi(),
@@ -201,6 +210,7 @@ class TransaksiPenjualanController extends Controller
                 'status_pesanan' => $statusPesanan,
                 'metode_bayar' => 'saldo_penjual',
                 'catatan' => $validated['catatan'] ?? null,
+                'bukti_transaksi' => $buktiPath,
                 'user_id' => auth()->id(),
             ]);
 
@@ -246,6 +256,7 @@ class TransaksiPenjualanController extends Controller
                         'grand_total' => (float) $transaksi->grand_total,
                         'biaya_admin' => (float) $transaksi->biaya_admin_marketplace,
                         'penghasilan_bersih' => (float) $transaksi->penghasilan_bersih,
+                        'bukti_transaksi_url' => $transaksi->bukti_transaksi_url,
                         'packing_slip_url' => route('transaksi-penjualan.cetak-struk', $transaksi),
                         'show_url' => route('transaksi-penjualan.show', $transaksi),
                     ],
@@ -258,6 +269,10 @@ class TransaksiPenjualanController extends Controller
 
         } catch (\Exception $e) {
             DB::rollBack();
+
+            if ($buktiPath) {
+                Storage::disk('public')->delete($buktiPath);
+            }
 
             if ($request->ajax() || $request->wantsJson()) {
                 return response()->json([
@@ -427,6 +442,10 @@ class TransaksiPenjualanController extends Controller
         } catch (\Exception $e) {
             DB::rollBack();
 
+            if ($buktiPath) {
+                Storage::disk('public')->delete($buktiPath);
+            }
+
             return back()->with('error', 'Gagal menghapus transaksi: '.$e->getMessage());
         }
     }
@@ -437,6 +456,10 @@ class TransaksiPenjualanController extends Controller
             'tanggal.required' => 'Tanggal transaksi wajib diisi.',
             'tanggal.date' => 'Format tanggal tidak valid.',
             'channel.required' => 'Pilih saluran marketplace (Shopee, Lazada, atau TikTok).',
+            'bukti_transaksi.required' => 'Bukti pembayaran wajib diunggah.',
+            'bukti_transaksi.file' => 'Bukti pembayaran harus berupa file.',
+            'bukti_transaksi.mimes' => 'Format bukti pembayaran harus JPG, PNG, WEBP, atau PDF.',
+            'bukti_transaksi.max' => 'Ukuran bukti pembayaran maksimal 5MB.',
 
             'items.required' => 'Minimal harus ada 1 produk souvenir yang dipesan.',
             'items.array' => 'Format produk tidak valid.',
@@ -461,6 +484,7 @@ class TransaksiPenjualanController extends Controller
             'biaya_admin_marketplace' => 'Biaya Potongan Marketplace',
             'tanggal' => 'Tanggal',
             'nama_pelanggan' => 'Pembeli',
+            'bukti_transaksi' => 'Bukti Pembayaran',
             'catatan' => 'Catatan',
             'items' => 'Produk',
             'items.*.produk_id' => 'Produk',

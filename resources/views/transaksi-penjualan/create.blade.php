@@ -223,7 +223,7 @@
         </a>
     </x-page-header>
 
-    <form action="{{ route('transaksi-penjualan.store') }}" method="POST" id="pesananForm" novalidate>
+    <form action="{{ route('transaksi-penjualan.store') }}" method="POST" enctype="multipart/form-data" id="pesananForm" novalidate>
         @csrf
 
         {{-- ROW 1: INFORMASI TRANSAKSI & PENGIRIMAN --}}
@@ -519,6 +519,61 @@
                             <span id="summaryGrandTotal">Rp 0</span>
                         </div>
 
+                        {{-- Bukti Pembayaran (Sesuai Marketplace) --}}
+                        @php
+                            $initialChannel = old('channel', 'shopee');
+                            $initialBuktiConfig = $buktiConfigByChannel[$initialChannel] ?? [
+                                'label' => 'Bukti Pembayaran Shopee',
+                                'metode' => 'Saldo Penjual Shopee',
+                                'hint' => 'Upload screenshot rincian pesanan / penghasilan dari Shopee Seller Centre yang menampilkan dana masuk ke Saldo Penjual.',
+                                'bg' => '#fff7ed',
+                                'color' => '#c2410c',
+                                'border' => '#ffedd5',
+                                'icon' => 'fa-bag-shopping',
+                            ];
+                        @endphp
+                        <div class="mt-3 pt-3 border-top">
+                            <div class="mb-2">
+                                <label class="form-label-custom mb-0" for="bukti_transaksi" id="buktiMarketplaceLabel">
+                                    <i class="fas {{ $initialBuktiConfig['icon'] }} me-1" id="buktiMarketplaceIcon" style="color: {{ $initialBuktiConfig['color'] }};"></i>
+                                    <span id="buktiMarketplaceTitle">{{ $initialBuktiConfig['label'] }}</span>
+                                    <span class="required">*</span>
+                                </label>
+                            </div>
+
+                            <input type="file"
+                                   name="bukti_transaksi"
+                                   id="bukti_transaksi"
+                                   accept="image/jpeg,image/png,image/webp,application/pdf"
+                                   class="form-control form-control-modern @error('bukti_transaksi') is-invalid @enderror"
+                                   required>
+
+                            <div class="form-text small text-muted mt-1" id="buktiMarketplaceHint">
+                                {{ $initialBuktiConfig['hint'] }}
+                            </div>
+                            <div class="form-text small text-muted">
+                                <i class="fas fa-circle-info me-1"></i>Format: JPG, PNG, WEBP, atau PDF (Maks. 5MB).
+                            </div>
+
+                            <div id="previewBuktiContainer" class="mt-2 p-2 bg-light rounded text-center d-none position-relative" style="border: 1px dashed #cbd5e1;">
+                                <img id="previewBuktiImg" src="" alt="Preview Bukti Pembayaran" class="img-fluid rounded d-none" style="max-height: 150px; object-fit: contain;">
+                                <div id="previewBuktiPdfName" class="text-dark small py-2 d-none" style="font-size: 0.85rem;">
+                                    <i class="fas fa-file-pdf text-danger me-1"></i> <span id="pdfFileName"></span>
+                                </div>
+                                <button type="button" id="clearBuktiBtn" class="btn btn-sm btn-outline-danger mt-2">
+                                    <i class="fas fa-times me-1"></i> Hapus File
+                                </button>
+                            </div>
+
+                            <div id="buktiErrorAlert" class="alert alert-danger mt-2 py-2 px-3 small" style="display: none;">
+                                <i class="fas fa-exclamation-circle me-1"></i> Bukti pembayaran wajib diunggah sesuai marketplace yang dipilih.
+                            </div>
+
+                            @error('bukti_transaksi')
+                                <div class="invalid-feedback d-block">{{ $message }}</div>
+                            @enderror
+                        </div>
+
                         {{-- Catatan --}}
                         <div class="mt-3">
                             <label class="form-label-custom" for="catatan">Catatan Tambahan (Opsional)</label>
@@ -536,7 +591,7 @@
                         </a>
                         <button type="submit" class="btn btn-primary-custom flex-fill justify-content-center shadow-sm" id="submitBtn">
                             <i class="fas fa-save"></i>
-                            <span>Simpan Pesanan</span>
+                            <span>Simpan</span>
                         </button>
                     </div>
                 </div>
@@ -556,6 +611,9 @@
     const rawProduks = @json($produksJson ?? []);
     const produksMap = {};
     rawProduks.forEach(p => produksMap[p.id] = p);
+
+    // Peta Konfigurasi Bukti Pembayaran per Marketplace
+    const buktiConfigByChannel = @json($buktiConfigByChannel ?? []);
 
     // State Keranjang
     let cart = {};
@@ -848,7 +906,79 @@
         });
     }
 
-    // 10. VALIDASI SEBELUM SUBMIT
+    // 10. SESUAIKAN BUKTI PEMBAYARAN DENGAN MARKETPLACE YANG DIPILIH
+    const channelSelect = document.getElementById('channelSelect');
+    const buktiTitleEl = document.getElementById('buktiMarketplaceTitle');
+    const buktiIconEl = document.getElementById('buktiMarketplaceIcon');
+    const buktiHintEl = document.getElementById('buktiMarketplaceHint');
+
+    function syncBuktiByChannel(channel) {
+        const cfg = buktiConfigByChannel[channel];
+        if (!cfg) return;
+
+        if (buktiTitleEl) buktiTitleEl.textContent = cfg.label;
+        if (buktiIconEl) {
+            buktiIconEl.className = 'fas ' + cfg.icon + ' me-1';
+            buktiIconEl.style.color = cfg.color;
+        }
+        if (buktiHintEl) buktiHintEl.textContent = cfg.hint;
+    }
+
+    if (channelSelect) {
+        syncBuktiByChannel(channelSelect.value);
+        channelSelect.addEventListener('change', function () {
+            syncBuktiByChannel(this.value);
+        });
+    }
+
+    // 11. PREVIEW FILE BUKTI PEMBAYARAN
+    const inputBukti = document.getElementById('bukti_transaksi');
+    const previewContainer = document.getElementById('previewBuktiContainer');
+    const previewImg = document.getElementById('previewBuktiImg');
+    const previewPdfName = document.getElementById('previewBuktiPdfName');
+    const pdfFileName = document.getElementById('pdfFileName');
+    const clearBuktiBtn = document.getElementById('clearBuktiBtn');
+
+    function resetBuktiPreview() {
+        if (inputBukti) inputBukti.value = '';
+        if (previewContainer) previewContainer.classList.add('d-none');
+        if (previewImg) {
+            previewImg.src = '';
+            previewImg.classList.add('d-none');
+        }
+        if (previewPdfName) previewPdfName.classList.add('d-none');
+    }
+
+    if (inputBukti) {
+        inputBukti.addEventListener('change', function () {
+            const buktiErrorEl = document.getElementById('buktiErrorAlert');
+            if (buktiErrorEl) buktiErrorEl.style.display = 'none';
+            inputBukti.classList.remove('is-invalid');
+
+            const file = this.files[0];
+            if (!file) {
+                resetBuktiPreview();
+                return;
+            }
+
+            previewContainer.classList.remove('d-none');
+            if (file.type.includes('image')) {
+                previewImg.src = URL.createObjectURL(file);
+                previewImg.classList.remove('d-none');
+                previewPdfName.classList.add('d-none');
+            } else {
+                previewImg.classList.add('d-none');
+                previewPdfName.classList.remove('d-none');
+                pdfFileName.textContent = file.name;
+            }
+        });
+    }
+
+    if (clearBuktiBtn) {
+        clearBuktiBtn.addEventListener('click', resetBuktiPreview);
+    }
+
+    // 12. VALIDASI SEBELUM SUBMIT
     const form = document.getElementById('pesananForm');
     if (form) {
         form.addEventListener('submit', function (e) {
@@ -857,6 +987,17 @@
                 const alertEl = document.getElementById('cartErrorAlert');
                 alertEl.style.display = 'block';
                 alertEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                return false;
+            }
+
+            if (!inputBukti || !inputBukti.files || inputBukti.files.length === 0) {
+                e.preventDefault();
+                const buktiErrorEl = document.getElementById('buktiErrorAlert');
+                if (buktiErrorEl) {
+                    buktiErrorEl.style.display = 'block';
+                    buktiErrorEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+                if (inputBukti) inputBukti.classList.add('is-invalid');
                 return false;
             }
 

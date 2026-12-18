@@ -265,6 +265,59 @@ class Transaksi extends Model
         };
     }
 
+    /**
+     * Konfigurasi tampilan dan panduan bukti pembayaran per marketplace.
+     *
+     * @return array<string, array{label: string, metode: string, hint: string, bg: string, color: string, border: string, icon: string}>
+     */
+    public static function getBuktiPembayaranConfigs(): array
+    {
+        return [
+            'shopee' => [
+                'label' => 'Bukti Pembayaran Shopee',
+                'metode' => 'Saldo Penjual Shopee',
+                'hint' => 'Upload screenshot rincian pesanan / penghasilan dari Shopee Seller Centre yang menampilkan dana masuk ke Saldo Penjual.',
+                'bg' => '#fff7ed',
+                'color' => '#c2410c',
+                'border' => '#ffedd5',
+                'icon' => 'fa-bag-shopping',
+            ],
+            'lazada' => [
+                'label' => 'Bukti Pembayaran Lazada',
+                'metode' => 'Saldo Penjual Lazada',
+                'hint' => 'Upload screenshot laporan keuangan / rincian pesanan dari Lazada Seller Center (Statement / Saldo Penjual).',
+                'bg' => '#eff6ff',
+                'color' => '#1d4ed8',
+                'border' => '#dbeafe',
+                'icon' => 'fa-cart-shopping',
+            ],
+            'tiktok' => [
+                'label' => 'Bukti Pembayaran TikTok Shop',
+                'metode' => 'Saldo TikTok Shop',
+                'hint' => 'Upload screenshot detail penyelesaian / penghasilan pesanan dari TikTok Shop Seller Center.',
+                'bg' => '#f8fafc',
+                'color' => '#0f172a',
+                'border' => '#e2e8f0',
+                'icon' => 'fa-store',
+            ],
+        ];
+    }
+
+    public function getBuktiPembayaranConfigAttribute(): array
+    {
+        $configs = self::getBuktiPembayaranConfigs();
+
+        return $configs[$this->channel] ?? [
+            'label' => 'Bukti Pembayaran '.$this->channel_label,
+            'metode' => $this->metode_bayar_label,
+            'hint' => 'Upload bukti pembayaran / penyelesaian pesanan dari marketplace.',
+            'bg' => '#f1f5f9',
+            'color' => '#475569',
+            'border' => '#e2e8f0',
+            'icon' => 'fa-shop',
+        ];
+    }
+
     public function getBuktiTransaksiUrlAttribute(): ?string
     {
         return $this->bukti_transaksi ? asset('storage/'.$this->bukti_transaksi) : null;

@@ -10,6 +10,7 @@ use App\Models\User;
 use App\Services\ShopeeImportService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Storage;
 use PhpOffice\PhpSpreadsheet\Spreadsheet;
 use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
 use Spatie\Permission\Models\Permission;
@@ -47,6 +48,8 @@ class ShopeeMonitoringTest extends TestCase
             'stok_minimal' => 5,
         ]);
 
+        Storage::fake('public');
+
         // 1. Test Pesanan TikTok Shop
         $response = $this->actingAs($user)->post(route('transaksi-penjualan.store'), [
             'channel' => 'tiktok',
@@ -57,6 +60,7 @@ class ShopeeMonitoringTest extends TestCase
             'nama_pelanggan' => 'customer_tiktok',
             'biaya_admin_marketplace' => 4000,
             'status_pesanan' => 'perlu_dikirim',
+            'bukti_transaksi' => UploadedFile::fake()->image('bukti-tiktok.jpg'),
             'items' => [
                 [
                     'produk_id' => $produk->id,
@@ -89,6 +93,7 @@ class ShopeeMonitoringTest extends TestCase
             'nama_pelanggan' => 'customer_lazada',
             'biaya_admin_marketplace' => 3500,
             'status_pesanan' => 'dikirim',
+            'bukti_transaksi' => UploadedFile::fake()->image('bukti-lazada.jpg'),
             'items' => [
                 [
                     'produk_id' => $produk->id,

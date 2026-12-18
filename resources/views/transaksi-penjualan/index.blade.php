@@ -651,6 +651,13 @@
                                 <div class="small text-muted font-monospace">
                                     <i class="fas fa-wallet text-muted me-1"></i>{{ $trx->metode_bayar_label }}
                                 </div>
+                                @if($trx->bukti_transaksi)
+                                    <a href="{{ $trx->bukti_transaksi_url }}" target="_blank"
+                                       class="badge text-decoration-none mt-1"
+                                       style="background: {{ $chBadge['bg'] }}; color: {{ $chBadge['color'] }}; border: 1px solid {{ $chBadge['border'] }}; font-size: 0.7rem;">
+                                        <i class="fas fa-paperclip me-1"></i>Bukti {{ $trx->channel_label }}
+                                    </a>
+                                @endif
                             </td>
                             <td>
                                 <span class="badge bg-light text-dark border">

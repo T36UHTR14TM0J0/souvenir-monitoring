@@ -440,11 +440,15 @@
                 @endif
             </div>
 
-            {{-- BUKTI TRANSAKSI JIKA ADA --}}
+            {{-- BUKTI PEMBAYARAN SESUAI MARKETPLACE --}}
             @if($transaksi->bukti_transaksi)
+            @php
+                $buktiCfg = $transaksi->bukti_pembayaran_config;
+            @endphp
             <div class="card card-modern bg-white p-3 mb-4">
                 <h6 class="fw-bold mb-2 text-dark" style="font-size: 0.85rem;">
-                    <i class="fas fa-paperclip text-primary me-1"></i> Bukti Transaksi Marketplace
+                    <i class="fas {{ $buktiCfg['icon'] }} me-1" style="color: {{ $buktiCfg['color'] }};"></i>
+                    {{ $buktiCfg['label'] }}
                 </h6>
                 @if($transaksi->is_pdf_bukti)
                     <div class="d-flex align-items-center justify-content-between p-3 bg-light rounded-3">
@@ -455,7 +459,7 @@
                     </div>
                 @else
                     <div class="text-center p-2 bg-light rounded-3">
-                        <img src="{{ $transaksi->bukti_transaksi_url }}" alt="Bukti Transaksi" class="img-fluid rounded" style="max-height: 220px; object-fit: contain;">
+                        <img src="{{ $transaksi->bukti_transaksi_url }}" alt="{{ $buktiCfg['label'] }}" class="img-fluid rounded" style="max-height: 220px; object-fit: contain;">
                         <div class="mt-2">
                             <a href="{{ $transaksi->bukti_transaksi_url }}" target="_blank" class="btn btn-sm btn-secondary-custom">
                                 <i class="fas fa-search-plus me-1"></i> Lihat Ukuran Penuh
