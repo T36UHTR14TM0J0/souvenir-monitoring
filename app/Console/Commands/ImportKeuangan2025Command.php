@@ -24,9 +24,12 @@ class ImportKeuangan2025Command extends Command
     {
         $filePath = $this->argument('file');
         if (! $filePath) {
-            $defaultExcel = 'C:/Users/teguh/Downloads/KEUANGAN TAHUN 2025 (2).xlsx';
+            $defaultExcel = 'E:/KEUANGAN TAHUN 2025 (2).xlsx';
+            $fallbackExcel = 'C:/Users/teguh/Downloads/KEUANGAN TAHUN 2025 (2).xlsx';
             if (file_exists($defaultExcel)) {
                 $filePath = $defaultExcel;
+            } elseif (file_exists($fallbackExcel)) {
+                $filePath = $fallbackExcel;
             } elseif (file_exists(database_path('data/import_keuangan_2025.json'))) {
                 $filePath = database_path('data/import_keuangan_2025.json');
             } else {
@@ -90,10 +93,12 @@ class ImportKeuangan2025Command extends Command
                 $tanggalClean = date('Ymd', strtotime($km['tanggal']));
                 $kode = sprintf('KM-%s-%04d', $tanggalClean, $kmIndex++);
 
-                $existing = KasMasuk::where('tanggal', $km['tanggal'])
-                    ->where('jumlah', $km['jumlah'])
-                    ->where('keterangan', $km['keterangan'])
-                    ->first();
+                $existing = ! empty($km['catatan'])
+                    ? KasMasuk::where('catatan', $km['catatan'])->first()
+                    : KasMasuk::where('tanggal', $km['tanggal'])
+                        ->where('jumlah', $km['jumlah'])
+                        ->where('keterangan', $km['keterangan'])
+                        ->first();
 
                 if (! $existing) {
                     KasMasuk::create([
@@ -125,11 +130,13 @@ class ImportKeuangan2025Command extends Command
                 $tanggalClean = date('Ymd', strtotime($p['tanggal']));
                 $kode = sprintf('PGL-%s-%04d', $tanggalClean, $pglIndex++);
 
-                $existing = Pengeluaran::where('tanggal', $p['tanggal'])
-                    ->where('jumlah', $p['jumlah'])
-                    ->where('keterangan', $p['keterangan'])
-                    ->where('tipe_alokasi', $p['tipe_alokasi'])
-                    ->first();
+                $existing = ! empty($p['catatan'])
+                    ? Pengeluaran::where('catatan', $p['catatan'])->first()
+                    : Pengeluaran::where('tanggal', $p['tanggal'])
+                        ->where('jumlah', $p['jumlah'])
+                        ->where('keterangan', $p['keterangan'])
+                        ->where('tipe_alokasi', $p['tipe_alokasi'])
+                        ->first();
 
                 if (! $existing) {
                     Pengeluaran::create([
@@ -331,7 +338,26 @@ class ImportKeuangan2025Command extends Command
     {
         $ketLower = strtolower($keterangan);
 
-        // 1. Kasbon Tim Karyawan
+        // Jika berasal dari kolom MODAL (D) di Excel, wajib masuk kategori modal (bahan_baku / jasa_produksi)
+        if ($isModal) {
+            if (str_contains($ketLower, 'motong') || str_contains($ketLower, 'print') || str_contains($ketLower, 'raja') || str_contains($ketLower, 'dunia baru') || str_contains($ketLower, 'sablon') || str_contains($ketLower, 'potong')) {
+                return [
+                    'tipe_alokasi' => 'bisnis',
+                    'kategori' => 'jasa_produksi',
+                    'karyawan_nama' => null,
+                    'status_kasbon' => null,
+                ];
+            }
+
+            return [
+                'tipe_alokasi' => 'bisnis',
+                'kategori' => 'bahan_baku',
+                'karyawan_nama' => null,
+                'status_kasbon' => null,
+            ];
+        }
+
+        // 1. Kasbon Tim Karyawan (kolom OPERASIONAL)
         if (str_contains($ketLower, 'kasbon')) {
             $nama = $this->extractNamaKaryawan($keterangan);
 
@@ -393,31 +419,11 @@ class ImportKeuangan2025Command extends Command
             ];
         }
 
-        // 7. Jasa Cetak & Potong Luar
-        if (str_contains($ketLower, 'motong') || str_contains($ketLower, 'print') || str_contains($ketLower, 'raja') || str_contains($ketLower, 'dunia baru') || str_contains($ketLower, 'sablon') || str_contains($ketLower, 'potong')) {
-            return [
-                'tipe_alokasi' => 'bisnis',
-                'kategori' => 'jasa_produksi',
-                'karyawan_nama' => null,
-                'status_kasbon' => null,
-            ];
-        }
-
-        // 8. Gaji & Upah
+        // 7. Gaji & Upah
         if (str_contains($ketLower, 'gaji') || str_contains($ketLower, 'upah')) {
             return [
                 'tipe_alokasi' => 'bisnis',
                 'kategori' => 'gaji',
-                'karyawan_nama' => null,
-                'status_kasbon' => null,
-            ];
-        }
-
-        // 9. Modal / Bahan Baku
-        if ($isModal) {
-            return [
-                'tipe_alokasi' => 'bisnis',
-                'kategori' => 'bahan_baku',
                 'karyawan_nama' => null,
                 'status_kasbon' => null,
             ];

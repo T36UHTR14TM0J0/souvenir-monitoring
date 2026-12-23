@@ -408,8 +408,8 @@ class TransaksiPenjualanController extends Controller
 
     public function destroy(Transaksi $transaksiPenjualan)
     {
-        if (! $transaksiPenjualan->tanggal->isToday()) {
-            return back()->with('error', 'Transaksi hanya bisa dihapus di hari yang sama.');
+        if ($transaksiPenjualan->status_pesanan !== 'siap_packing') {
+            return back()->with('error', 'Pesanan hanya dapat dihapus saat status masih Siap Packing.');
         }
 
         DB::beginTransaction();

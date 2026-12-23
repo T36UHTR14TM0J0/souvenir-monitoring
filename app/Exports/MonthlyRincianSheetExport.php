@@ -28,6 +28,9 @@ class MonthlyRincianSheetExport implements Export, FromArray, WithColumnWidths, 
 
     protected float $saldoAkhir = 0.0;
 
+    /** @var array<int, array{start: int, end: int}> */
+    protected array $dateMergeRanges = [];
+
     public function __construct(
         protected int $bulan,
         protected int $tahun
@@ -48,47 +51,55 @@ class MonthlyRincianSheetExport implements Export, FromArray, WithColumnWidths, 
         $combined = collect();
 
         foreach ($kasMasuk as $km) {
+            $tanggalCarbon = $km->tanggal instanceof Carbon ? $km->tanggal : Carbon::parse($km->tanggal);
             $combined->push([
                 'type' => 'kas_masuk',
-                'tanggal' => $km->tanggal,
+                'sort_order' => 0,
+                'tanggal_key' => $tanggalCarbon->format('Y-m-d'),
+                'tanggal_display' => $tanggalCarbon->format('n/j/Y'),
                 'id' => $km->id,
                 'nominal' => (float) $km->jumlah,
-                'keterangan' => $km->keterangan ?: 'PENERIMAAN SALDO / MODAL',
+                'keterangan' => strtoupper($km->keterangan ?: 'PENERIMAAN SALDO / MODAL'),
                 'is_modal' => false,
             ]);
         }
 
         foreach ($pengeluaran as $pg) {
-            $isModal = in_array($pg->kategori, ['bahan_baku', 'jasa_produksi', 'perlengkapan'], true);
+            $tanggalCarbon = $pg->tanggal instanceof Carbon ? $pg->tanggal : Carbon::parse($pg->tanggal);
+            $isModal = $pg->tipe_alokasi === 'bisnis'
+                && in_array($pg->kategori, ['bahan_baku', 'jasa_produksi', 'perlengkapan'], true);
 
-            $ket = $pg->keterangan;
+            $ket = trim((string) $pg->keterangan);
             if ($pg->tipe_alokasi === 'kasbon') {
                 $nama = $pg->karyawan_nama ? strtoupper($pg->karyawan_nama).' [ KASBON ]' : 'KASBON KARYAWAN';
-                if ($ket && ! str_contains(strtoupper($ket), strtoupper($pg->karyawan_nama ?? 'KASBON'))) {
+                if ($ket !== '' && ! str_contains(strtoupper($ket), strtoupper($pg->karyawan_nama ?? 'KASBON'))) {
                     $ket = $nama.' - '.$ket;
                 } else {
                     $ket = $nama;
                 }
             } elseif ($pg->tipe_alokasi === 'pribadi') {
-                $ket = str_starts_with(strtoupper($ket ?: ''), '[ PRIVE ]') ? $ket : '[ PRIVE ] '.($ket ?: $pg->kategori_label);
+                $ket = str_starts_with(strtoupper($ket), '[ PRIVE ]') ? $ket : '[ PRIVE ] '.($ket !== '' ? $ket : $pg->kategori_label);
             }
 
             $combined->push([
                 'type' => 'pengeluaran',
-                'tanggal' => $pg->tanggal,
+                'sort_order' => 1,
+                'tanggal_key' => $tanggalCarbon->format('Y-m-d'),
+                'tanggal_display' => $tanggalCarbon->format('n/j/Y'),
                 'id' => $pg->id,
                 'nominal' => (float) $pg->jumlah,
-                'keterangan' => strtoupper($ket ?: $pg->kategori_label),
+                'keterangan' => strtoupper($ket !== '' ? $ket : $pg->kategori_label),
                 'is_modal' => $isModal,
             ]);
         }
 
-        $sorted = $combined->sort(function ($a, $b) {
-            $dateA = $a['tanggal'] instanceof Carbon ? $a['tanggal']->format('Y-m-d') : (string) $a['tanggal'];
-            $dateB = $b['tanggal'] instanceof Carbon ? $b['tanggal']->format('Y-m-d') : (string) $b['tanggal'];
-            $cmp = strcmp($dateA, $dateB);
+        $sorted = $combined->sort(function (array $a, array $b): int {
+            $cmp = strcmp($a['tanggal_key'], $b['tanggal_key']);
             if ($cmp !== 0) {
                 return $cmp;
+            }
+            if ($a['sort_order'] !== $b['sort_order']) {
+                return $a['sort_order'] <=> $b['sort_order'];
             }
 
             return $a['id'] <=> $b['id'];
@@ -96,6 +107,7 @@ class MonthlyRincianSheetExport implements Export, FromArray, WithColumnWidths, 
 
         $runningSaldo = 0.0;
         $no = 1;
+        $this->dateMergeRanges = [];
 
         if ($sorted->isEmpty()) {
             $this->rows[] = [
@@ -111,43 +123,64 @@ class MonthlyRincianSheetExport implements Export, FromArray, WithColumnWidths, 
                 null,
                 null,
                 null,
+                null,
             ];
         } else {
-            foreach ($sorted as $item) {
-                $operasional = null;
-                $modal = null;
-                $penerimaan = null;
+            $groupedByDate = $sorted->groupBy('tanggal_key');
+            $currentExcelRow = 4;
 
-                if ($item['type'] === 'kas_masuk') {
-                    $penerimaan = $item['nominal'];
-                    $runningSaldo += $penerimaan;
-                    $this->totalPenerimaan += $penerimaan;
-                } else {
-                    if ($item['is_modal']) {
-                        $modal = $item['nominal'];
-                        $this->totalModal += $modal;
-                    } else {
-                        $operasional = $item['nominal'];
-                        $this->totalOperasional += $operasional;
+            foreach ($groupedByDate as $items) {
+                $startRow = $currentExcelRow;
+                $dailyTotalBelanja = 0.0;
+
+                foreach ($items as $item) {
+                    if ($item['type'] === 'pengeluaran') {
+                        $dailyTotalBelanja += $item['nominal'];
                     }
-                    $runningSaldo -= $item['nominal'];
                 }
 
-                // Baris data dengan 12 kolom (A sampai L) sesuai struktur Excel asli klien
-                $this->rows[] = [
-                    $no++,
-                    $operasional,
-                    null, // Col C (di-merge dengan B)
-                    $modal, // Col D (MODAL)
-                    $penerimaan, // Col E (PENERIMAAN DEBIT)
-                    null, // Col F (di-merge dengan E)
-                    null, // Col G (di-merge dengan E)
-                    $item['keterangan'], // Col H (KETERANGAN)
-                    null, // Col I (di-merge dengan H)
-                    null, // Col J (di-merge dengan H)
-                    $runningSaldo, // Col K (SALDO TOTAL/HARI)
-                    null, // Col L (di-merge dengan K)
-                ];
+                foreach ($items as $idx => $item) {
+                    $operasional = null;
+                    $modal = null;
+                    $penerimaan = null;
+
+                    if ($item['type'] === 'kas_masuk') {
+                        $penerimaan = $item['nominal'];
+                        $runningSaldo += $penerimaan;
+                        $this->totalPenerimaan += $penerimaan;
+                    } else {
+                        if ($item['is_modal']) {
+                            $modal = $item['nominal'];
+                            $this->totalModal += $modal;
+                        } else {
+                            $operasional = $item['nominal'];
+                            $this->totalOperasional += $operasional;
+                        }
+                        $runningSaldo -= $item['nominal'];
+                    }
+
+                    // Baris data dengan 13 kolom (A sampai M) sesuai struktur Excel asli klien
+                    $this->rows[] = [
+                        $no++,
+                        $operasional,
+                        null, // Col C (di-merge dengan B)
+                        $modal, // Col D (MODAL)
+                        $penerimaan, // Col E (PENERIMAAN DEBIT)
+                        null, // Col F (di-merge dengan E)
+                        null, // Col G (di-merge dengan E)
+                        $item['keterangan'], // Col H (KETERANGAN)
+                        null, // Col I (di-merge dengan H)
+                        null, // Col J (di-merge dengan H)
+                        $idx === 0 ? $dailyTotalBelanja : null, // Col K (SALDO TOTAL/HARI di-merge per tanggal)
+                        null, // Col L (di-merge dengan K)
+                        $idx === 0 ? $item['tanggal_display'] : null, // Col M (TANGGAL di-merge per tanggal)
+                    ];
+
+                    $currentExcelRow++;
+                }
+
+                $endRow = $currentExcelRow - 1;
+                $this->dateMergeRanges[] = ['start' => $startRow, 'end' => $endRow];
             }
         }
 
@@ -155,17 +188,18 @@ class MonthlyRincianSheetExport implements Export, FromArray, WithColumnWidths, 
 
         // Baris TOTAL di bagian akhir tabel
         $this->rows[] = [
-            'TOTAL',
+            'TOTAL:',
             $this->totalOperasional,
             null,
             $this->totalModal,
             $this->totalPenerimaan,
             null,
             null,
-            'TOTAL BELANJA (MODAL + OPERASIONAL): Rp '.number_format($this->totalOperasional + $this->totalModal, 0, ',', '.'),
+            'TOTAL BELANJA: Rp '.number_format($this->totalOperasional + $this->totalModal, 0, ',', '.').' | SISA KAS: Rp '.number_format($this->saldoAkhir, 0, ',', '.'),
             null,
             null,
             $this->saldoAkhir,
+            null,
             null,
         ];
     }
@@ -182,7 +216,7 @@ class MonthlyRincianSheetExport implements Export, FromArray, WithColumnWidths, 
 
     public function title(): string
     {
-        return Carbon::create(null, $this->bulan, 1)->translatedFormat('F');
+        return Carbon::create(null, $this->bulan, 1)->locale('id')->translatedFormat('F');
     }
 
     public function columnWidths(): array
@@ -200,6 +234,7 @@ class MonthlyRincianSheetExport implements Export, FromArray, WithColumnWidths, 
             'J' => 3.5,
             'K' => 18.0,
             'L' => 3.5,
+            'M' => 14.0,
         ];
     }
 
@@ -213,7 +248,7 @@ class MonthlyRincianSheetExport implements Export, FromArray, WithColumnWidths, 
                 // -------------------------------------------------------------
                 // 1. BARIS 1: JUDUL UTAMA (Colspan A1:L1)
                 // -------------------------------------------------------------
-                $namaBulan = strtoupper(Carbon::create(null, $this->bulan, 1)->translatedFormat('F'));
+                $namaBulan = strtoupper(Carbon::create(null, $this->bulan, 1)->locale('id')->translatedFormat('F'));
                 $sheet->setCellValue('A1', "RINCIAN PEMBELANJAAN BULAN {$namaBulan}");
                 $sheet->mergeCells('A1:L1');
                 $sheet->getStyle('A1:L1')->applyFromArray([
@@ -291,6 +326,15 @@ class MonthlyRincianSheetExport implements Export, FromArray, WithColumnWidths, 
                     'alignment' => ['horizontal' => Alignment::HORIZONTAL_CENTER, 'vertical' => Alignment::VERTICAL_CENTER],
                 ]);
 
+                // M1:M3 -> TANGGAL (Rowspan 3 baris, sesuai Excel asli)
+                $sheet->setCellValue('M1', 'TANGGAL');
+                $sheet->mergeCells('M1:M3');
+                $sheet->getStyle('M1:M3')->applyFromArray([
+                    'font' => ['name' => 'Calibri', 'size' => 11, 'bold' => true, 'color' => ['rgb' => '000000']],
+                    'fill' => ['fillType' => Fill::FILL_SOLID, 'startColor' => ['rgb' => '9DC3E6']],
+                    'alignment' => ['horizontal' => Alignment::HORIZONTAL_CENTER, 'vertical' => Alignment::VERTICAL_CENTER],
+                ]);
+
                 $sheet->getRowDimension(2)->setRowHeight(20);
                 $sheet->getRowDimension(3)->setRowHeight(20);
 
@@ -301,9 +345,29 @@ class MonthlyRincianSheetExport implements Export, FromArray, WithColumnWidths, 
                     $sheet->mergeCells("B{$r}:C{$r}");
                     $sheet->mergeCells("E{$r}:G{$r}");
                     $sheet->mergeCells("H{$r}:J{$r}");
-                    $sheet->mergeCells("K{$r}:L{$r}");
+                    if ($r === $highestRow || empty($this->dateMergeRanges)) {
+                        $sheet->mergeCells("K{$r}:L{$r}");
+                    }
 
                     $sheet->getRowDimension($r)->setRowHeight(20);
+                }
+
+                // Merge blok tanggal untuk kolom K:L (SALDO TOTAL/HARI) dan M (TANGGAL)
+                foreach ($this->dateMergeRanges as $range) {
+                    $start = $range['start'];
+                    $end = $range['end'];
+                    $sheet->mergeCells("K{$start}:L{$end}");
+                    if ($end > $start) {
+                        $sheet->mergeCells("M{$start}:M{$end}");
+                    }
+                    $sheet->getStyle("K{$start}:L{$end}")->applyFromArray([
+                        'fill' => ['fillType' => Fill::FILL_SOLID, 'startColor' => ['rgb' => 'D9D9D9']],
+                        'alignment' => ['vertical' => Alignment::VERTICAL_CENTER],
+                    ]);
+                    $sheet->getStyle("M{$start}:M{$end}")->applyFromArray([
+                        'fill' => ['fillType' => Fill::FILL_SOLID, 'startColor' => ['rgb' => 'DEEBF7']],
+                        'alignment' => ['horizontal' => Alignment::HORIZONTAL_CENTER, 'vertical' => Alignment::VERTICAL_CENTER],
+                    ]);
                 }
 
                 // -------------------------------------------------------------
@@ -316,14 +380,23 @@ class MonthlyRincianSheetExport implements Export, FromArray, WithColumnWidths, 
                     $sheet->getStyle("E4:G{$highestRow}")->getAlignment()->setHorizontal(Alignment::HORIZONTAL_RIGHT);
                     $sheet->getStyle("H4:J{$highestRow}")->getAlignment()->setHorizontal(Alignment::HORIZONTAL_LEFT);
                     $sheet->getStyle("K4:L{$highestRow}")->getAlignment()->setHorizontal(Alignment::HORIZONTAL_RIGHT);
+                    $sheet->getStyle("M4:M{$highestRow}")->getAlignment()->setHorizontal(Alignment::HORIZONTAL_CENTER);
 
-                    // Number format Rupiah Excel
-                    $sheet->getStyle("B4:D{$highestRow}")->getNumberFormat()->setFormatCode('#,##0');
-                    $sheet->getStyle("E4:G{$highestRow}")->getNumberFormat()->setFormatCode('#,##0');
-                    $sheet->getStyle("K4:L{$highestRow}")->getNumberFormat()->setFormatCode('#,##0');
+                    // Number format Rupiah Excel (sesuai format asli klien)
+                    $rupiahFormat = '_-"Rp"* #,##0_-;-"Rp"* #,##0_-;_-"Rp"* "-"_-;_-@_-';
+                    $sheet->getStyle("B4:D{$highestRow}")->getNumberFormat()->setFormatCode($rupiahFormat);
+                    $sheet->getStyle("E4:G{$highestRow}")->getNumberFormat()->setFormatCode($rupiahFormat);
+                    $sheet->getStyle("K4:L{$highestRow}")->getNumberFormat()->setFormatCode($rupiahFormat);
 
-                    // Border seluruh tabel dari A1 sampai L{highestRow}
-                    $sheet->getStyle("A1:L{$highestRow}")->applyFromArray([
+                    if ($highestRow > 4) {
+                        $lastDataRow = $highestRow - 1;
+                        $sheet->setCellValue("B{$highestRow}", "=SUM(B4:C{$lastDataRow})");
+                        $sheet->setCellValue("D{$highestRow}", "=SUM(D4:D{$lastDataRow})");
+                        $sheet->setCellValue("E{$highestRow}", "=SUM(E4:G{$lastDataRow})");
+                    }
+
+                    // Border seluruh tabel dari A1 sampai M{highestRow}
+                    $sheet->getStyle("A1:M{$highestRow}")->applyFromArray([
                         'borders' => [
                             'allBorders' => [
                                 'borderStyle' => Border::BORDER_THIN,
@@ -333,9 +406,9 @@ class MonthlyRincianSheetExport implements Export, FromArray, WithColumnWidths, 
                     ]);
 
                     // Style khusus baris TOTAL terakhir
-                    $sheet->getStyle("A{$highestRow}:L{$highestRow}")->applyFromArray([
+                    $sheet->getStyle("A{$highestRow}:M{$highestRow}")->applyFromArray([
                         'font' => ['name' => 'Calibri', 'size' => 11, 'bold' => true, 'color' => ['rgb' => '000000']],
-                        'fill' => ['fillType' => Fill::FILL_SOLID, 'startColor' => ['rgb' => 'BDD7EE']],
+                        'fill' => ['fillType' => Fill::FILL_SOLID, 'startColor' => ['rgb' => 'FFFF00']],
                         'borders' => [
                             'top' => ['borderStyle' => Border::BORDER_THIN, 'color' => ['rgb' => '4472C4']],
                             'bottom' => ['borderStyle' => Border::BORDER_DOUBLE, 'color' => ['rgb' => '4472C4']],

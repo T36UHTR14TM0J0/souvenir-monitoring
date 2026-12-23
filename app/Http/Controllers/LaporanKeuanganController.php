@@ -36,6 +36,10 @@ class LaporanKeuanganController extends Controller
         $tab = $this->resolveAuthorizedTab($request);
         $bulan = $request->get('bulan', 'all');   // 1-12 atau 'all'
         $alokasi = (string) $request->get('alokasi', 'all');
+        $viewMode = (string) $request->get('view', 'buku-kas');
+        if (! in_array($viewMode, ['buku-kas', 'rekap'], true)) {
+            $viewMode = 'buku-kas';
+        }
         $tahunList = $this->getTahunList();
         $tahun = $this->resolveDefaultYear($request, $tahunList);
 
@@ -44,7 +48,7 @@ class LaporanKeuanganController extends Controller
         $bulanList = $this->getBulanList();
 
         return view('laporan.keuangan', array_merge($data, compact(
-            'tab', 'bulan', 'tahun', 'tahunList', 'bulanList'
+            'tab', 'bulan', 'tahun', 'tahunList', 'bulanList', 'viewMode'
         ), ['withChart' => true]));
     }
 
@@ -56,13 +60,17 @@ class LaporanKeuanganController extends Controller
         $tab = $this->resolveAuthorizedTab($request);
         $bulan = $request->get('bulan', 'all');
         $alokasi = (string) $request->get('alokasi', 'all');
+        $viewMode = (string) $request->get('view', 'buku-kas');
+        if (! in_array($viewMode, ['buku-kas', 'rekap'], true)) {
+            $viewMode = 'buku-kas';
+        }
         $tahun = $this->resolveDefaultYear($request, $this->getTahunList());
 
         $data = $this->resolveTabData($tab, $bulan, $tahun, $alokasi);
         $bulanList = $this->getBulanList();
 
         $pdf = Pdf::loadView('laporan.keuangan-pdf', array_merge($data, compact(
-            'tab', 'bulan', 'tahun', 'bulanList'
+            'tab', 'bulan', 'tahun', 'bulanList', 'viewMode'
         )));
 
         $pdf->setPaper('A4', in_array($tab, ['keuangan', 'laba-rugi', 'penjualan'], true) ? 'landscape' : 'portrait');
@@ -81,7 +89,12 @@ class LaporanKeuanganController extends Controller
         $tab = $this->resolveAuthorizedTab($request);
         $bulan = $request->get('bulan', 'all');
         $alokasi = (string) $request->get('alokasi', 'all');
+        $viewMode = (string) $request->get('view', 'buku-kas');
         $tahun = $this->resolveDefaultYear($request, $this->getTahunList());
+
+        if ($tab === 'keuangan' && $viewMode === 'buku-kas') {
+            return $this->exportExcelFormatKlien($request);
+        }
 
         $data = $this->resolveTabData($tab, $bulan, $tahun, $alokasi);
         $rows = $this->transformToExcelRows($tab, $data);
@@ -214,10 +227,17 @@ class LaporanKeuanganController extends Controller
         $totalKasKeluar = (float) array_sum(array_column($rows, 'total_kas_keluar'));
         $totalSisaKas = $totalPemasukan - $totalKasKeluar;
 
-        // Rekap Kas Keluar per Kategori
+        // Rekap Kas Keluar per Kategori (sesuai filter alokasi)
         $pengQuery = Pengeluaran::query()->whereYear('tanggal', $tahun);
         if ($bulan !== 'all') {
             $pengQuery->whereMonth('tanggal', (int) $bulan);
+        }
+        if ($alokasi === 'bisnis') {
+            $pengQuery->bisnis();
+        } elseif ($alokasi === 'pribadi') {
+            $pengQuery->pribadi();
+        } elseif ($alokasi === 'kasbon') {
+            $pengQuery->kasbon();
         }
         $pengeluarans = $pengQuery->get();
         $perKategori = $pengeluarans->groupBy('kategori')->map(function ($items, $kategori) use ($totalKasKeluar) {
@@ -232,15 +252,31 @@ class LaporanKeuanganController extends Controller
         })->sortByDesc('total')->values();
 
         // Daftar Kas Masuk (Modal & Pendapatan Lain)
-        $kmQuery = KasMasuk::query()->whereYear('tanggal', $tahun)->orderByDesc('tanggal');
-        if ($bulan !== 'all') {
-            $kmQuery->whereMonth('tanggal', (int) $bulan);
+        $kasMasuks = collect();
+        if (in_array($alokasi, ['all', 'bisnis'], true)) {
+            $kmQuery = KasMasuk::query()->whereYear('tanggal', $tahun)->orderByDesc('tanggal');
+            if ($bulan !== 'all') {
+                $kmQuery->whereMonth('tanggal', (int) $bulan);
+            }
+            $kasMasuks = $kmQuery->get();
         }
-        $kasMasuks = $kmQuery->get();
+
+        // Pencarian pada Rekap Bulanan
+        $search = trim((string) request()->get('search', ''));
+        if ($search !== '') {
+            $qLower = mb_strtolower($search);
+            $rows = array_values(array_filter(
+                $rows,
+                fn (array $r): bool => str_contains(mb_strtolower((string) $r['label']), $qLower)
+            ));
+        }
+
+        $bukuKas = $this->buildBukuKasHarian($bulan, $tahun, $alokasi, $search);
 
         return [
             'alokasi' => $alokasi,
             'rows' => $rows,
+            'buku_kas' => $bukuKas,
             'per_kategori' => $perKategori,
             'kas_masuks' => $kasMasuks,
             'total' => [
@@ -319,6 +355,162 @@ class LaporanKeuanganController extends Controller
             'kas_keluar_operasional' => $kasKeluarOperasional,
             'total_kas_keluar' => $totalKasKeluar,
             'sisa_kas' => $totalPemasukan - $totalKasKeluar,
+        ];
+    }
+
+    /**
+     * Bangun data Buku Kas Harian (Format Excel Asli Klien: Operasional, Modal, Penerimaan Debit, Keterangan, Saldo Total/Hari, Tanggal).
+     */
+    private function buildBukuKasHarian(string|int $bulan, int $tahun, string $alokasi = 'all', string $search = ''): array
+    {
+        $combined = collect();
+
+        if (in_array($alokasi, ['all', 'bisnis'], true)) {
+            $kmQuery = KasMasuk::query()->whereYear('tanggal', $tahun);
+            if ($bulan !== 'all') {
+                $kmQuery->whereMonth('tanggal', (int) $bulan);
+            }
+
+            foreach ($kmQuery->get() as $km) {
+                $tanggalCarbon = $km->tanggal instanceof Carbon ? $km->tanggal : Carbon::parse($km->tanggal);
+                $ket = $km->keterangan ?: ($km->tipe === 'modal_pemilik' ? 'MODAL PERHARI / SALDO' : 'PENDAPATAN LAIN');
+
+                $combined->push([
+                    'type' => 'kas_masuk',
+                    'sort_order' => 0,
+                    'id' => $km->id,
+                    'kode' => $km->kode_transaksi,
+                    'tanggal_key' => $tanggalCarbon->format('Y-m-d'),
+                    'tanggal_display' => $tanggalCarbon->format('d/m/Y'),
+                    'operasional' => null,
+                    'modal' => null,
+                    'penerimaan_debit' => (float) $km->jumlah,
+                    'keterangan' => strtoupper($ket),
+                    'kategori_label' => $km->tipe_label,
+                    'tipe_alokasi' => 'kas_masuk',
+                ]);
+            }
+        }
+
+        $pgQuery = Pengeluaran::query()->whereYear('tanggal', $tahun);
+        if ($bulan !== 'all') {
+            $pgQuery->whereMonth('tanggal', (int) $bulan);
+        }
+        if ($alokasi === 'bisnis') {
+            $pgQuery->bisnis();
+        } elseif ($alokasi === 'pribadi') {
+            $pgQuery->pribadi();
+        } elseif ($alokasi === 'kasbon') {
+            $pgQuery->kasbon();
+        }
+
+        foreach ($pgQuery->get() as $pg) {
+            $tanggalCarbon = $pg->tanggal instanceof Carbon ? $pg->tanggal : Carbon::parse($pg->tanggal);
+            $isModal = $pg->tipe_alokasi === 'bisnis'
+                && in_array($pg->kategori, ['bahan_baku', 'jasa_produksi', 'perlengkapan'], true);
+
+            $ket = trim((string) $pg->keterangan);
+            if ($pg->tipe_alokasi === 'kasbon') {
+                $nama = $pg->karyawan_nama ? strtoupper($pg->karyawan_nama).' [ KASBON ]' : 'KASBON KARYAWAN';
+                $ket = ($ket !== '' && ! str_contains(strtoupper($ket), strtoupper($pg->karyawan_nama ?? 'KASBON')))
+                    ? $nama.' - '.$ket
+                    : $nama;
+            } elseif ($pg->tipe_alokasi === 'pribadi') {
+                $ket = str_starts_with(strtoupper($ket), '[ PRIVE ]')
+                    ? $ket
+                    : '[ PRIVE ] '.($ket !== '' ? $ket : $pg->kategori_label);
+            } elseif ($ket === '') {
+                $ket = $pg->kategori_label;
+            }
+
+            $nominal = (float) $pg->jumlah;
+
+            $combined->push([
+                'type' => 'pengeluaran',
+                'sort_order' => 1,
+                'id' => $pg->id,
+                'kode' => $pg->kode_pengeluaran,
+                'tanggal_key' => $tanggalCarbon->format('Y-m-d'),
+                'tanggal_display' => $tanggalCarbon->format('d/m/Y'),
+                'operasional' => $isModal ? null : $nominal,
+                'modal' => $isModal ? $nominal : null,
+                'penerimaan_debit' => null,
+                'keterangan' => strtoupper($ket),
+                'kategori_label' => $pg->kategori_label,
+                'tipe_alokasi' => $pg->tipe_alokasi,
+            ]);
+        }
+
+        if ($search !== '') {
+            $qLower = mb_strtolower($search);
+            $combined = $combined->filter(function (array $item) use ($qLower): bool {
+                return str_contains(mb_strtolower($item['keterangan']), $qLower)
+                    || str_contains(mb_strtolower((string) $item['kode']), $qLower)
+                    || str_contains(mb_strtolower((string) $item['kategori_label']), $qLower)
+                    || str_contains(mb_strtolower($item['tanggal_display']), $qLower);
+            });
+        }
+
+        $sorted = $combined->sort(function (array $a, array $b): int {
+            $cmp = strcmp($a['tanggal_key'], $b['tanggal_key']);
+            if ($cmp !== 0) {
+                return $cmp;
+            }
+            if ($a['sort_order'] !== $b['sort_order']) {
+                return $a['sort_order'] <=> $b['sort_order'];
+            }
+
+            return $a['id'] <=> $b['id'];
+        })->values();
+
+        // Hitung total belanja per tanggal & running saldo kas
+        $groupedByDate = $sorted->groupBy('tanggal_key');
+        $dailySummary = [];
+        $runningSaldo = 0.0;
+
+        foreach ($groupedByDate as $dateKey => $items) {
+            $dailyOperasional = (float) $items->sum(fn (array $i) => $i['operasional'] ?? 0);
+            $dailyModal = (float) $items->sum(fn (array $i) => $i['modal'] ?? 0);
+            $dailyPenerimaan = (float) $items->sum(fn (array $i) => $i['penerimaan_debit'] ?? 0);
+            $dailyBelanja = $dailyOperasional + $dailyModal;
+            $runningSaldo += ($dailyPenerimaan - $dailyBelanja);
+
+            $dailySummary[$dateKey] = [
+                'rowspan' => $items->count(),
+                'total_belanja_harian' => $dailyBelanja,
+                'sisa_saldo_harian' => $runningSaldo,
+            ];
+        }
+
+        $rows = [];
+        $seenDates = [];
+        $no = 1;
+
+        foreach ($sorted as $item) {
+            $dateKey = $item['tanggal_key'];
+            $isFirst = ! isset($seenDates[$dateKey]);
+            $seenDates[$dateKey] = true;
+
+            $rows[] = array_merge($item, [
+                'no' => $no++,
+                'is_first_in_date' => $isFirst,
+                'date_rowspan' => $dailySummary[$dateKey]['rowspan'],
+                'total_belanja_harian' => $dailySummary[$dateKey]['total_belanja_harian'],
+                'sisa_saldo_harian' => $dailySummary[$dateKey]['sisa_saldo_harian'],
+            ]);
+        }
+
+        $totalOperasional = (float) $sorted->sum(fn (array $i) => $i['operasional'] ?? 0);
+        $totalModal = (float) $sorted->sum(fn (array $i) => $i['modal'] ?? 0);
+        $totalPenerimaan = (float) $sorted->sum(fn (array $i) => $i['penerimaan_debit'] ?? 0);
+
+        return [
+            'rows' => $rows,
+            'total_operasional' => $totalOperasional,
+            'total_modal' => $totalModal,
+            'total_penerimaan' => $totalPenerimaan,
+            'total_belanja' => $totalOperasional + $totalModal,
+            'saldo_akhir' => $totalPenerimaan - ($totalOperasional + $totalModal),
         ];
     }
 

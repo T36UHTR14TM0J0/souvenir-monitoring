@@ -253,49 +253,110 @@
             </tr>
         </table>
 
-        <div class="section-title">Rekap Arus Keuangan Bulanan &mdash; Alokasi: {{ $alokasiPdfLabel }}</div>
-        <table class="data-table">
-            <thead>
-                <tr>
-                    <th style="width: 18%; text-align: left;">Bulan</th>
-                    <th style="text-align: right;">Penjualan Bersih (Pesanan)</th>
-                    <th style="text-align: right;">Kas Masuk (Modal &amp; Lain)</th>
-                    <th style="text-align: right;">Total Pemasukan</th>
-                    <th style="text-align: right;">Total Kas Keluar</th>
-                    <th style="text-align: right;">Sisa Kas / Selisih</th>
-                </tr>
-            </thead>
-            <tbody>
-                @forelse($rows as $row)
+        @if(($viewMode ?? 'buku-kas') === 'buku-kas')
+            @php
+                $bukuKasRowsPdf = $buku_kas['rows'] ?? [];
+            @endphp
+            <div class="section-title">Rincian Pembelanjaan &amp; Buku Kas Harian &mdash; Alokasi: {{ $alokasiPdfLabel }}</div>
+            <table class="data-table">
+                <thead>
                     <tr>
-                        <td>{{ $row['label'] }}</td>
-                        <td>Rp {{ number_format($row['penjualan_bersih'], 0, ',', '.') }}</td>
-                        <td>Rp {{ number_format($row['kas_masuk_lain'], 0, ',', '.') }}</td>
-                        <td class="text-green">Rp {{ number_format($row['total_pemasukan'], 0, ',', '.') }}</td>
-                        <td class="text-red">Rp {{ number_format($row['total_kas_keluar'], 0, ',', '.') }}</td>
-                        <td class="{{ $row['sisa_kas'] >= 0 ? 'text-green' : 'text-red' }}">
-                            {{ $row['sisa_kas'] >= 0 ? '' : '-' }}Rp {{ number_format(abs($row['sisa_kas']), 0, ',', '.') }}
+                        <th rowspan="2" style="width: 5%; text-align: center;">NO</th>
+                        <th colspan="2" style="text-align: center;">PENGELUARAN</th>
+                        <th rowspan="2" style="width: 15%; text-align: right;">PENERIMAAN DEBIT</th>
+                        <th rowspan="2" style="width: 28%; text-align: left;">KETERANGAN</th>
+                        <th rowspan="2" style="width: 16%; text-align: right;">SALDO TOTAL/HARI</th>
+                        <th rowspan="2" style="width: 10%; text-align: center;">TANGGAL</th>
+                    </tr>
+                    <tr>
+                        <th style="width: 13%; text-align: right;">OPERASIONAL</th>
+                        <th style="width: 13%; text-align: right;">MODAL</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @forelse($bukuKasRowsPdf as $row)
+                        <tr>
+                            <td class="text-center">{{ $row['no'] }}</td>
+                            <td class="text-red">{{ $row['operasional'] ? 'Rp ' . number_format($row['operasional'], 0, ',', '.') : '' }}</td>
+                            <td class="text-navy">{{ $row['modal'] ? 'Rp ' . number_format($row['modal'], 0, ',', '.') : '' }}</td>
+                            <td class="text-green">{{ $row['penerimaan_debit'] ? 'Rp ' . number_format($row['penerimaan_debit'], 0, ',', '.') : '' }}</td>
+                            <td class="text-left">{{ $row['keterangan'] }}</td>
+                            @if($row['is_first_in_date'])
+                                <td rowspan="{{ $row['date_rowspan'] }}" style="background-color: #f3f4f6; font-weight: bold;">
+                                    Rp {{ number_format($row['total_belanja_harian'], 0, ',', '.') }}
+                                </td>
+                                <td rowspan="{{ $row['date_rowspan'] }}" class="text-center" style="background-color: #eff6ff;">
+                                    {{ $row['tanggal_display'] }}
+                                </td>
+                            @endif
+                        </tr>
+                    @empty
+                        <tr>
+                            <td colspan="7" class="empty-row">Belum ada transaksi Kas Masuk atau Pengeluaran pada periode ini.</td>
+                        </tr>
+                    @endforelse
+                </tbody>
+                @if(count($bukuKasRowsPdf) > 0)
+                    <tfoot>
+                        <tr>
+                            <td class="text-center">TOTAL</td>
+                            <td class="text-red">Rp {{ number_format($buku_kas['total_operasional'] ?? 0, 0, ',', '.') }}</td>
+                            <td class="text-navy">Rp {{ number_format($buku_kas['total_modal'] ?? 0, 0, ',', '.') }}</td>
+                            <td class="text-green">Rp {{ number_format($buku_kas['total_penerimaan'] ?? 0, 0, ',', '.') }}</td>
+                            <td class="text-left">Total Belanja: Rp {{ number_format($buku_kas['total_belanja'] ?? 0, 0, ',', '.') }}</td>
+                            <td class="{{ ($buku_kas['saldo_akhir'] ?? 0) >= 0 ? 'text-green' : 'text-red' }}">
+                                Sisa: {{ ($buku_kas['saldo_akhir'] ?? 0) >= 0 ? '' : '-' }}Rp {{ number_format(abs($buku_kas['saldo_akhir'] ?? 0), 0, ',', '.') }}
+                            </td>
+                            <td class="text-center">-</td>
+                        </tr>
+                    </tfoot>
+                @endif
+            </table>
+        @else
+            <div class="section-title">Rekap Arus Keuangan Bulanan &mdash; Alokasi: {{ $alokasiPdfLabel }}</div>
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th style="width: 18%; text-align: left;">Bulan</th>
+                        <th style="text-align: right;">Penjualan Bersih (Pesanan)</th>
+                        <th style="text-align: right;">Kas Masuk (Modal &amp; Lain)</th>
+                        <th style="text-align: right;">Total Pemasukan</th>
+                        <th style="text-align: right;">Total Kas Keluar</th>
+                        <th style="text-align: right;">Sisa Kas / Selisih</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @forelse($rows as $row)
+                        <tr>
+                            <td>{{ $row['label'] }}</td>
+                            <td>Rp {{ number_format($row['penjualan_bersih'], 0, ',', '.') }}</td>
+                            <td>Rp {{ number_format($row['kas_masuk_lain'], 0, ',', '.') }}</td>
+                            <td class="text-green">Rp {{ number_format($row['total_pemasukan'], 0, ',', '.') }}</td>
+                            <td class="text-red">Rp {{ number_format($row['total_kas_keluar'], 0, ',', '.') }}</td>
+                            <td class="{{ $row['sisa_kas'] >= 0 ? 'text-green' : 'text-red' }}">
+                                {{ $row['sisa_kas'] >= 0 ? '' : '-' }}Rp {{ number_format(abs($row['sisa_kas']), 0, ',', '.') }}
+                            </td>
+                        </tr>
+                    @empty
+                        <tr>
+                            <td colspan="6" class="empty-row">Belum ada data arus keuangan pada periode ini.</td>
+                        </tr>
+                    @endforelse
+                </tbody>
+                <tfoot>
+                    <tr>
+                        <td>TOTAL</td>
+                        <td>Rp {{ number_format($total['penjualan_bersih'], 0, ',', '.') }}</td>
+                        <td>Rp {{ number_format($total['kas_masuk_lain'], 0, ',', '.') }}</td>
+                        <td class="text-green">Rp {{ number_format($total['total_pemasukan'], 0, ',', '.') }}</td>
+                        <td class="text-red">Rp {{ number_format($total['total_kas_keluar'], 0, ',', '.') }}</td>
+                        <td class="{{ $total['sisa_kas'] >= 0 ? 'text-green' : 'text-red' }}">
+                            {{ $total['sisa_kas'] >= 0 ? '' : '-' }}Rp {{ number_format(abs($total['sisa_kas']), 0, ',', '.') }}
                         </td>
                     </tr>
-                @empty
-                    <tr>
-                        <td colspan="6" class="empty-row">Belum ada data arus keuangan pada periode ini.</td>
-                    </tr>
-                @endforelse
-            </tbody>
-            <tfoot>
-                <tr>
-                    <td>TOTAL</td>
-                    <td>Rp {{ number_format($total['penjualan_bersih'], 0, ',', '.') }}</td>
-                    <td>Rp {{ number_format($total['kas_masuk_lain'], 0, ',', '.') }}</td>
-                    <td class="text-green">Rp {{ number_format($total['total_pemasukan'], 0, ',', '.') }}</td>
-                    <td class="text-red">Rp {{ number_format($total['total_kas_keluar'], 0, ',', '.') }}</td>
-                    <td class="{{ $total['sisa_kas'] >= 0 ? 'text-green' : 'text-red' }}">
-                        {{ $total['sisa_kas'] >= 0 ? '' : '-' }}Rp {{ number_format(abs($total['sisa_kas']), 0, ',', '.') }}
-                    </td>
-                </tr>
-            </tfoot>
-        </table>
+                </tfoot>
+            </table>
+        @endif
     @endif
 
     @if($tab === 'laba-rugi')

@@ -727,7 +727,7 @@
                                         <i class="fas fa-clipboard-check"></i>
                                     </a>
                                     @can('penjualan-delete')
-                                        @if($trx->tanggal->isToday())
+                                        @if($trx->status_pesanan === 'siap_packing')
                                         <button type="button"
                                                 class="btn-action-icon btn-action-delete btn-delete-trx"
                                                 data-url="{{ route('transaksi-penjualan.destroy', $trx) }}"

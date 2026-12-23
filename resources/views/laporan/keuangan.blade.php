@@ -722,6 +722,8 @@
                 <div class="flex-grow-1">
                     <form method="GET" action="{{ route('laporan.keuangan') }}" class="m-0">
                         <input type="hidden" name="tab" value="{{ $tab }}">
+                        <input type="hidden" name="view" value="{{ $viewMode ?? 'buku-kas' }}">
+                        <input type="hidden" name="alokasi" value="{{ $alokasi ?? 'all' }}">
                         <input type="hidden" name="bulan" value="{{ $bulan }}">
                         <input type="hidden" name="tahun" value="{{ $tahun }}">
 
@@ -763,53 +765,18 @@
                     @endif
 
                     @can('laporan-export')
-                        <a href="{{ route('laporan.keuangan.export-pdf', ['tab' => $tab, 'bulan' => $bulan, 'tahun' => $tahun, 'alokasi' => $alokasi ?? 'all']) }}"
+                        <a href="{{ route('laporan.keuangan.export-pdf', ['tab' => $tab, 'view' => $viewMode ?? 'buku-kas', 'bulan' => $bulan, 'tahun' => $tahun, 'alokasi' => $alokasi ?? 'all']) }}"
                            class="btn btn-secondary-custom">
                             <i class="fas fa-file-pdf"></i>
                             <span>Export PDF</span>
                         </a>
 
-                        <div class="dropdown d-inline-block position-relative" style="overflow: visible;">
-                            <button type="button"
-                                    class="btn btn-primary-custom shadow-sm"
-                                    id="dropdownExportExcel"
-                                    data-bs-toggle="dropdown"
-                                    data-bs-display="static"
-                                    aria-expanded="false"
-                                    title="Pilihan Format Export Excel">
-                                <i class="fas fa-file-excel"></i>
-                                <span>Export Excel</span>
-                                <i class="fas fa-chevron-down ms-1" style="font-size: 0.65rem;"></i>
-                            </button>
-                            <ul class="dropdown-menu dropdown-menu-end dropdown-export-menu shadow border-0" id="menuExportExcel" aria-labelledby="dropdownExportExcel" style="font-size: 0.8125rem; min-width: 290px; z-index: 1060;">
-                                <li>
-                                    <h6 class="dropdown-header text-uppercase fw-bold" style="font-size: 0.68rem; letter-spacing: 0.05em; color: #64748b;">Pilihan Format Excel</h6>
-                                </li>
-                                <li>
-                                    <a class="dropdown-item py-2 px-3 d-flex align-items-center gap-2.5" href="{{ route('laporan.keuangan.export-excel', ['tab' => $tab, 'bulan' => $bulan, 'tahun' => $tahun, 'alokasi' => $alokasi ?? 'all']) }}">
-                                        <span class="d-inline-flex align-items-center justify-content-center rounded-2" style="width: 30px; height: 30px; background: #eef2ff; color: #26476f; flex-shrink: 0;">
-                                            <i class="fas fa-table"></i>
-                                        </span>
-                                        <div>
-                                            <div class="fw-semibold text-dark">Format Standar Laporan</div>
-                                            <div class="text-muted" style="font-size: 0.71rem;">Sesuai tab {{ $pageMeta[$tab]['title'] ?? ucfirst($tab) }}</div>
-                                        </div>
-                                    </a>
-                                </li>
-                                <li><hr class="dropdown-divider my-1"></li>
-                                <li>
-                                    <a class="dropdown-item py-2 px-3 d-flex align-items-center gap-2.5" href="{{ route('laporan.keuangan.export-excel-klien', ['bulan' => $bulan, 'tahun' => $tahun]) }}">
-                                        <span class="d-inline-flex align-items-center justify-content-center rounded-2" style="width: 30px; height: 30px; background: #ecfdf5; color: #059669; flex-shrink: 0;">
-                                            <i class="fas fa-file-invoice-dollar"></i>
-                                        </span>
-                                        <div>
-                                            <div class="fw-semibold text-dark">Format Asli Klien (Buku Kas)</div>
-                                            <div class="text-muted" style="font-size: 0.71rem;">Rincian Pembelanjaan (Operasional vs Modal)</div>
-                                        </div>
-                                    </a>
-                                </li>
-                            </ul>
-                        </div>
+                        <a href="{{ route('laporan.keuangan.export-excel', ['tab' => $tab, 'view' => $viewMode ?? 'buku-kas', 'bulan' => $bulan, 'tahun' => $tahun, 'alokasi' => $alokasi ?? 'all']) }}"
+                           class="btn btn-primary-custom shadow-sm"
+                           title="Download Laporan Excel">
+                            <i class="fas fa-file-excel"></i>
+                            <span>Export Excel</span>
+                        </a>
                     @endcan
                 </div>
             </div>
@@ -848,7 +815,7 @@
 
     {{-- 4. KONTEN CHART & TABEL LAPORAN AKTIF --}}
     @if($tab === 'keuangan')
-        @include('laporan.partials.tab-keuangan', ['rows' => $rows, 'total' => $total, 'alokasi' => $alokasi ?? 'all', 'bulan' => $bulan, 'tahun' => $tahun])
+        @include('laporan.partials.tab-keuangan', ['rows' => $rows, 'buku_kas' => $buku_kas ?? [], 'viewMode' => $viewMode ?? 'buku-kas', 'total' => $total, 'alokasi' => $alokasi ?? 'all', 'bulan' => $bulan, 'tahun' => $tahun])
     @elseif($tab === 'laba-rugi')
         @include('laporan.partials.tab-laba-rugi', ['rows' => $rows, 'total' => $total, 'chart' => $chart])
     @elseif($tab === 'penjualan')
@@ -874,6 +841,7 @@
             </div>
             <form method="GET" action="{{ route('laporan.keuangan') }}">
                 <input type="hidden" name="tab" value="{{ $tab }}">
+                <input type="hidden" name="view" value="{{ $viewMode ?? 'buku-kas' }}">
                 <input type="hidden" name="alokasi" value="{{ $alokasi ?? 'all' }}">
                 @if(request('search'))
                     <input type="hidden" name="search" value="{{ request('search') }}">
@@ -1042,31 +1010,6 @@
                         modalFilterEl.style.display = 'none';
                     }
                 });
-            });
-        }
-
-        // Dropdown Export Excel Handler (Vanilla JS + Bootstrap Fallback)
-        const btnExport = document.getElementById('dropdownExportExcel');
-        const menuExport = document.getElementById('menuExportExcel');
-        if (btnExport && menuExport) {
-            btnExport.addEventListener('click', function (e) {
-                e.preventDefault();
-                e.stopPropagation();
-                const isShown = menuExport.classList.contains('show');
-                if (isShown) {
-                    menuExport.classList.remove('show');
-                    btnExport.setAttribute('aria-expanded', 'false');
-                } else {
-                    menuExport.classList.add('show');
-                    btnExport.setAttribute('aria-expanded', 'true');
-                }
-            });
-
-            document.addEventListener('click', function (e) {
-                if (!btnExport.contains(e.target) && !menuExport.contains(e.target)) {
-                    menuExport.classList.remove('show');
-                    btnExport.setAttribute('aria-expanded', 'false');
-                }
             });
         }
 
